@@ -45,6 +45,20 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OBSERVATION_SECONDS = 30.0
 MIN_OBSERVATION_SECONDS = 5.0
 MAX_OBSERVATION_SECONDS = 300.0
+DEFAULT_FOLDER_SCAN_MAX_FILES = 1000
+DEFAULT_FOLDER_SCAN_MAX_BYTES = 65536
+DEFAULT_FOLDER_SCAN_TIME_BUDGET = 20.0
+
+RANSOM_NOTE_MARKERS = (
+    "how_to_decrypt",
+    "decrypt_instruction",
+    "readme_for_decrypt",
+    "ransom_note",
+    "recover_files",
+    "restore_files",
+    "_readme.txt",
+    "how_to_recover",
+)
 
 RISK_LEVEL_ORDER = {
     "LOW": 0,
@@ -188,6 +202,7 @@ class FolderCheckSession:
             "monitor_running": False,
         }
         self.classification_basis: Optional[str] = None
+        self.pre_existing_scan: Optional[Dict[str, Any]] = None
         self.error: Optional[str] = None
 
         self.behavioral_window = BehavioralWindow(duration_seconds=self.duration_seconds)
@@ -249,11 +264,17 @@ class FolderCheckSession:
         events_observed = int(result.get("events_observed", 0) or 0)
         self.features = result.get("features", {})
         self.feature_count = int(result.get("feature_count", 33) or 33)
+        pre_scan = scan_pre_existing_indicators(self.directory)
 
         if events_observed <= 0:
             with self.lock:
+                self.pre_existing_scan = pre_scan
                 self.status = "NO_ACTIVITY_OBSERVED"
-                self.classification_basis = "no_activity_observed"
+                self.classification_basis = (
+                    "pre_existing_static_indicators"
+                    if pre_scan.get("verdict_tag") == "PRE_EXISTING_INDICATORS"
+                    else "no_activity_observed"
+                )
                 self.completed_at = datetime.now(timezone.utc).isoformat()
             logger.info("Quick check on %s completed with NO_ACTIVITY_OBSERVED.", self.directory)
             self._emit_status()
@@ -290,6 +311,7 @@ class FolderCheckSession:
             )
 
             with self.lock:
+                self.pre_existing_scan = pre_scan
                 self.signals_available = signals_available
                 self.prediction = record.get("prediction")
                 self.risk_decision = record.get("risk_decision")
@@ -426,6 +448,7 @@ class FolderCheckSession:
                 "features": self.features,
                 "signals_available": self.signals_available,
                 "classification_basis": self.classification_basis,
+                "pre_existing_scan": self.pre_existing_scan,
                 "source": "quick_folder_check",
             }
             if self.prediction:
@@ -491,6 +514,108 @@ SUSPICIOUS_EXTENSIONS = {
 EXECUTABLE_EXTENSIONS = {
     ".exe", ".dll", ".sys", ".bat", ".cmd", ".vbs", ".ps1", ".scr", ".pif", ".com"
 }
+
+
+def scan_pre_existing_indicators(
+    directory: str,
+    max_files: Optional[int] = None,
+    max_bytes_per_file: int = DEFAULT_FOLDER_SCAN_MAX_BYTES,
+    time_budget_seconds: float = DEFAULT_FOLDER_SCAN_TIME_BUDGET,
+) -> Dict[str, Any]:
+    """
+    Bounded read-only static scan of pre-existing files in `directory`.
+    Never writes, renames, deletes, or quarantines files.
+    """
+    try:
+        file_limit = int(
+            max_files
+            if max_files is not None
+            else os.getenv("ARGUS_FOLDER_SCAN_MAX_FILES", DEFAULT_FOLDER_SCAN_MAX_FILES)
+        )
+    except Exception:
+        file_limit = DEFAULT_FOLDER_SCAN_MAX_FILES
+    file_limit = max(1, file_limit)
+
+    started = time.monotonic()
+    files_scanned = 0
+    high_entropy_count = 0
+    suspicious_ext_count = 0
+    ransom_note_count = 0
+    total_entropy = 0.0
+    max_entropy = 0.0
+    sample_findings: list[dict[str, Any]] = []
+    truncated = False
+    truncation_reason: Optional[str] = None
+
+    for root, _dirs, files in os.walk(directory):
+        for fname in files:
+            if files_scanned >= file_limit:
+                truncated = True
+                truncation_reason = "max_files"
+                break
+            if (time.monotonic() - started) >= time_budget_seconds:
+                truncated = True
+                truncation_reason = "time_budget"
+                break
+
+            fpath = os.path.join(root, fname)
+            lower_name = fname.lower()
+            ext = os.path.splitext(lower_name)[1]
+            is_susp_ext = ext in SUSPICIOUS_EXTENSIONS
+            is_note = any(m in lower_name for m in RANSOM_NOTE_MARKERS)
+
+            entropy = 0.0
+            try:
+                with open(fpath, "rb") as fh:
+                    chunk = fh.read(max_bytes_per_file)
+                entropy = float(calculate_entropy(chunk)) if chunk else 0.0
+            except Exception:
+                entropy = 0.0
+
+            files_scanned += 1
+            total_entropy += entropy
+            if entropy > max_entropy:
+                max_entropy = entropy
+
+            is_high_ent = entropy >= 7.2
+            if is_susp_ext:
+                suspicious_ext_count += 1
+            if is_note:
+                ransom_note_count += 1
+            if is_high_ent:
+                high_entropy_count += 1
+
+            if (is_susp_ext or is_note or is_high_ent) and len(sample_findings) < 25:
+                sample_findings.append(
+                    {
+                        "file": fname,
+                        "extension": ext,
+                        "entropy": round(entropy, 3),
+                        "suspicious_extension": is_susp_ext,
+                        "ransom_note_match": is_note,
+                        "high_entropy": is_high_ent,
+                    }
+                )
+        if truncated:
+            break
+
+    has_indicators = suspicious_ext_count > 0 or ransom_note_count > 0 or high_entropy_count >= 3
+    return {
+        "performed": True,
+        "files_scanned": files_scanned,
+        "high_entropy_files": high_entropy_count,
+        "suspicious_extension_files": suspicious_ext_count,
+        "ransom_note_matches": ransom_note_count,
+        "sample_findings": sample_findings,
+        "max_entropy": round(max_entropy, 4),
+        "avg_entropy": round(total_entropy / files_scanned, 4) if files_scanned else 0.0,
+        "truncated": truncated,
+        "truncation_reason": truncation_reason,
+        "max_files_limit": file_limit,
+        "max_bytes_per_file": max_bytes_per_file,
+        "time_budget_seconds": time_budget_seconds,
+        "verdict_tag": "PRE_EXISTING_INDICATORS" if has_indicators else "NONE",
+    }
 
 
 def inspect_static_file(file_bytes: bytes, original_filename: str) -> dict:
