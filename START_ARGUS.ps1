@@ -21,6 +21,12 @@ $BackendProc = Start-Process -FilePath $PythonExe `
     -WorkingDirectory $Root `
     -PassThru
 
+Write-Host "[ARGUS] Starting Agent Worker (Stages 3-8) ..." -ForegroundColor Cyan
+$WorkerProc = Start-Process -FilePath $PythonExe `
+    -ArgumentList "-m", "backend.agent_worker" `
+    -WorkingDirectory $Root `
+    -PassThru
+
 Write-Host "[ARGUS] Starting Vite Frontend on http://localhost:5173 (and /argus) ..." -ForegroundColor Cyan
 $FrontendProc = Start-Process -FilePath "cmd.exe" `
     -ArgumentList "/c", "pnpm --dir `"$FrontendDir`" dev" `
@@ -37,9 +43,9 @@ Write-Host "==================================================" -ForegroundColor
 Write-Host "Press Ctrl+C or close this window to stop both servers." -ForegroundColor Gray
 
 try {
-    Wait-Process -Id $BackendProc.Id, $FrontendProc.Id
+    Wait-Process -Id $BackendProc.Id, $FrontendProc.Id, $WorkerProc.Id
 } finally {
-    foreach ($p in @($BackendProc, $FrontendProc)) {
+    foreach ($p in @($BackendProc, $FrontendProc, $WorkerProc)) {
         if ($p -and -not $p.HasExited) {
             Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
         }

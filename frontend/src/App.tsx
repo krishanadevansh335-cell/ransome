@@ -11,7 +11,7 @@ import MLEngine from "./pages/MLEngine";
 import Detection from "./pages/Detection";
 import History from "./pages/History";
 import Settings from "./pages/Settings";
-import ArgusApp from "./argus/main";
+import ArgusApp from "./argus/SocConsole";
 import { createArgusAdapter } from "./services/argusAdapter";
 import { demoPhases } from "./data/mockData";
 
