@@ -63,6 +63,36 @@ def create_app():
     def health():
         return jsonify(get_demo_health())
 
+    @app.route('/api/health', methods=['GET'])
+    def root_health():
+        try:
+            from backend.database import verify_db_connection
+            from backend.monitor import monitor_service
+            from backend.predict import prediction_service
+        except ImportError:
+            from database import verify_db_connection
+            from monitor import monitor_service
+            from predict import prediction_service
+
+        db_ok = False
+        try:
+            db_ok, _ = verify_db_connection()
+        except Exception:
+            db_ok = False
+
+        ml_ok = bool(getattr(prediction_service, "model_loaded", True))
+        return jsonify({
+            "status": "ok",
+            "source": "live",
+            "demo": False,
+            "subsystems": {
+                "flask": True,
+                "ml_model": ml_ok,
+                "monitoring_active": bool(monitor_service.is_running),
+                "mysql_reachable": db_ok,
+            },
+        }), 200
+
     # Root alias endpoint for prediction
     @app.route('/api/predict', methods=['POST'])
     def root_predict():
