@@ -193,6 +193,40 @@ def create_app():
     # Initialize SocketIO with restricted CORS origins
     socketio.init_app(app, cors_allowed_origins=cors_origins)
 
+    @app.route('/api/tickets/stream', methods=['GET'])
+    def tickets_stream():
+        import json
+        import time
+        from flask import Response, stream_with_context
+
+        def _fetch_tickets():
+            try:
+                from backend.supabase_client import is_supabase_configured, get_supabase_client
+                if is_supabase_configured():
+                    client = get_supabase_client()
+                    resp = client.table("tickets").select("*").order("id", desc=True).limit(50).execute()
+                    if isinstance(resp.data, list):
+                        return resp.data
+            except Exception:
+                pass
+            try:
+                from backend.incident_manager import incident_manager
+                return incident_manager.list_incidents(limit=50)
+            except Exception:
+                return []
+
+        def _generate():
+            while True:
+                rows = _fetch_tickets()
+                yield f"data: {json.dumps(rows, default=str)}\n\n"
+                time.sleep(3)
+
+        return Response(
+            stream_with_context(_generate()),
+            mimetype='text/event-stream',
+            headers={'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no'},
+        )
+
     return app
 
 app = create_app()
