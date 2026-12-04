@@ -1,0 +1,2191 @@
+[
+  {
+    "id": "rule-neg-001",
+    "surface": "rule_classifier",
+    "input": {
+      "features": null,
+      "evidence_bundle": null,
+      "alert": null
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "None inputs provide zero evidence.",
+    "tags": [
+      "negative",
+      "empty"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-002",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {},
+      "evidence_bundle": {},
+      "alert": {}
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Empty dicts provide zero evidence.",
+    "tags": [
+      "negative",
+      "empty"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-003",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 0,
+        "files_renamed": 0,
+        "average_entropy": 0.0
+      },
+      "evidence_bundle": {}
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Zero observed events cannot be classified as ransomware.",
+    "tags": [
+      "negative",
+      "zero-events"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-004",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 5,
+        "average_entropy": 0.0,
+        "maximum_entropy": 0.0
+      },
+      "evidence_bundle": {}
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Events with zero entropy samples lack encryption or persistence proof.",
+    "tags": [
+      "negative",
+      "zero-entropy"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-005",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "files_created": 2,
+        "files_modified": 1,
+        "average_entropy": 0.0,
+        "maximum_entropy": 0.0
+      },
+      "evidence_bundle": {}
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Normal small text writes with zero measured entropy.",
+    "tags": [
+      "negative",
+      "benign"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-006",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "files_created": 0,
+        "files_modified": 0,
+        "files_deleted": 0,
+        "files_renamed": 0
+      },
+      "alert": {
+        "title": "Unbacked alert"
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Alert title alone without telemetry is insufficient evidence.",
+    "tags": [
+      "negative",
+      "empty"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-007",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 0,
+        "files_created": 0,
+        "files_modified": 0,
+        "unique_directories": 0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Zero-event benign idle window #7.",
+    "tags": [
+      "negative",
+      "benign"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-008",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 0,
+        "files_created": 0,
+        "files_modified": 0,
+        "unique_directories": 0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Zero-event benign idle window #8.",
+    "tags": [
+      "negative",
+      "benign"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-009",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 0,
+        "files_created": 0,
+        "files_modified": 0,
+        "unique_directories": 0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Zero-event benign idle window #9.",
+    "tags": [
+      "negative",
+      "benign"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-010",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 0,
+        "files_created": 0,
+        "files_modified": 0,
+        "unique_directories": 0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Zero-event benign idle window #10.",
+    "tags": [
+      "negative",
+      "benign"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-011",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 0,
+        "files_created": 0,
+        "files_modified": 0,
+        "unique_directories": 0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Zero-event benign idle window #11.",
+    "tags": [
+      "negative",
+      "benign"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-012",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 0,
+        "files_created": 0,
+        "files_modified": 0,
+        "unique_directories": 0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Zero-event benign idle window #12.",
+    "tags": [
+      "negative",
+      "benign"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-013",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "files_modified": -1,
+        "files_renamed": -2,
+        "average_entropy": -0.5,
+        "maximum_entropy": -0.1
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Negative invalid feature values #13 must not trigger ransomware.",
+    "tags": [
+      "negative",
+      "invalid"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-014",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "files_modified": -1,
+        "files_renamed": -2,
+        "average_entropy": -0.5,
+        "maximum_entropy": -0.1
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Negative invalid feature values #14 must not trigger ransomware.",
+    "tags": [
+      "negative",
+      "invalid"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-015",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "files_modified": -1,
+        "files_renamed": -2,
+        "average_entropy": -0.5,
+        "maximum_entropy": -0.1
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Negative invalid feature values #15 must not trigger ransomware.",
+    "tags": [
+      "negative",
+      "invalid"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-016",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "files_modified": -1,
+        "files_renamed": -2,
+        "average_entropy": -0.5,
+        "maximum_entropy": -0.1
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Negative invalid feature values #16 must not trigger ransomware.",
+    "tags": [
+      "negative",
+      "invalid"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-017",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": NaN,
+        "maximum_entropy": NaN,
+        "files_renamed": 0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "NaN entropy values #17 provide no valid evidence.",
+    "tags": [
+      "negative",
+      "invalid"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-018",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": NaN,
+        "maximum_entropy": NaN,
+        "files_renamed": 0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "NaN entropy values #18 provide no valid evidence.",
+    "tags": [
+      "negative",
+      "invalid"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-019",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": NaN,
+        "maximum_entropy": NaN,
+        "files_renamed": 0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "NaN entropy values #19 provide no valid evidence.",
+    "tags": [
+      "negative",
+      "invalid"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-020",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 3,
+        "files_created": 3,
+        "average_entropy": 0.0,
+        "maximum_entropy": 0.0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Low-volume benign copy with no entropy sample #20.",
+    "tags": [
+      "negative",
+      "benign"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-021",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 3,
+        "files_created": 3,
+        "average_entropy": 0.0,
+        "maximum_entropy": 0.0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Low-volume benign copy with no entropy sample #21.",
+    "tags": [
+      "negative",
+      "benign"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-neg-022",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 3,
+        "files_created": 3,
+        "average_entropy": 0.0,
+        "maximum_entropy": 0.0
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Low-volume benign copy with no entropy sample #22.",
+    "tags": [
+      "negative",
+      "benign"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-001",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 6.98,
+        "maximum_entropy": 7.35,
+        "files_renamed": 6,
+        "renames_per_second": 0.7,
+        "files_modified": 6,
+        "events_observed": 16
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #1.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-002",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.06,
+        "maximum_entropy": 7.4,
+        "files_renamed": 7,
+        "renames_per_second": 0.9,
+        "files_modified": 7,
+        "events_observed": 17
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #2.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-003",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.14,
+        "maximum_entropy": 7.45,
+        "files_renamed": 8,
+        "renames_per_second": 1.1,
+        "files_modified": 8,
+        "events_observed": 18
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #3.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-004",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.22,
+        "maximum_entropy": 7.5,
+        "files_renamed": 9,
+        "renames_per_second": 1.3,
+        "files_modified": 5,
+        "events_observed": 19
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #4.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-005",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.3,
+        "maximum_entropy": 7.55,
+        "files_renamed": 10,
+        "renames_per_second": 1.5,
+        "files_modified": 6,
+        "events_observed": 20
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #5.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-006",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.38,
+        "maximum_entropy": 7.6,
+        "files_renamed": 11,
+        "renames_per_second": 1.7,
+        "files_modified": 7,
+        "events_observed": 21
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #6.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-007",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.46,
+        "maximum_entropy": 7.65,
+        "files_renamed": 12,
+        "renames_per_second": 1.9,
+        "files_modified": 8,
+        "events_observed": 22
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #7.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-008",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.54,
+        "maximum_entropy": 7.7,
+        "files_renamed": 13,
+        "renames_per_second": 2.1,
+        "files_modified": 5,
+        "events_observed": 23
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #8.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-009",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.62,
+        "maximum_entropy": 7.75,
+        "files_renamed": 14,
+        "renames_per_second": 2.3,
+        "files_modified": 6,
+        "events_observed": 24
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #9.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-010",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.7,
+        "maximum_entropy": 7.8,
+        "files_renamed": 15,
+        "renames_per_second": 2.5,
+        "files_modified": 7,
+        "events_observed": 25
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #10.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-011",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.78,
+        "maximum_entropy": 7.85,
+        "files_renamed": 16,
+        "renames_per_second": 2.7,
+        "files_modified": 8,
+        "events_observed": 26
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #11.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-crypto-012",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.86,
+        "maximum_entropy": 7.9,
+        "files_renamed": 17,
+        "renames_per_second": 2.9,
+        "files_modified": 5,
+        "events_observed": 27
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "High entropy + rapid rename/modify burst #12.",
+    "tags": [
+      "positive",
+      "crypto"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-locker-001",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 4.1,
+        "maximum_entropy": 5.1,
+        "files_renamed": 0,
+        "events_observed": 5
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "reg add HKLM\\\\Software\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Winlogon"
+              ]
+            }
+          ]
+        },
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Low-entropy activity with Winlogon/Event 13 persistence #1.",
+    "tags": [
+      "positive",
+      "locker"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-locker-002",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 4.2,
+        "maximum_entropy": 5.2,
+        "files_renamed": 0,
+        "events_observed": 6
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "reg add HKLM\\\\Software\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Winlogon"
+              ]
+            }
+          ]
+        },
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Low-entropy activity with Winlogon/Event 13 persistence #2.",
+    "tags": [
+      "positive",
+      "locker"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-locker-003",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 4.3,
+        "maximum_entropy": 5.3,
+        "files_renamed": 0,
+        "events_observed": 7
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "reg add HKLM\\\\Software\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Winlogon"
+              ]
+            }
+          ]
+        },
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Low-entropy activity with Winlogon/Event 13 persistence #3.",
+    "tags": [
+      "positive",
+      "locker"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-locker-004",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 4.4,
+        "maximum_entropy": 5.4,
+        "files_renamed": 0,
+        "events_observed": 8
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "reg add HKLM\\\\Software\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Winlogon"
+              ]
+            }
+          ]
+        },
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Low-entropy activity with Winlogon/Event 13 persistence #4.",
+    "tags": [
+      "positive",
+      "locker"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-locker-005",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 4.5,
+        "maximum_entropy": 5.5,
+        "files_renamed": 0,
+        "events_observed": 9
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "reg add HKLM\\\\Software\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Winlogon"
+              ]
+            }
+          ]
+        },
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Low-entropy activity with Winlogon/Event 13 persistence #5.",
+    "tags": [
+      "positive",
+      "locker"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-locker-006",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 4.6,
+        "maximum_entropy": 5.6,
+        "files_renamed": 0,
+        "events_observed": 10
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "reg add HKLM\\\\Software\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Winlogon"
+              ]
+            }
+          ]
+        },
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Low-entropy activity with Winlogon/Event 13 persistence #6.",
+    "tags": [
+      "positive",
+      "locker"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-locker-007",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 4.7,
+        "maximum_entropy": 5.7,
+        "files_renamed": 0,
+        "events_observed": 11
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "reg add HKLM\\\\Software\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Winlogon"
+              ]
+            }
+          ]
+        },
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Low-entropy activity with Winlogon/Event 13 persistence #7.",
+    "tags": [
+      "positive",
+      "locker"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-locker-008",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 4.8,
+        "maximum_entropy": 5.8,
+        "files_renamed": 0,
+        "events_observed": 12
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "reg add HKLM\\\\Software\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Winlogon"
+              ]
+            }
+          ]
+        },
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Low-entropy activity with Winlogon/Event 13 persistence #8.",
+    "tags": [
+      "positive",
+      "locker"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-locker-009",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 4.9,
+        "maximum_entropy": 5.9,
+        "files_renamed": 0,
+        "events_observed": 13
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "reg add HKLM\\\\Software\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Winlogon"
+              ]
+            }
+          ]
+        },
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Low-entropy activity with Winlogon/Event 13 persistence #9.",
+    "tags": [
+      "positive",
+      "locker"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-locker-010",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 0,
+        "events_observed": 14
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "reg add HKLM\\\\Software\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Winlogon"
+              ]
+            }
+          ]
+        },
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Low-entropy activity with Winlogon/Event 13 persistence #10.",
+    "tags": [
+      "positive",
+      "locker"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-raas-001",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.2,
+        "maximum_entropy": 6.0,
+        "unique_directories": 4,
+        "events_observed": 11
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "vssadmin.exe",
+                "delete",
+                "shadows",
+                "/all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Shadow-copy tampering (T1490) + multi-folder spread #1.",
+    "tags": [
+      "positive",
+      "raas"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-raas-002",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.2,
+        "maximum_entropy": 6.0,
+        "unique_directories": 5,
+        "events_observed": 12
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "vssadmin.exe",
+                "delete",
+                "shadows",
+                "/all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Shadow-copy tampering (T1490) + multi-folder spread #2.",
+    "tags": [
+      "positive",
+      "raas"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-raas-003",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.2,
+        "maximum_entropy": 6.0,
+        "unique_directories": 6,
+        "events_observed": 13
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "vssadmin.exe",
+                "delete",
+                "shadows",
+                "/all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Shadow-copy tampering (T1490) + multi-folder spread #3.",
+    "tags": [
+      "positive",
+      "raas"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-raas-004",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.2,
+        "maximum_entropy": 6.0,
+        "unique_directories": 3,
+        "events_observed": 14
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "vssadmin.exe",
+                "delete",
+                "shadows",
+                "/all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Shadow-copy tampering (T1490) + multi-folder spread #4.",
+    "tags": [
+      "positive",
+      "raas"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-raas-005",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.2,
+        "maximum_entropy": 6.0,
+        "unique_directories": 4,
+        "events_observed": 15
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "vssadmin.exe",
+                "delete",
+                "shadows",
+                "/all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Shadow-copy tampering (T1490) + multi-folder spread #5.",
+    "tags": [
+      "positive",
+      "raas"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-raas-006",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.2,
+        "maximum_entropy": 6.0,
+        "unique_directories": 5,
+        "events_observed": 16
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "vssadmin.exe",
+                "delete",
+                "shadows",
+                "/all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Shadow-copy tampering (T1490) + multi-folder spread #6.",
+    "tags": [
+      "positive",
+      "raas"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-raas-007",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.2,
+        "maximum_entropy": 6.0,
+        "unique_directories": 6,
+        "events_observed": 17
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "vssadmin.exe",
+                "delete",
+                "shadows",
+                "/all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Shadow-copy tampering (T1490) + multi-folder spread #7.",
+    "tags": [
+      "positive",
+      "raas"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-raas-008",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.2,
+        "maximum_entropy": 6.0,
+        "unique_directories": 3,
+        "events_observed": 18
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "vssadmin.exe",
+                "delete",
+                "shadows",
+                "/all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Shadow-copy tampering (T1490) + multi-folder spread #8.",
+    "tags": [
+      "positive",
+      "raas"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-raas-009",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.2,
+        "maximum_entropy": 6.0,
+        "unique_directories": 4,
+        "events_observed": 19
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "vssadmin.exe",
+                "delete",
+                "shadows",
+                "/all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Shadow-copy tampering (T1490) + multi-folder spread #9.",
+    "tags": [
+      "positive",
+      "raas"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-raas-010",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.2,
+        "maximum_entropy": 6.0,
+        "unique_directories": 5,
+        "events_observed": 20
+      },
+      "evidence_bundle": {
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "vssadmin.exe",
+                "delete",
+                "shadows",
+                "/all"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Shadow-copy tampering (T1490) + multi-folder spread #10.",
+    "tags": [
+      "positive",
+      "raas"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-double-001",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 2,
+        "events_observed": 9
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 1
+        },
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "rclone.exe",
+                "copy",
+                "C:\\\\Data",
+                "remote:"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Outbound external connections + exfiltration tool #1.",
+    "tags": [
+      "positive",
+      "double_extortion"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-double-002",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 2,
+        "events_observed": 10
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 2
+        },
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "rclone.exe",
+                "copy",
+                "C:\\\\Data",
+                "remote:"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Outbound external connections + exfiltration tool #2.",
+    "tags": [
+      "positive",
+      "double_extortion"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-double-003",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 2,
+        "events_observed": 11
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 3
+        },
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "rclone.exe",
+                "copy",
+                "C:\\\\Data",
+                "remote:"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Outbound external connections + exfiltration tool #3.",
+    "tags": [
+      "positive",
+      "double_extortion"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-double-004",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 2,
+        "events_observed": 12
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 4
+        },
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "rclone.exe",
+                "copy",
+                "C:\\\\Data",
+                "remote:"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Outbound external connections + exfiltration tool #4.",
+    "tags": [
+      "positive",
+      "double_extortion"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-double-005",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 2,
+        "events_observed": 13
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 5
+        },
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "rclone.exe",
+                "copy",
+                "C:\\\\Data",
+                "remote:"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Outbound external connections + exfiltration tool #5.",
+    "tags": [
+      "positive",
+      "double_extortion"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-double-006",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 2,
+        "events_observed": 14
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 6
+        },
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "rclone.exe",
+                "copy",
+                "C:\\\\Data",
+                "remote:"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Outbound external connections + exfiltration tool #6.",
+    "tags": [
+      "positive",
+      "double_extortion"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-double-007",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 2,
+        "events_observed": 15
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 7
+        },
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "rclone.exe",
+                "copy",
+                "C:\\\\Data",
+                "remote:"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Outbound external connections + exfiltration tool #7.",
+    "tags": [
+      "positive",
+      "double_extortion"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-double-008",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 2,
+        "events_observed": 16
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 8
+        },
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "rclone.exe",
+                "copy",
+                "C:\\\\Data",
+                "remote:"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Outbound external connections + exfiltration tool #8.",
+    "tags": [
+      "positive",
+      "double_extortion"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-double-009",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 2,
+        "events_observed": 17
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 9
+        },
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "rclone.exe",
+                "copy",
+                "C:\\\\Data",
+                "remote:"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Outbound external connections + exfiltration tool #9.",
+    "tags": [
+      "positive",
+      "double_extortion"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-double-010",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 5.0,
+        "maximum_entropy": 6.0,
+        "files_renamed": 2,
+        "events_observed": 18
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 10
+        },
+        "processes": {
+          "processes": [
+            {
+              "cmdline": [
+                "rclone.exe",
+                "copy",
+                "C:\\\\Data",
+                "remote:"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Outbound external connections + exfiltration tool #10.",
+    "tags": [
+      "positive",
+      "double_extortion"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-001",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "maximum_entropy": 7.19,
+        "average_entropy": 6.79,
+        "files_renamed": 4,
+        "renames_per_second": 0.49,
+        "files_modified": 4,
+        "events_observed": 8
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Just below crypto entropy/rename/modify thresholds with non-zero low entropy -> Locker low-entropy rule.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-002",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "maximum_entropy": 7.2,
+        "average_entropy": 6.5,
+        "files_renamed": 0,
+        "events_observed": 1
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "Exactly at max_entropy == 7.20 threshold.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-003",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "maximum_entropy": 7.21,
+        "average_entropy": 6.8,
+        "files_renamed": 5,
+        "events_observed": 5
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "At/above avg_entropy=6.80 and files_renamed=5.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-004",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "maximum_entropy": 6.5,
+        "average_entropy": 6.0,
+        "files_renamed": 5,
+        "events_observed": 5
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "Exactly at files_renamed == 5.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-005",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "maximum_entropy": 6.5,
+        "average_entropy": 6.0,
+        "renames_per_second": 0.5,
+        "events_observed": 2
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "Exactly at renames_per_second == 0.5.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-006",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "maximum_entropy": 6.5,
+        "average_entropy": 6.0,
+        "files_modified": 5,
+        "events_observed": 5
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "Exactly at files_modified == 5.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-007",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "unique_directories": 2,
+        "events_observed": 2
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "Just below unique_directories == 3 with no entropy/forensic signals.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-008",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "unique_directories": 3,
+        "events_observed": 3
+      }
+    },
+    "expected": {
+      "ransomware_type": "RaaS"
+    },
+    "rationale": "Exactly at unique_directories == 3.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-009",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "maximum_entropy": 6.49,
+        "average_entropy": 5.0,
+        "files_renamed": 2,
+        "events_observed": 3
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Just below max_entropy < 6.5 and files_renamed < 3 with observed events.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-010",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "maximum_entropy": 6.5,
+        "average_entropy": 5.0,
+        "files_renamed": 3,
+        "events_observed": 3
+      }
+    },
+    "expected": {
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
+    },
+    "rationale": "At max_entropy == 6.50 and files_renamed == 3: neither Locker nor Crypto fires.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-011",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 8.1,
+        "maximum_entropy": 8.5,
+        "files_renamed": 6,
+        "events_observed": 6
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "Out-of-range entropy (>8.0) still triggers high-entropy crypto rule safely.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-012",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "files_renamed": 10,
+        "events_observed": 10
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 1
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Modern / Double Extortion"
+    },
+    "rationale": "Mixed: files_renamed=10 + ext_conns=1 (Double Extortion 0.45 vs Crypto 0.35).",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-013",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.5,
+        "maximum_entropy": 7.8,
+        "files_renamed": 10,
+        "events_observed": 10
+      },
+      "evidence_bundle": {
+        "correlations": {
+          "external_connections_count": 1
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "Adversarial mixed: high entropy + 10 renames + 1 ext conn (Crypto 0.75 > Double 0.45).",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-014",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 7.9,
+        "maximum_entropy": 7.95,
+        "files_renamed": 1,
+        "renames_per_second": 0.05,
+        "events_observed": 2
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "Adversarial slow-rate encryption: high entropy with 1 rename still caught.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-015",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "average_entropy": 3.2,
+        "maximum_entropy": 4.1,
+        "files_renamed": 4,
+        "renames_per_second": 0.8,
+        "events_observed": 10
+      }
+    },
+    "expected": {
+      "ransomware_type": "Crypto-Ransomware"
+    },
+    "rationale": "Adversarial timing mimic: rapid renames of low-entropy files.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "rule-bnd-016",
+    "surface": "rule_classifier",
+    "input": {
+      "features": {
+        "events_observed": 1,
+        "average_entropy": 5.0,
+        "maximum_entropy": 5.0
+      },
+      "evidence_bundle": {
+        "windows_event_logs": {
+          "events": [
+            {
+              "event_id": 13
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "ransomware_type": "Locker Ransomware"
+    },
+    "rationale": "Event ID 13 registry persistence + low entropy.",
+    "tags": [
+      "boundary"
+    ],
+    "reviewed_by": "argus-qa-lead"
+  }
+]

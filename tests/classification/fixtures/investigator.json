@@ -1,0 +1,76 @@
+[
+  {
+    "id": "inv-empty-001",
+    "surface": "investigator",
+    "input": {},
+    "expected": {
+      "verdict": "insufficient_evidence",
+      "ransomware_type": "INSUFFICIENT_EVIDENCE",
+      "severity": "low"
+    },
+    "rationale": "Empty evidence bundle must return insufficient_evidence, never false_positive.",
+    "tags": ["empty", "negative"],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "inv-benign-001",
+    "surface": "investigator",
+    "input": {
+      "stage": "evidence_collection",
+      "collected_at": "2026-12-04T00:00:00Z",
+      "processes": {
+        "count": 1,
+        "processes": [{"pid": 100, "name": "notepad.exe", "cmdline": ["notepad.exe", "notes.txt"]}]
+      },
+      "filesystem": {"count": 1, "events": [{"file_path": "notes.txt", "event_type": "modified"}]},
+      "network": {"count": 0, "connections": []},
+      "windows_event_logs": {"events": []},
+      "correlations": {"correlated_pids": [], "suspicious_processes": [], "external_connections_count": 0}
+    },
+    "expected": {
+      "verdict": "false_positive",
+      "ransomware_type": "INSUFFICIENT_EVIDENCE",
+      "severity": "low"
+    },
+    "rationale": "Benign process and single normal file edit with zero suspicious indicators.",
+    "tags": ["benign", "negative"],
+    "reviewed_by": "argus-qa-lead"
+  },
+  {
+    "id": "inv-crypto-001",
+    "surface": "investigator",
+    "input": {
+      "stage": "evidence_collection",
+      "collected_at": "2026-12-04T00:00:00Z",
+      "trigger_event": {"pid": 200, "file_path": "doc.locked"},
+      "filesystem": {
+        "count": 15,
+        "events": [{"pid": 200, "file_path": "doc.locked", "event_type": "renamed"}]
+      },
+      "processes": {
+        "count": 1,
+        "processes": [{"pid": 200, "name": "evil.exe", "exe": "C:\\Temp\\evil.exe", "cmdline": ["evil.exe", "vssadmin delete shadows"]}]
+      },
+      "network": {
+        "count": 1,
+        "connections": [{"pid": 200, "raddr": "198.51.100.10:443", "status": "ESTABLISHED"}]
+      },
+      "windows_event_logs": {
+        "events": [{"channel": "Security", "event_id": 4728, "severity": "high"}]
+      },
+      "correlations": {
+        "correlated_pids": [200],
+        "suspicious_processes": [{"pid": 200, "name": "evil.exe"}],
+        "external_connections_count": 1
+      }
+    },
+    "expected": {
+      "verdict": "confirmed_ransomware",
+      "ransomware_type": "Modern / Double Extortion",
+      "severity": "critical"
+    },
+    "rationale": "Full 4-section evidence bundle with vssadmin + external C2 connection.",
+    "tags": ["positive", "critical"],
+    "reviewed_by": "argus-qa-lead"
+  }
+]
