@@ -48,7 +48,30 @@ CREATE TABLE IF NOT EXISTS predictions (
     CONSTRAINT fk_predictions_log FOREIGN KEY (monitoring_log_id) REFERENCES monitoring_logs(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 4. Reports Table
+-- 4. Alerts Table (merged from migrate_layer5.sql)
+CREATE TABLE IF NOT EXISTS alerts (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    alert_id VARCHAR(64) NOT NULL UNIQUE,
+    prediction_id BIGINT NULL,
+    severity VARCHAR(32) NOT NULL DEFAULT 'INFO',
+    risk_level VARCHAR(32) NOT NULL DEFAULT 'LOW',
+    risk_score INT NOT NULL DEFAULT 0,
+    decision VARCHAR(64) NOT NULL DEFAULT 'NO_RANSOMWARE_DECISION',
+    title VARCHAR(255) NOT NULL,
+    message TEXT NOT NULL,
+    recommended_action VARCHAR(100) NOT NULL DEFAULT 'RECORD',
+    response_json JSON NULL,
+    reasons_json JSON NULL,
+    acknowledged BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_alerts_prediction_id (prediction_id),
+    INDEX idx_alerts_severity (severity),
+    INDEX idx_alerts_risk_level (risk_level),
+    INDEX idx_alerts_created_at (created_at),
+    CONSTRAINT fk_alerts_prediction FOREIGN KEY (prediction_id) REFERENCES predictions(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 5. Reports Table
 CREATE TABLE IF NOT EXISTS reports (
     id VARCHAR(64) PRIMARY KEY,
     user_id BIGINT NULL,
@@ -69,9 +92,10 @@ CREATE TABLE IF NOT EXISTS reports (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
--- 5. Incidents Table (Stage 6)
+-- 6. Incidents Table (Stage 6)
 CREATE TABLE IF NOT EXISTS incidents (
     id VARCHAR(64) PRIMARY KEY,
+    prediction_id BIGINT NULL,
     status VARCHAR(50) NOT NULL DEFAULT 'OPEN',
     severity VARCHAR(50) NOT NULL DEFAULT 'medium',
     confidence FLOAT NOT NULL DEFAULT 0.0,
@@ -79,7 +103,9 @@ CREATE TABLE IF NOT EXISTS incidents (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_incidents_status (status),
-    INDEX idx_incidents_severity (severity)
+    INDEX idx_incidents_severity (severity),
+    INDEX idx_incidents_prediction_id (prediction_id),
+    CONSTRAINT fk_incidents_prediction FOREIGN KEY (prediction_id) REFERENCES predictions(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 

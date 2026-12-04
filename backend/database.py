@@ -98,6 +98,20 @@ def get_db_connection(config=None):
     )
 
 
+def verify_db_connection(config=None) -> bool:
+    """Fail-fast MySQL connectivity check for ARGUS_REQUIRE_DB=1 startup."""
+    global _DB_DOWN_COOLDOWN_UNTIL
+    _DB_DOWN_COOLDOWN_UNTIL = 0.0
+    conn = get_db_connection(config=config)
+    try:
+        cur = conn.cursor()
+        cur.execute("SELECT 1")
+        cur.close()
+    finally:
+        conn.close()
+    return True
+
+
 @contextmanager
 def get_db_cursor(connection=None, commit_on_success=True):
     """

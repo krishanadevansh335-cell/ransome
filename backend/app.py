@@ -28,6 +28,14 @@ except ImportError:
     from socket_events import socketio
 
 def create_app():
+    import os
+    if os.getenv("ARGUS_REQUIRE_DB", "").lower() in ("1", "true", "yes"):
+        try:
+            from backend.database import verify_db_connection
+        except ImportError:
+            from database import verify_db_connection
+        verify_db_connection()
+
     app = Flask(__name__)
 
     # Specific CORS origins for local dev (no wildcard)

@@ -107,7 +107,26 @@ class IncidentManager:
         return ticket
 
     def get_incident(self, incident_id: str) -> Optional[Dict[str, Any]]:
-        return self._incidents.get(incident_id)
+        if incident_id in self._incidents:
+            return self._incidents[incident_id]
+        try:
+            conn = get_db_connection()
+            if conn:
+                with conn.cursor() as cur:
+                    cur.execute("SELECT ticket_data FROM incidents WHERE id = %s", (incident_id,))
+                    row = cur.fetchone()
+                conn.close()
+                if row:
+                    raw = row["ticket_data"] if isinstance(row, dict) else row[0]
+                    data = json.loads(raw) if isinstance(raw, str) else raw
+                    data["persistence_backend"] = "mysql"
+                    data["durable"] = True
+                    self._incidents[incident_id] = data
+                    return data
+        except Exception as err:
+            if self.strict_persistence:
+                raise PersistenceError(f"Failed to read incident '{incident_id}': {err}") from err
+        return None
 
     def list_incidents(self) -> List[Dict[str, Any]]:
         return list(self._incidents.values())
@@ -150,9 +169,10 @@ class IncidentManager:
             with conn.cursor() as cur:
                 cur.execute(
                     """
-                    INSERT INTO incidents (id, status, severity, confidence, ticket_data)
-                    VALUES (%s, %s, %s, %s, %s)
+                    INSERT INTO incidents (id, prediction_id, status, severity, confidence, ticket_data)
+                    VALUES (%s, %s, %s, %s, %s, %s)
                     ON DUPLICATE KEY UPDATE
+                        prediction_id = VALUES(prediction_id),
                         status = VALUES(status),
                         severity = VALUES(severity),
                         confidence = VALUES(confidence),
@@ -160,6 +180,7 @@ class IncidentManager:
                     """,
                     (
                         ticket["incident_id"],
+                        ticket.get("prediction_id"),
                         ticket["status"],
                         ticket["severity"],
                         float(ticket["confidence"]),
