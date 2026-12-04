@@ -65,6 +65,8 @@ export interface SecurityAdapter {
     rejectAction(actionId: string, approver?: string, comment?: string): Promise<any>;
     executeAction(actionId: string, dryRun?: boolean): Promise<any>;
     verifyIncident(incidentId: string, containmentConfirmed?: boolean): Promise<any>;
+    exportIncidentPdf?(incidentId: string): Promise<Blob>;
+    chatAboutIncident?(incidentId: string, question: string): Promise<any>;
   };
   read(signal: AbortSignal): Promise<Snapshot>;
   subscribe?(

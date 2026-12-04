@@ -143,6 +143,11 @@ def create_app():
     app.register_blueprint(demo_bp, url_prefix='/api/demo')
     app.register_blueprint(detection_bp, url_prefix='/api/detection')
     app.register_blueprint(evidence_bp, url_prefix='/api/evidence')
+    try:
+        from backend.routes.chat_routes import ai_chat_bp
+    except ImportError:
+        from routes.chat_routes import ai_chat_bp
+    app.register_blueprint(ai_chat_bp, url_prefix='/api')
     app.register_blueprint(investigation_bp, url_prefix='/api')
     app.register_blueprint(runbook_bp, url_prefix='/api')
     app.register_blueprint(soar_bp, url_prefix='/api')

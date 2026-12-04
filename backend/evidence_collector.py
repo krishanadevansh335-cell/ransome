@@ -300,10 +300,42 @@ class EvidenceCollector:
                 "suspicious_processes": suspicious_processes,
                 "external_connections_count": len(external_connections),
             },
+            "yara_scans": self._collect_yara_scans(fs_events),
         }
         canonical = json.dumps(bundle, sort_keys=True, default=str).encode("utf-8")
         bundle["sha256_integrity_hash"] = hashlib.sha256(canonical).hexdigest()
         return bundle
+
+    def _collect_yara_scans(self, fs_events: List[Dict[str, Any]], max_files: int = 20) -> Dict[str, Any]:
+        """Run read-only local YARA scans on unique existing files from fs_events if rules are loaded."""
+        try:
+            try:
+                from backend.yara_engine import default_yara_scanner
+            except ImportError:
+                from yara_engine import default_yara_scanner
+            if default_yara_scanner.rule_manager.compiled_rules is None:
+                return {"performed": False, "reason": "No compiled YARA rules loaded", "matches": []}
+            seen: set[str] = set()
+            matches: List[Dict[str, Any]] = []
+            scanned = 0
+            for ev in fs_events:
+                fp = str(ev.get("file_path") or ev.get("path") or "")
+                if not fp or fp in seen:
+                    continue
+                seen.add(fp)
+                res = default_yara_scanner.scan_file(fp)
+                scanned += res.get("files_scanned", 0)
+                matches.extend(res.get("matches", []))
+                if len(seen) >= max_files:
+                    break
+            return {
+                "performed": True,
+                "files_scanned": scanned,
+                "matches_count": len(matches),
+                "matches": matches,
+            }
+        except Exception as err:
+            return {"performed": False, "reason": str(err), "matches": []}
 
     collect_bundle = collect_evidence_bundle
 

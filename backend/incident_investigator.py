@@ -1288,6 +1288,12 @@ def _resolve_optional_llm_caller(
 ) -> Optional[Callable[[Dict[str, Any]], Dict[str, Any]]]:
     if llm_client is not None:
         return llm_client
+    try:
+        from backend.egress_guard import is_offline_mode
+    except ImportError:
+        from egress_guard import is_offline_mode
+    if is_offline_mode():
+        return None
     if os.getenv("OLLAMA_MODEL"):
         return _call_ollama
     if os.getenv("OPENAI_API_KEY"):

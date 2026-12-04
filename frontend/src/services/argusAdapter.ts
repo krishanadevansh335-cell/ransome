@@ -190,6 +190,20 @@ export function createArgusAdapter(): SecurityAdapter {
         if (!res.ok) throw new Error(`Verify failed: HTTP ${res.status}`);
         return res.json();
       },
+      async exportIncidentPdf(incidentId: string) {
+        const res = await fetch(`${API_BASE_URL}/incidents/${incidentId}/pdf`);
+        if (!res.ok) throw new Error(`Incident PDF export failed: HTTP ${res.status}`);
+        return res.blob();
+      },
+      async chatAboutIncident(incidentId: string, question: string) {
+        const res = await fetch(`${API_BASE_URL}/incidents/${incidentId}/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question }),
+        });
+        if (!res.ok) throw new Error(`Incident chat failed: HTTP ${res.status}`);
+        return res.json();
+      },
     },
   };
 }
