@@ -89,18 +89,23 @@ function RoutedConsole() {
   }, [setLocation]);
 
   return (
-    <ConsoleShell>
-      <Switch>
-        <Route path="/" component={Dashboard} />
-        <Route path="/monitor" component={LiveMonitoring} />
-        <Route path="/ml-engine" component={MLEngine} />
-        <Route path="/detection" component={Detection} />
-        <Route path="/history" component={History} />
-        <Route path="/settings" component={Settings} />
-        <Route path="/argus" component={ArgusApp} />
-        <Route component={Dashboard} />
-      </Switch>
-    </ConsoleShell>
+    <Switch>
+      <Route path="/" component={ArgusApp} />
+      <Route path="/argus" component={ArgusApp} />
+      <Route>
+        <ConsoleShell>
+          <Switch>
+            <Route path="/legacy" component={Dashboard} />
+            <Route path="/monitor" component={LiveMonitoring} />
+            <Route path="/ml-engine" component={MLEngine} />
+            <Route path="/detection" component={Detection} />
+            <Route path="/history" component={History} />
+            <Route path="/settings" component={Settings} />
+            <Route component={ArgusApp} />
+          </Switch>
+        </ConsoleShell>
+      </Route>
+    </Switch>
   );
 }
 
