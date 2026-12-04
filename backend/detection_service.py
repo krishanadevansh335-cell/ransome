@@ -46,6 +46,43 @@ DEFAULT_OBSERVATION_SECONDS = 30.0
 MIN_OBSERVATION_SECONDS = 5.0
 MAX_OBSERVATION_SECONDS = 300.0
 
+RISK_LEVEL_ORDER = {
+    "LOW": 0,
+    "SAFE": 0,
+    "GUARDED": 1,
+    "MEDIUM": 2,
+    "SUSPICIOUS": 3,
+    "HIGH": 3,
+    "CRITICAL": 4,
+    "RANSOMWARE": 4,
+}
+
+
+def _collect_live_layer6_signals(layer2_result: dict) -> tuple[dict, dict, dict]:
+    """Collect Layer 6A/6B signals from monitor_service when live monitoring is active."""
+    monitor_running = False
+    layer6a: dict = {}
+    layer6b: dict = {}
+    try:
+        try:
+            from backend.monitor import monitor_service
+        except ImportError:
+            from monitor import monitor_service
+        monitor_running = bool(getattr(monitor_service, "is_monitoring", False))
+        if monitor_running:
+            layer6a = monitor_service._collect_layer6a_signals() or {}
+            layer6b = monitor_service._collect_layer6b_signals(layer2_result) or {}
+    except Exception as err:
+        logger.debug("Monitor Layer 6 collection skipped in quick check: %s", err)
+
+    signals_available = {
+        "layer2": True,
+        "layer6a": bool(layer6a),
+        "layer6b": bool(layer6b),
+        "monitor_running": monitor_running,
+    }
+    return layer6a, layer6b, signals_available
+
 
 def validate_check_directory(candidate: str | None) -> tuple[bool, str, str | None]:
     """
@@ -144,6 +181,13 @@ class FolderCheckSession:
         self.alert: Optional[Dict[str, Any]] = None
         self.triage: Optional[Dict[str, Any]] = None
         self.rulebook: Optional[Dict[str, Any]] = None
+        self.signals_available: Dict[str, Any] = {
+            "layer2": True,
+            "layer6a": False,
+            "layer6b": False,
+            "monitor_running": False,
+        }
+        self.classification_basis: Optional[str] = None
         self.error: Optional[str] = None
 
         self.behavioral_window = BehavioralWindow(duration_seconds=self.duration_seconds)
@@ -209,12 +253,14 @@ class FolderCheckSession:
         if events_observed <= 0:
             with self.lock:
                 self.status = "NO_ACTIVITY_OBSERVED"
+                self.classification_basis = "no_activity_observed"
                 self.completed_at = datetime.now(timezone.utc).isoformat()
             logger.info("Quick check on %s completed with NO_ACTIVITY_OBSERVED.", self.directory)
             self._emit_status()
             return
 
         # Forward real events to UnifiedTelemetry for Layer 3/4/5
+        layer6a, layer6b, signals_available = _collect_live_layer6_signals(result)
         try:
             telemetry = UnifiedTelemetry(
                 jsonl_path=(
@@ -232,30 +278,49 @@ class FolderCheckSession:
 
             record = telemetry.build_and_save_record(
                 layer2=result,
-                layer6a={},
-                layer6b={},
+                layer6a=layer6a,
+                layer6b=layer6b,
                 extra={
                     "session_id": self.session_id,
                     "target_directory": self.directory,
                     "source": "quick_folder_check",
                     "window_event_count": events_observed,
+                    "signals_available": signals_available,
                 },
             )
 
             with self.lock:
+                self.signals_available = signals_available
                 self.prediction = record.get("prediction")
                 self.risk_decision = record.get("risk_decision")
                 self.alert = record.get("alert")
                 self.status = "COMPLETED"
                 self.completed_at = datetime.now(timezone.utc).isoformat()
 
-                pred_label = str((self.prediction or {}).get("prediction", "")).upper()
+                pred_label = str(
+                    (self.prediction or {}).get("classification")
+                    or (self.prediction or {}).get("prediction")
+                    or ""
+                ).upper()
                 risk_level = str((self.risk_decision or {}).get("risk_level", "")).upper()
-                if pred_label == "RANSOMWARE" or risk_level in ("HIGH", "CRITICAL", "RANSOMWARE", "SUSPICIOUS"):
+                min_risk = os.getenv("ARGUS_TRIAGE_MIN_RISK_LEVEL", "GUARDED").strip().upper()
+                min_rank = RISK_LEVEL_ORDER.get(min_risk, 1)
+                current_rank = RISK_LEVEL_ORDER.get(risk_level, 0)
+
+                if pred_label == "RANSOMWARE" or current_rank >= min_rank:
                     self.triage = triage_threat(
                         features=self.features,
-                        evidence=None,
+                        evidence={
+                            "layer6a": layer6a,
+                            "layer6b": layer6b,
+                            "signals_available": signals_available,
+                        },
                         prediction=self.prediction,
+                    )
+                    self.classification_basis = (
+                        "live_events_and_layer6_telemetry"
+                        if (layer6a or layer6b)
+                        else "live_events_ml_and_risk_gate"
                     )
                     self.rulebook = rulebook_executor.trigger(
                         ransomware_type=self.triage["ransomware_type"],
@@ -263,6 +328,8 @@ class FolderCheckSession:
                         context={"directory": self.directory, "source": "quick_folder_check"},
                         async_exec=True,
                     )
+                else:
+                    self.classification_basis = "below_triage_risk_threshold"
 
             self._persist_session_record(record)
 
@@ -357,6 +424,8 @@ class FolderCheckSession:
                 "events_observed": self.events_observed,
                 "feature_count": self.feature_count,
                 "features": self.features,
+                "signals_available": self.signals_available,
+                "classification_basis": self.classification_basis,
                 "source": "quick_folder_check",
             }
             if self.prediction:
