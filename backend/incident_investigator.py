@@ -17,7 +17,7 @@ from typing import Any, Callable, Dict, List, Optional, Set
 
 logger = logging.getLogger(__name__)
 
-VALID_VERDICTS = {"confirmed_ransomware", "suspicious_activity", "false_positive"}
+VALID_VERDICTS = {"confirmed_ransomware", "suspicious_activity", "false_positive", "insufficient_evidence"}
 VALID_SEVERITIES = {"critical", "high", "medium", "low"}
 
 SUSPICIOUS_CMD_TOKENS = (
@@ -124,7 +124,66 @@ def build_investigation_context(evidence_bundle: Dict[str, Any]) -> Dict[str, An
     }
 
 
-def _heuristic_fallback(context: Dict[str, Any]) -> Dict[str, Any]:
+def _assess_evidence_coverage(evidence_bundle: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Evaluate Stage 2 evidence completeness for Stage 3 investigation.
+    Returns missing_evidence records, deterministic confidence_cap, and whether
+    the bundle lacks any usable telemetry.
+    """
+    ev = evidence_bundle or {}
+    fs_sec = ev.get("filesystem") or {}
+    proc_sec = ev.get("processes") or {}
+    net_sec = ev.get("network") or {}
+    win_sec = ev.get("windows_event_logs") or {}
+    trigger = ev.get("trigger_event") or {}
+    corrs = ev.get("correlations") or {}
+
+    missing: List[Dict[str, str]] = []
+
+    has_fs = bool((fs_sec.get("events") or []) or int(fs_sec.get("count") or 0) > 0)
+    if not has_fs:
+        missing.append({"field": "filesystem", "reason": str(fs_sec.get("error") or "No filesystem events captured")})
+
+    has_proc = bool((proc_sec.get("processes") or []) or int(proc_sec.get("count") or 0) > 0)
+    if not has_proc:
+        missing.append({"field": "processes", "reason": str(proc_sec.get("error") or "No process telemetry captured")})
+
+    has_net = bool((net_sec.get("connections") or []) or int(net_sec.get("count") or 0) > 0)
+    if not has_net:
+        missing.append({"field": "network", "reason": str(net_sec.get("error") or "No network socket telemetry captured")})
+
+    has_win = bool((win_sec.get("events") or []) or int(win_sec.get("count") or 0) > 0)
+    if not has_win:
+        win_reason = (win_sec.get("errors") or {}).get("reason") if isinstance(win_sec.get("errors"), dict) else None
+        missing.append({"field": "windows_event_logs", "reason": str(win_sec.get("error") or win_reason or "No Windows event log entries captured")})
+
+    has_trigger = bool(trigger)
+    if not has_trigger:
+        missing.append({"field": "trigger_event", "reason": "No trigger event attached"})
+
+    has_corr = bool(
+        (corrs.get("correlated_pids") or [])
+        or (corrs.get("suspicious_processes") or [])
+        or int(corrs.get("external_connections_count") or 0) > 0
+    )
+
+    core_present = sum([1 if has_fs else 0, 1 if has_proc else 0, 1 if has_net else 0, 1 if has_win else 0])
+    is_stage2_bundle = ev.get("stage") == "evidence_collection" and bool(ev.get("collected_at"))
+    has_section_error = any(bool(s.get("error")) for s in (fs_sec, proc_sec, net_sec, win_sec) if isinstance(s, dict))
+
+    is_empty = (core_present == 0 and not has_trigger and not has_corr and (not is_stage2_bundle or has_section_error))
+    caps = {0: 0.0 if is_empty else 0.45, 1: 0.65, 2: 0.80, 3: 0.90, 4: 0.99}
+    confidence_cap = caps[core_present]
+
+    return {
+        "missing_evidence": missing,
+        "core_present": core_present,
+        "confidence_cap": confidence_cap,
+        "is_empty": is_empty,
+    }
+
+
+def _heuristic_fallback(context: Dict[str, Any], coverage: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Deterministic Cyber-Shields-inspired triage fallback when LLM is unavailable."""
     fs_count = int(context.get("filesystem_event_count") or 0)
     correlations = context.get("correlations") or {}
@@ -168,7 +227,33 @@ def _heuristic_fallback(context: Dict[str, Any]) -> Dict[str, Any]:
         facts.append(f"Detected {ext_conns} external network connection(s).")
         mitre.append({"id": "T1071", "name": "Application Layer Protocol"})
 
-    score = round(min(score, 0.99), 2)
+    cov = coverage or {"missing_evidence": [], "confidence_cap": 0.99, "is_empty": False}
+    if cov["is_empty"]:
+        return {
+            "stage": "incident_investigation",
+            "investigated_at": datetime.now(timezone.utc).isoformat(),
+            "analysis_source": "heuristic_fallback",
+            "verdict": "insufficient_evidence",
+            "confidence_score": 0.0,
+            "confidence_cap": 0.0,
+            "severity": "low",
+            "attack_chain_summary": "Insufficient telemetry evidence to evaluate incident verdict.",
+            "mitre_techniques": [],
+            "indicators_of_compromise": {
+                "pids": [],
+                "exe_paths": [],
+                "cmdlines": [],
+                "remote_addresses": [],
+            },
+            "recommended_containment": [
+                "Collect complete Stage 2 evidence bundle before making containment decisions."
+            ],
+            "confirmed_facts": [],
+            "ai_hypotheses": [],
+            "missing_evidence": cov["missing_evidence"],
+        }
+
+    score = round(min(score, 0.99, float(cov["confidence_cap"])), 2)
     if score >= 0.75:
         verdict, severity = "confirmed_ransomware", "critical"
     elif score >= 0.45:
@@ -182,6 +267,7 @@ def _heuristic_fallback(context: Dict[str, Any]) -> Dict[str, Any]:
         "analysis_source": "heuristic_fallback",
         "verdict": verdict,
         "confidence_score": score,
+        "confidence_cap": float(cov["confidence_cap"]),
         "severity": severity,
         "attack_chain_summary": (
             " | ".join(facts) if facts else "No significant ransomware indicators correlated."
@@ -206,6 +292,7 @@ def _heuristic_fallback(context: Dict[str, Any]) -> Dict[str, Any]:
         ),
         "confirmed_facts": facts,
         "ai_hypotheses": [],
+        "missing_evidence": cov["missing_evidence"],
     }
 
 
@@ -250,7 +337,8 @@ def investigate_incident(
     Investigate a Stage 2 evidence bundle using an LLM client, falling back
     deterministically to heuristic correlation if the LLM is unavailable.
     """
-    context = build_investigation_context(evidence_bundle)
+    coverage = _assess_evidence_coverage(evidence_bundle or {})
+    context = build_investigation_context(evidence_bundle or {})
     caller = llm_client or _default_openai_call
 
     try:
@@ -258,6 +346,13 @@ def investigate_incident(
     except ImportError:
         from triage_engine import classify_ransomware_type
     triage = classify_ransomware_type(evidence_bundle=evidence_bundle)
+
+    if coverage["is_empty"] and llm_client is None:
+        res = _heuristic_fallback(context, coverage=coverage)
+        res["ransomware_type"] = triage["ransomware_type"]
+        res["triage_confidence"] = triage["confidence"]
+        res["matched_indicators"] = triage["matched_indicators"]
+        return res
 
     try:
         parsed = caller(context)
@@ -267,13 +362,15 @@ def investigate_incident(
         verdict = str(parsed.get("verdict", "suspicious_activity")).lower()
         if verdict not in VALID_VERDICTS:
             verdict = "suspicious_activity"
+        if coverage["is_empty"]:
+            verdict = "insufficient_evidence"
 
         severity = str(parsed.get("severity", "medium")).lower()
         if severity not in VALID_SEVERITIES:
             severity = "medium"
 
         conf = float(parsed.get("confidence_score", 0.5))
-        conf = round(max(0.0, min(1.0, conf)), 2)
+        conf = round(max(0.0, min(1.0, conf, float(coverage["confidence_cap"]))), 2)
 
         return {
             "stage": "incident_investigation",
@@ -281,6 +378,7 @@ def investigate_incident(
             "analysis_source": "llm",
             "verdict": verdict,
             "confidence_score": conf,
+            "confidence_cap": float(coverage["confidence_cap"]),
             "severity": severity,
             "ransomware_type": triage["ransomware_type"],
             "triage_confidence": triage["confidence"],
@@ -291,10 +389,11 @@ def investigate_incident(
             "recommended_containment": parsed.get("recommended_containment") or [],
             "confirmed_facts": parsed.get("confirmed_facts") or [],
             "ai_hypotheses": parsed.get("ai_hypotheses") or [],
+            "missing_evidence": coverage["missing_evidence"],
         }
     except Exception as err:
         logger.warning("LLM investigation unavailable (%s); using heuristic fallback.", err)
-        res = _heuristic_fallback(context)
+        res = _heuristic_fallback(context, coverage=coverage)
         res["ransomware_type"] = triage["ransomware_type"]
         res["triage_confidence"] = triage["confidence"]
         res["matched_indicators"] = triage["matched_indicators"]
