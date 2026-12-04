@@ -65,6 +65,8 @@ class IncidentManager:
         runbook_execution: Optional[Dict[str, Any]] = None,
         incident_id: Optional[str] = None,
         ransomware_type: Optional[str] = None,
+        source: str = "watchdog",
+        related_incident_id: Optional[str] = None,
     ) -> Dict[str, Any]:
         incident_id = incident_id or f"INC-{uuid.uuid4().hex[:10].upper()}"
         inferred_type = ransomware_type or (investigation_summary or {}).get("ransomware_type")
@@ -89,6 +91,8 @@ class IncidentManager:
 
         ticket = {
             "incident_id": incident_id,
+            "source": source,
+            "related_incident_id": related_incident_id,
             "status": "OPEN",
             "severity": severity,
             "confidence": confidence,

@@ -1,4 +1,4 @@
-﻿# ARGUS Unified Launcher — Starts Backend (Flask + Socket.IO) and Frontend (Vite)
+# ARGUS Unified Launcher — Starts Backend (Flask + Socket.IO) and Frontend (Vite)
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $Root

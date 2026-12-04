@@ -12,7 +12,12 @@ import Detection from "./pages/Detection";
 import History from "./pages/History";
 import Settings from "./pages/Settings";
 import ArgusApp from "./argus/main";
+import { createArgusAdapter } from "./services/argusAdapter";
 import { demoPhases } from "./data/mockData";
+
+if (typeof window !== "undefined" && !window.argusAdapter) {
+  window.argusAdapter = createArgusAdapter();
+}
 
 const DemoContext = createContext<any>(null);
 export const useDemo = () => useContext(DemoContext);

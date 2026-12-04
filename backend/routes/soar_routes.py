@@ -121,18 +121,42 @@ def execute_response(action_id: str):
 @soar_bp.route("/incidents", methods=["GET", "POST"])
 def incidents():
     if request.method == "GET":
-        return jsonify({"incidents": incident_manager.list_incidents()}), 200
+        items = incident_manager.list_incidents()
+        status_q = (request.args.get("status") or "").strip().upper()
+        source_q = (request.args.get("source") or "").strip().lower()
+        risk_min = request.args.get("risk_score_min", type=float)
+        if status_q:
+            items = [i for i in items if str(i.get("status", "")).upper() == status_q]
+        if source_q:
+            items = [i for i in items if str(i.get("source", "watchdog")).lower() == source_q]
+        if risk_min is not None:
+            items = [i for i in items if float(i.get("confidence", 0.0)) >= risk_min]
+        page = max(1, request.args.get("page", default=1, type=int) or 1)
+        limit = min(100, max(1, request.args.get("limit", default=50, type=int) or 50))
+        start = (page - 1) * limit
+        return jsonify({"incidents": items[start : start + limit], "total": len(items), "page": page, "limit": limit}), 200
     payload = request.get_json(silent=True) or {}
     try:
+        evidence_ref = payload.get("evidence_ref") or {}
+        if payload.get("file_path") and not evidence_ref.get("file_path"):
+            evidence_ref = {**evidence_ref, "file_path": payload.get("file_path")}
+        if payload.get("file_hash") and not evidence_ref.get("file_hash"):
+            evidence_ref = {**evidence_ref, "file_hash": payload.get("file_hash")}
+        inv_summary = payload.get("investigation_summary")
+        if payload.get("note") and not inv_summary:
+            inv_summary = {"note": payload.get("note")}
+        default_src = "user" if (payload.get("file_path") or payload.get("note")) else "watchdog"
         ticket = incident_manager.create_incident(
             incident_id=payload.get("incident_id"),
             severity=payload.get("severity", "medium"),
-            confidence=float(payload.get("confidence", 0.5)),
+            confidence=float(payload.get("risk_score", payload.get("confidence", 0.5))),
             affected_endpoints=payload.get("affected_endpoints", []),
-            evidence_ref=payload.get("evidence_ref"),
-            investigation_summary=payload.get("investigation_summary"),
+            evidence_ref=evidence_ref,
+            investigation_summary=inv_summary,
             runbook_execution=payload.get("runbook_execution"),
             ransomware_type=payload.get("ransomware_type"),
+            source=payload.get("source", default_src),
+            related_incident_id=payload.get("related_incident_id"),
         )
         return jsonify(ticket), 201
     except PersistenceError as err:
@@ -185,3 +209,97 @@ def get_incident_pdf(incident_id: str):
         mimetype="application/pdf",
         headers={"Content-Disposition": f'attachment; filename="{incident_id}.pdf"'},
     )
+
+
+_notifications: list[dict] = []
+
+
+def _transition_error(current: str, expected: str):
+    return jsonify({
+        "error": {
+            "code": "INVALID_TRANSITION",
+            "message": f"Incident is '{current}', expected '{expected}'",
+        }
+    }), 409
+
+
+@soar_bp.route("/incidents/<incident_id>/classify", methods=["POST"])
+def classify_incident(incident_id: str):
+    ticket = incident_manager.get_incident(incident_id)
+    if not ticket:
+        return jsonify({"error": "Incident not found"}), 404
+    if str(ticket.get("status", "")).upper() != "OPEN":
+        return _transition_error(ticket.get("status", ""), "OPEN")
+    payload = request.get_json(silent=True) or {}
+    if payload.get("classification"):
+        ticket["ransomware_type"] = payload["classification"]
+    incident_manager.update_status(incident_id, "INVESTIGATING")
+    return jsonify(ticket), 200
+
+
+@soar_bp.route("/incidents/<incident_id>/runbook", methods=["POST"])
+def run_incident_runbook(incident_id: str):
+    ticket = incident_manager.get_incident(incident_id)
+    if not ticket:
+        return jsonify({"error": "Incident not found"}), 404
+    if str(ticket.get("status", "")).upper() != "INVESTIGATING":
+        return _transition_error(ticket.get("status", ""), "INVESTIGATING")
+    payload = request.get_json(silent=True) or {}
+    verdict = str(payload.get("classification") or ticket.get("ransomware_type") or "").lower()
+    if verdict in ("benign", "false_positive", "safe"):
+        incident_manager.update_status(incident_id, "CLOSED")
+        return jsonify({"incident": ticket, "response_actions": []}), 200
+    incident_manager.update_status(incident_id, "AWAITING_APPROVAL")
+    return jsonify({"incident": ticket, "response_actions": ticket.get("response_actions", [])}), 200
+
+
+@soar_bp.route("/incidents/<incident_id>/resolve", methods=["POST"])
+def resolve_incident(incident_id: str):
+    ticket = incident_manager.get_incident(incident_id)
+    if not ticket:
+        return jsonify({"error": "Incident not found"}), 404
+    if str(ticket.get("status", "")).upper() != "IN_RESPONSE":
+        return _transition_error(ticket.get("status", ""), "IN_RESPONSE")
+    incident_manager.update_status(incident_id, "RESOLVED")
+    return jsonify(ticket), 200
+
+
+@soar_bp.route("/incidents/<incident_id>/close", methods=["POST"])
+def close_incident(incident_id: str):
+    ticket = incident_manager.get_incident(incident_id)
+    if not ticket:
+        return jsonify({"error": "Incident not found"}), 404
+    if str(ticket.get("status", "")).upper() != "RESOLVED":
+        return _transition_error(ticket.get("status", ""), "RESOLVED")
+
+    payload = request.get_json(silent=True) or {}
+    ver_status = str((ticket.get("verification_result") or {}).get("status", "")).upper()
+    override_reason = (payload.get("override_reason") or "").strip()
+    approved_by = (payload.get("approved_by") or "").strip()
+    if ver_status != "PASSED":
+        if not (override_reason and approved_by):
+            return jsonify({
+                "error": {
+                    "code": "VERIFICATION_REQUIRED",
+                    "message": "Stage 7 verification must be PASSED, or provide override_reason and approved_by",
+                }
+            }), 409
+        ticket["closure_override"] = {"override_reason": override_reason, "approved_by": approved_by}
+
+    incident_manager.update_status(incident_id, "CLOSED")
+    from datetime import datetime, timezone
+    note = {
+        "incident_id": incident_id,
+        "status": "CLOSED",
+        "summary": f"Issue {ticket.get('ransomware_type') or 'incident'} resolved and closed.",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    _notifications.append(note)
+    return jsonify({"incident": ticket, "notification": note}), 200
+
+
+@soar_bp.route("/notifications", methods=["GET"])
+def list_notifications():
+    since = request.args.get("since")
+    items = [n for n in _notifications if not since or n["created_at"] >= since]
+    return jsonify({"notifications": items}), 200
