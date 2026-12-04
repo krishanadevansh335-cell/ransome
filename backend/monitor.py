@@ -232,6 +232,15 @@ class SystemMonitorService:
         except Exception as err:
             logger.debug("DecoyManager initialization skipped: %s", err)
             self.decoy_manager = None
+        try:
+            try:
+                from backend.network_monitor import NetworkMonitor
+            except ImportError:
+                from network_monitor import NetworkMonitor
+            self.network_monitor = NetworkMonitor(on_events=self._record_network_events)
+        except Exception as err:
+            logger.debug("NetworkMonitor initialization skipped: %s", err)
+            self.network_monitor = None
         self._load_persisted_settings()
 
     @property
@@ -869,6 +878,8 @@ class SystemMonitorService:
         self._new_window()
         self.window_thread = threading.Thread(target=self._window_worker, name="layer2-window-worker", daemon=True)
         self.window_thread.start()
+        if self.network_monitor is not None:
+            self.network_monitor.start()
         self.started_event.set()
         broadcast_status_change({"active": True, "status": "monitoring", "monitored_directory": self.monitored_directory})
         logger.info("Live Watchdog monitoring started: %s", self.monitored_directory)
@@ -894,8 +905,16 @@ class SystemMonitorService:
             self._finalize_window()
         if self.decoy_manager is not None:
             self.decoy_manager.cleanup()
+        if self.network_monitor is not None:
+            self.network_monitor.stop()
         broadcast_status_change({"active": False, "status": "idle", "monitored_directory": self.monitored_directory})
         return True
+
+    def _record_network_events(self, events: list[dict]) -> None:
+        """Append network delta events into events_buffer (without touching 33-feature ML vector)."""
+        with self.lock:
+            for ev in events:
+                self.events_buffer.appendleft(ev)
 
     def record_event(self, event_record: dict, timestamp: float | None = None) -> None:
         timestamp = timestamp or time.time()
@@ -966,6 +985,7 @@ class SystemMonitorService:
                 "active": self.is_running,
                 "is_ready": self.is_ready,
                 "honeypot_decoys_deployed": len(self.decoy_manager.deployed_paths) if self.decoy_manager else 0,
+                "network_monitor": self.network_monitor.get_status() if self.network_monitor else {"running": False, "coverage": "unavailable"},
                 "monitored_directory": self.monitored_directory,
                 "uptime_seconds": uptime,
                 "event_count": len(self.events_buffer),
