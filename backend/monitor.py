@@ -770,9 +770,14 @@ class SystemMonitorService:
         self.latest_prediction = prediction
         self.latest_risk_decision = risk
         self.latest_alert = alert
-        self.latest_classification = prediction.get("classification", "SAFE")
-        self.latest_risk_score = float(risk.get("risk_score", 0.0))
-        self.latest_risk_level = risk.get("risk_level", "LOW")
+        if prediction.get("performed") is False or prediction.get("error"):
+            self.latest_classification = "MODEL_ERROR"
+            self.latest_risk_score = 0.0
+            self.latest_risk_level = "DETECTION_UNAVAILABLE"
+        else:
+            self.latest_classification = prediction.get("classification", "MODEL_ERROR")
+            self.latest_risk_score = float(risk.get("risk_score", 0.0))
+            self.latest_risk_level = risk.get("risk_level", "DETECTION_UNAVAILABLE")
 
         triage_data = None
         rulebook_data = None
