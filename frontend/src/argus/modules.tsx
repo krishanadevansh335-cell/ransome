@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Stage5ApprovalPanel, type Stage5PendingAction } from "./Stage5ApprovalPanel";
 import {
   Activity,
   ListFilter,
@@ -319,6 +320,20 @@ export function Modules({
   );
   const [run, R] = useState(0);
   const [incidentId, setIncidentId] = useState("");
+  const [pendingActions, setPendingActions] = useState<Stage5PendingAction[]>([]);
+
+  const refreshApprovals = async () => {
+    try {
+      const res = await window.argusAdapter?.soar?.listPendingApprovals();
+      if (res?.pending_actions) setPendingActions(res.pending_actions);
+    } catch {
+      // Backend offline or unavailable
+    }
+  };
+
+  useEffect(() => {
+    refreshApprovals();
+  }, [data?.asOf]);
   const routines = [
     "Triage file activity",
     "Review endpoint evidence",
@@ -405,8 +420,27 @@ export function Modules({
           </ol>
           <footer>
             <CheckCircle2 size={14} />
-            Approval and execution services unavailable
+            Live Stage 5 SOAR Approval & Execution
           </footer>
+          <Stage5ApprovalPanel
+            actions={pendingActions}
+            onApprove={async (id) => {
+              await window.argusAdapter?.soar?.approveAction(id);
+              await refreshApprovals();
+            }}
+            onReject={async (id) => {
+              await window.argusAdapter?.soar?.rejectAction(id);
+              await refreshApprovals();
+            }}
+            onExecute={async (id, dryRun) => {
+              await window.argusAdapter?.soar?.executeAction(id, dryRun);
+              await refreshApprovals();
+            }}
+            onVerify={async (incId) => {
+              await window.argusAdapter?.soar?.verifyIncident(incId, true);
+              await refreshApprovals();
+            }}
+          />
         </Panel>
       );
     case "AI Investigator": {
