@@ -1,0 +1,80 @@
+{
+  "empty": {
+    "stage": "incident_investigation",
+    "analysis_source": "heuristic_fallback",
+    "verdict": "false_positive",
+    "confidence_score": 0.15,
+    "severity": "low",
+    "attack_chain_summary": "No significant ransomware indicators correlated.",
+    "mitre_techniques": [],
+    "indicators_of_compromise": {
+      "pids": [],
+      "exe_paths": [],
+      "cmdlines": [],
+      "remote_addresses": []
+    },
+    "recommended_containment": [
+      "Continue passive monitoring; no containment required."
+    ],
+    "confirmed_facts": [],
+    "ai_hypotheses": [],
+    "ransomware_type": "INSUFFICIENT_EVIDENCE",
+    "triage_confidence": 0.0,
+    "matched_indicators": []
+  },
+  "benign": {
+    "stage": "incident_investigation",
+    "analysis_source": "heuristic_fallback",
+    "verdict": "false_positive",
+    "confidence_score": 0.15,
+    "severity": "low",
+    "attack_chain_summary": "No significant ransomware indicators correlated.",
+    "mitre_techniques": [],
+    "indicators_of_compromise": {
+      "pids": [],
+      "exe_paths": [],
+      "cmdlines": [],
+      "remote_addresses": []
+    },
+    "recommended_containment": [
+      "Continue passive monitoring; no containment required."
+    ],
+    "confirmed_facts": [],
+    "ai_hypotheses": [],
+    "ransomware_type": "INSUFFICIENT_EVIDENCE",
+    "triage_confidence": 0.0,
+    "matched_indicators": []
+  },
+  "suspicious": {
+    "stage": "incident_investigation",
+    "analysis_source": "heuristic_fallback",
+    "verdict": "false_positive",
+    "confidence_score": 0.25,
+    "severity": "low",
+    "attack_chain_summary": "Detected 3 external network connection(s).",
+    "mitre_techniques": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol"
+      }
+    ],
+    "indicators_of_compromise": {
+      "pids": [],
+      "exe_paths": [],
+      "cmdlines": [],
+      "remote_addresses": []
+    },
+    "recommended_containment": [
+      "Continue passive monitoring; no containment required."
+    ],
+    "confirmed_facts": [
+      "Detected 3 external network connection(s)."
+    ],
+    "ai_hypotheses": [],
+    "ransomware_type": "RaaS",
+    "triage_confidence": 0.45,
+    "matched_indicators": [
+      "Shadow-copy / backup tampering command detected (T1490)"
+    ]
+  }
+}

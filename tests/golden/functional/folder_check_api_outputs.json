@@ -1,0 +1,64 @@
+{
+  "inaccessible_system": {
+    "status_code": 400,
+    "body": {
+      "error": "Directory 'C:\\Windows\\System32' is a protected system location and cannot be scanned.",
+      "status": "error"
+    }
+  },
+  "inaccessible_missing": {
+    "status_code": 400,
+    "body": {
+      "status": "error",
+      "has_error": true
+    }
+  },
+  "empty": {
+    "start_status_code": 202,
+    "status": "NO_ACTIVITY_OBSERVED",
+    "events_observed_gt_0": false,
+    "feature_count": 33,
+    "prediction": null,
+    "risk_level": null,
+    "has_triage": false,
+    "triage_type": null,
+    "has_pre_existing_scan": false,
+    "has_signals_available": false
+  },
+  "benign": {
+    "start_status_code": 202,
+    "status": "COMPLETED",
+    "events_observed_gt_0": true,
+    "feature_count": 33,
+    "prediction": null,
+    "risk_level": "LOW",
+    "has_triage": false,
+    "triage_type": null,
+    "has_pre_existing_scan": false,
+    "has_signals_available": false
+  },
+  "suspicious": {
+    "start_status_code": 202,
+    "status": "COMPLETED",
+    "events_observed_gt_0": true,
+    "feature_count": 33,
+    "prediction": null,
+    "risk_level": "GUARDED",
+    "has_triage": false,
+    "triage_type": null,
+    "has_pre_existing_scan": false,
+    "has_signals_available": false
+  },
+  "large_pre_existing": {
+    "start_status_code": 202,
+    "status": "NO_ACTIVITY_OBSERVED",
+    "events_observed_gt_0": false,
+    "feature_count": 33,
+    "prediction": null,
+    "risk_level": null,
+    "has_triage": false,
+    "triage_type": null,
+    "has_pre_existing_scan": false,
+    "has_signals_available": false
+  }
+}

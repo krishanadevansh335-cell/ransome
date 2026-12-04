@@ -1,0 +1,45 @@
+{
+  "classify_empty": {
+    "ransomware_type": "INSUFFICIENT_EVIDENCE",
+    "confidence": 0.0,
+    "matched_indicators": [],
+    "label_version": "2.0"
+  },
+  "classify_crypto": {
+    "ransomware_type": "Crypto-Ransomware",
+    "confidence": 0.75,
+    "matched_indicators": [
+      "High file entropy (avg=7.80, max=7.95)",
+      "Rapid file rename/encryption burst (renamed=25)"
+    ],
+    "label_version": "2.0"
+  },
+  "classify_double_extortion": {
+    "ransomware_type": "Modern / Double Extortion",
+    "confidence": 0.8,
+    "matched_indicators": [
+      "Suspicious outbound external network connections (3)",
+      "Potential data staging/exfiltration command-line tool detected"
+    ],
+    "label_version": "2.0"
+  },
+  "triage_threat_empty": {
+    "ransomware_type": "CRYPTO_RANSOMWARE",
+    "display_name": "Crypto-Ransomware",
+    "confidence": 0.78,
+    "matched_indicators": [
+      "Behavioral ransomware signature"
+    ],
+    "triage_source": "stub_v1"
+  },
+  "triage_threat_crypto": {
+    "ransomware_type": "CRYPTO_RANSOMWARE",
+    "display_name": "Crypto-Ransomware",
+    "confidence": 0.91,
+    "matched_indicators": [
+      "High average entropy (7.80)",
+      "File renames observed (25)"
+    ],
+    "triage_source": "stub_v1"
+  }
+}
