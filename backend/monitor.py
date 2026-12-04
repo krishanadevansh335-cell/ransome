@@ -50,6 +50,14 @@ SETTINGS_FILE = PROJECT_ROOT / "monitoring" / "settings.json"
 WINDOW_SECONDS = 30.0
 
 
+def _resolve_settings_file() -> Path:
+    """Resolve settings persistence path (env override for test/portable isolation)."""
+    override = os.getenv("ARGUS_SETTINGS_PATH", "").strip()
+    if override:
+        return Path(override)
+    return SETTINGS_FILE
+
+
 def validate_monitored_directory(candidate: str | None) -> tuple[bool, str, str | None]:
     """
     Validate that candidate is a valid, existing, accessible directory
@@ -213,14 +221,29 @@ class SystemMonitorService:
         self.latest_prediction_id: int | None = None
         self.window_thread: threading.Thread | None = None
         self.stop_event = Event()
+        self.started_event = Event()
         self.handler = NormalizedEventHandler(self)
         self._load_persisted_settings()
 
+    @property
+    def is_monitoring(self) -> bool:
+        return self.is_running
+
+    @property
+    def is_ready(self) -> bool:
+        return bool(
+            self.is_running
+            and self.started_event.is_set()
+            and self.observer is not None
+            and self.observer.is_alive()
+        )
+
     def _load_persisted_settings(self) -> None:
-        """Load persisted settings from monitoring/settings.json if available."""
+        """Load persisted settings from configured settings file if available."""
         try:
-            if SETTINGS_FILE.exists():
-                with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
+            settings_path = _resolve_settings_file()
+            if settings_path.exists():
+                with open(settings_path, "r", encoding="utf-8") as f:
                     stored = json.load(f)
                 if isinstance(stored, dict):
                     if "detection_sensitivity" in stored:
@@ -258,9 +281,10 @@ class SystemMonitorService:
             logger.debug("Could not load persisted settings: %s", err)
 
     def _save_persisted_settings(self) -> None:
-        """Save settings to monitoring/settings.json for persistence across backend restarts."""
+        """Save settings to configured settings file for persistence across restarts."""
         try:
-            SETTINGS_FILE.parent.mkdir(parents=True, exist_ok=True)
+            settings_path = _resolve_settings_file()
+            settings_path.parent.mkdir(parents=True, exist_ok=True)
             recent = list(self.settings.get("recent_monitored_directories", []))
             if self.monitored_directory:
                 if self.monitored_directory in recent:
@@ -268,7 +292,7 @@ class SystemMonitorService:
                 recent.insert(0, self.monitored_directory)
             self.settings["recent_monitored_directories"] = recent[:5]
 
-            with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
+            with open(settings_path, "w", encoding="utf-8") as f:
                 json.dump({
                     "detection_sensitivity": self.settings.get("detection_sensitivity", "BALANCED"),
                     "notification_preference": self.settings.get("notification_preference", "ALL"),
@@ -819,6 +843,7 @@ class SystemMonitorService:
             self.latest_risk_level = "LOW"
             self.latest_classification = "SAFE"
             self.stop_event.clear()
+            self.started_event.clear()
             self.observer = Observer()
             self.observer.schedule(self.handler, self.monitored_directory, recursive=True)
             self.observer.start()
@@ -827,6 +852,7 @@ class SystemMonitorService:
         self._new_window()
         self.window_thread = threading.Thread(target=self._window_worker, name="layer2-window-worker", daemon=True)
         self.window_thread.start()
+        self.started_event.set()
         broadcast_status_change({"active": True, "status": "monitoring", "monitored_directory": self.monitored_directory})
         logger.info("Live Watchdog monitoring started: %s", self.monitored_directory)
         return True
@@ -835,6 +861,7 @@ class SystemMonitorService:
         with self.lock:
             was_running = self.is_running
             self.is_running = False
+            self.started_event.clear()
             observer = self.observer
             self.observer = None
         self.stop_event.set()
@@ -918,6 +945,7 @@ class SystemMonitorService:
                 "host": os.getenv("COMPUTERNAME") or os.getenv("HOSTNAME") or "ENDPOINT-01",
                 "status": "monitoring" if self.is_running else "idle",
                 "active": self.is_running,
+                "is_ready": self.is_ready,
                 "monitored_directory": self.monitored_directory,
                 "uptime_seconds": uptime,
                 "event_count": len(self.events_buffer),

@@ -11,6 +11,14 @@ from backend.app import create_app
 from backend.monitor import SystemMonitorService
 
 
+@pytest.fixture(autouse=True)
+def isolated_settings_file(tmp_path, monkeypatch):
+    """Isolate monitor settings persistence away from workspace monitoring/settings.json."""
+    settings_path = tmp_path / "settings.json"
+    monkeypatch.setenv("ARGUS_SETTINGS_PATH", str(settings_path))
+    yield settings_path
+
+
 @pytest.fixture
 def client():
     app = create_app()
@@ -69,8 +77,8 @@ def test_watchdog_event_capture_and_normalization(client, temp_monitor_dir):
     assert start_resp.status_code == 200
     assert start_resp.get_json()["active"] is True
 
-    # Wait for Watchdog observer to attach
-    time.sleep(0.3)
+    # Wait for Watchdog observer readiness handshake
+    assert _wait_until(lambda: client.get("/api/monitoring/status").get_json().get("is_ready") is True)
 
     # 1. Create file
     test_path = os.path.join(temp_monitor_dir, "sample_document.docx")
@@ -117,7 +125,7 @@ def test_event_prediction_pipeline_integration(temp_monitor_dir):
     service = SystemMonitorService(auto_collect_evidence=False)
     try:
         service.start(directory=temp_monitor_dir)
-        time.sleep(0.3)
+        assert _wait_until(lambda: service.is_ready is True)
 
         test_file = os.path.join(temp_monitor_dir, "pipeline_test.txt")
         with open(test_file, "w") as f:
