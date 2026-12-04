@@ -35,11 +35,11 @@ export async function getMonitoringState(): Promise<any> {
       demo: false,
       error: true,
       host: "ENDPOINT-01",
-      status: "idle",
-      risk_score: 0,
-      confidence: 99.0,
+      status: "unavailable",
+      risk_score: null,
+      confidence: null,
       stage: 0,
-      classification: "SAFE"
+      classification: "BACKEND_UNAVAILABLE"
     };
   }
 }

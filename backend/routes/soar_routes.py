@@ -150,8 +150,8 @@ def verify_incident(incident_id: str):
     payload = request.get_json(silent=True) or {}
     result = resolution_verifier.verify_resolution(
         incident=ticket,
-        post_containment_fs_events=payload.get("post_containment_fs_events", []),
-        active_malicious_pids=payload.get("active_malicious_pids", []),
+        post_containment_fs_events=payload.get("post_containment_fs_events"),
+        active_malicious_pids=payload.get("active_malicious_pids"),
         containment_confirmed=bool(payload.get("containment_confirmed", False)),
     )
     ticket["verification_result"] = result

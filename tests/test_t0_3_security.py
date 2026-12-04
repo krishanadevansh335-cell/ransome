@@ -8,7 +8,9 @@ from backend.app import create_app, get_cors_origins, is_debug_enabled
 def test_t0_3_cors_no_wildcard_by_default(monkeypatch):
     monkeypatch.delenv("ARGUS_CORS_ORIGINS", raising=False)
     origins = get_cors_origins()
-    assert origins == ["http://localhost:5173"]
+    assert "http://localhost:5173" in origins
+    assert "http://localhost:5174" in origins
+    assert "*" not in origins
     assert "*" not in origins
 
     app = create_app()

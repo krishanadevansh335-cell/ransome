@@ -71,7 +71,18 @@ class SocketService {
     };
   }
 
+  private recentEventKeys = new Set<string>();
+
   private notifyListeners(data: any) {
+    const key = data?.id || data?.alert_id || (data?.incident_id && data?.timestamp ? `${data.incident_id}:${data.timestamp}` : null);
+    if (key) {
+      if (this.recentEventKeys.has(String(key))) return;
+      this.recentEventKeys.add(String(key));
+      if (this.recentEventKeys.size > 200) {
+        const first = this.recentEventKeys.values().next().value;
+        if (first) this.recentEventKeys.delete(first);
+      }
+    }
     this.listeners.forEach((listener) => {
       try {
         listener(data);
