@@ -10,7 +10,9 @@ sys.path.insert(0, WORKSPACE)
 
 from backend.monitor import SystemMonitorService, validate_monitored_directory
 
-def test_dynamic_portability_and_directory_switching():
+def test_dynamic_portability_and_directory_switching(tmp_path, monkeypatch):
+    import backend.monitor as monitor_mod
+    monkeypatch.setattr(monitor_mod, "SETTINGS_FILE", tmp_path / "settings.json")
     print("=== 1. TEST STARTUP WITH EMPTY SETTINGS ===")
     monitor = SystemMonitorService()
     settings = monitor.get_settings()
