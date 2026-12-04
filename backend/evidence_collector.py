@@ -12,6 +12,8 @@ Collects and correlates:
 from __future__ import annotations
 
 import getpass
+import hashlib
+import json
 import logging
 import platform
 import socket
@@ -280,7 +282,7 @@ class EvidenceCollector:
             if c.get("raddr") and not c["raddr"].startswith(("127.0.0.1:", "::1:"))
         ]
 
-        return {
+        bundle = {
             "stage": "evidence_collection",
             "collected_at": _utc_now_iso(),
             "endpoint": self.collect_endpoint_metadata(),
@@ -299,6 +301,9 @@ class EvidenceCollector:
                 "external_connections_count": len(external_connections),
             },
         }
+        canonical = json.dumps(bundle, sort_keys=True, default=str).encode("utf-8")
+        bundle["sha256_integrity_hash"] = hashlib.sha256(canonical).hexdigest()
+        return bundle
 
     collect_bundle = collect_evidence_bundle
 

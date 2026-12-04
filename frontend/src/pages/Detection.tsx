@@ -250,64 +250,6 @@ export default function Detection() {
             </div>
           )}
 
-          {(d?.triage || d?.rulebook) && (
-            <div className="alert-panel-box" style={{ marginTop: 16, borderColor: "rgba(56, 189, 248, 0.35)" }}>
-              <div className="section-kicker">STAGE 2 &amp; 3 — THREAT IDENTIFICATION &amp; AUTOMATED RESPONSE</div>
-              {d?.triage && (
-                <div style={{ marginTop: 8, marginBottom: 10 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <strong style={{ color: "#38bdf8", fontSize: "13px" }}>
-                      Type: {d.triage.display_name}
-                    </strong>
-                    <span style={{ color: "#8a98a8", fontSize: "11px" }}>
-                      Confidence: {(d.triage.confidence * 100).toFixed(0)}%
-                    </span>
-                  </div>
-                  {Array.isArray(d.triage.matched_indicators) && d.triage.matched_indicators.length > 0 && (
-                    <div style={{ marginTop: 4, color: "#9fb0c2", fontSize: "11px" }}>
-                      Clues: {d.triage.matched_indicators.join(" • ")}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {d?.rulebook && (
-                <div style={{ marginTop: 8 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-                    <span style={{ color: "#cbd5e1", fontSize: "11px", fontWeight: 600 }}>
-                      Automated Rulebook ({d.rulebook.status})
-                    </span>
-                    <span style={{ color: "#4ade80", fontSize: "10px" }}>AUTO-EXECUTED</span>
-                  </div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                    {d.rulebook.steps.map((step: any) => (
-                      <div
-                        key={step.step_id}
-                        style={{
-                          padding: "6px 8px",
-                          background: "rgba(15, 23, 42, 0.55)",
-                          borderRadius: 6,
-                          border: "1px solid rgba(148, 163, 184, 0.15)",
-                          fontSize: "11px",
-                        }}
-                      >
-                        <div style={{ display: "flex", justifyContent: "space-between" }}>
-                          <strong style={{ color: "#e2e8f0" }}>
-                            [{step.phase}] {step.title}
-                          </strong>
-                          <span style={{ color: step.status === "COMPLETED" ? "#4ade80" : "#fbbf24" }}>
-                            {step.status}
-                          </span>
-                        </div>
-                        <div style={{ color: "#94a3b8", marginTop: 2 }}>{step.action}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
           <div style={{ marginTop: 16 }}>
             <button
               className="text-link"

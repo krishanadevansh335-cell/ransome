@@ -13,10 +13,8 @@ from werkzeug.utils import secure_filename
 
 try:
     from backend.detection_service import quick_check_manager, inspect_static_file
-    from backend.rulebook_engine import rulebook_executor
 except ImportError:
     from detection_service import quick_check_manager, inspect_static_file
-    from rulebook_engine import rulebook_executor
 
 logger = logging.getLogger(__name__)
 
@@ -101,15 +99,3 @@ def inspect_file_endpoint():
             "status": "error",
             "error": f"File inspection failed: {err}"
         }), 500
-
-
-@detection_bp.route("/rulebook/<execution_or_session_id>", methods=["GET"])
-def get_rulebook_execution(execution_or_session_id: str):
-    """Get live or completed automated Response Rulebook execution status."""
-    record = rulebook_executor.get_execution(execution_or_session_id)
-    if not record:
-        return jsonify({
-            "status": "error",
-            "error": f"Rulebook execution '{execution_or_session_id}' not found."
-        }), 404
-    return jsonify(record), 200

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARGUS Normalized Evidence Record",
+  "type": "object",
+  "required": [
+    "incident_id",
+    "endpoint_id",
+    "hostname",
+    "evidence_type",
+    "source_tool",
+    "collection_timestamp",
+    "sha256_integrity_hash",
+    "raw_evidence_reference"
+  ],
+  "properties": {
+    "incident_id": { "type": "string" },
+    "endpoint_id": { "type": "string" },
+    "hostname": { "type": "string" },
+    "evidence_type": {
+      "type": "string",
+      "enum": [
+        "filesystem_event",
+        "process_snapshot",
+        "network_connection",
+        "windows_event_log",
+        "registry_artifact",
+        "amcache_shimcache",
+        "memory_analysis",
+        "browser_artifact"
+      ]
+    },
+    "source_tool": {
+      "type": "string",
+      "enum": ["argus_native", "chimera", "cerberus"]
+    },
+    "collection_timestamp": { "type": "string", "format": "date-time" },
+    "event_timestamp": { "type": ["string", "null"], "format": "date-time" },
+    "process_id": { "type": ["integer", "null"] },
+    "parent_process_id": { "type": ["integer", "null"] },
+    "file_path": { "type": ["string", "null"] },
+    "file_hash": { "type": ["string", "null"] },
+    "network_connection": {
+      "type": ["object", "null"],
+      "properties": {
+        "protocol": { "type": "string" },
+        "local_address": { "type": "string" },
+        "remote_address": { "type": ["string", "null"] },
+        "status": { "type": "string" }
+      }
+    },
+    "event_id": { "type": ["integer", "null"] },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low", "info"]
+    },
+    "evidence_location": { "type": ["string", "null"] },
+    "sha256_integrity_hash": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+    "raw_evidence_reference": { "type": "string" }
+  },
+  "additionalProperties": false
+}

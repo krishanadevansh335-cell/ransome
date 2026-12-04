@@ -151,7 +151,19 @@ flowchart LR
 
 ---
 
-## J. Final Assessment
+## K. Verified Test Results & Stages 4–7 Technical Implementation Plan
+
+### Verified Test Results (`.venv` Python 3.13.15, `pytest 9.2.0`)
+- **Stage 1–3 & 8 E2E + Unit Suites (`tests/test_argus_pipeline_e2e.py`, `tests/test_evidence_collector.py`, `tests/test_incident_investigator.py`):** **10 passed, 1 skipped** (`test_stages_4_to_7_pending_implementation` skipped).
+- **Pre-existing Collection Error:** `tests/test_micro_probe.py` fails during collection (`FileNotFoundError: [WinError 3]` / `_queue.Empty` in `watchdog` `raw_obs.start()` at module import time).
+- **Note:** Stage 2 E2E tests use mocked `psutil` / Event Log telemetry; real Windows endpoint collection requires live integration testing on a Windows host.
+
+### Technical Implementation Plan for Missing Stages 4–7
+1. **Stage 6 (Persistent Incident Ticket Schema — P0):** Add `incidents`, `incident_evidence`, `runbook_executions`, and `approval_requests` tables to `database/schema.sql`, reusing `backend/database.py`.
+2. **Stage 4 (Runbook Engine — P1):** Create `backend/runbook_engine.py` with RootGuard-derived JSON runbooks, hybrid rule/AI selector, step state tracking (`PENDING` → `RUNNING` → `COMPLETED`/`FAILED`), and unit tests.
+3. **Stage 5 (Human Approval & Safe Response — P1):** Create `backend/response_manager.py` and `/api/responses/*` routes; block all containment actions until explicit human approval is recorded, with a dry-run/safe executor.
+4. **Stage 7 (Resolution Verification — P2):** Create `backend/resolution_verifier.py` to re-check endpoint isolation and post-containment file/process activity before allowing `RESOLVED` status.
+
 
 1. **What percentage of the intended system is genuinely implemented?**  
    **~25–30%** of the full 8-stage ARGUS vision (Stage 1 detection and Stage 8 basic PDF reporting + auth/UI shell are implemented; Stages 2–7 are largely absent).
@@ -169,3 +181,11 @@ flowchart LR
    Multi-source (network/Event Log) correlation, AI-powered incident investigation, runbook execution, human-approved endpoint isolation, incident ticketing, and post-containment resolution verification.
 8. **What is required for a complete end-to-end demonstration?**  
    Implementing Stages 2–7 (database schema, evidence collector, AI agent, runbook engine, approval-gated response, verification loop) and wiring them into the existing React frontend and `report_generator.py`.
+
+## L. Phase A – Persistent SOAR State Results
+
+- **Implemented (`database/schema.sql`, `backend/runbook_engine.py`, `backend/response_manager.py`, `backend/routes/runbook_routes.py`, `backend/routes/soar_routes.py`):**
+  - Added `runbook_executions`, `runbook_step_executions`, `response_actions`, `approval_requests`, and `soar_audit_events` tables with unique constraints (`uq_exec_step`, `uq_incident_action_target`, `uq_approval_action`) and foreign keys.
+  - Added transactional DB persistence via `get_db_cursor()`, restart recovery (`get_execution()`, `get_action()`, `list_pending_approvals()`), duplicate action prevention, concurrent approval/execution locking, and explicit `ConnectionError`/HTTP `503` when `ARGUS_REQUIRE_DB=1` (`strict_db=True`).
+- **Tested (SQLite-backed & Mocked DB Outage — `tests/test_phase_a_persistence.py`):** 5 passed (runbook/step restart recovery, pending/approved/rejected restart recovery, duplicate action prevention, concurrent approval rejection, explicit DB outage failure). Combined Phase A + Stages 4–8 suite: **25 passed in 5.98s**.
+- **Unverified in Live Environment:** Live MySQL 8.x server round-trip (MySQL server was not running on `127.0.0.1:3306` during test execution).
