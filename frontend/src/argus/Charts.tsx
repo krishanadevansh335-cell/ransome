@@ -21,7 +21,7 @@ export function ThreatCore({ data }: { data?: Snapshot }) {
   const risk = data?.risk;
   return (
     <Panel
-      title="ARGUS Threat Core"
+      title="Threat Core"
       icon={Radar}
       action={<span className="micro">RISK ENGINE</span>}
       className="core"

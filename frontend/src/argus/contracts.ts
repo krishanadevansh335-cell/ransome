@@ -20,6 +20,25 @@ export interface Incident {
   note: string;
 }
 export interface Snapshot {
+  health?: Partial<
+    Record<
+      | "cpu"
+      | "ram"
+      | "disk"
+      | "network"
+      | "uptime"
+      | "database"
+      | "socket"
+      | "watchdog"
+      | "model"
+      | "collector"
+      | "ai"
+      | "backend"
+      | "freshness"
+      | "adapter",
+      string
+    >
+  >;
   monitoring?: {
     running: boolean;
     directory: string;
@@ -59,15 +78,7 @@ export interface Snapshot {
 export interface SecurityAdapter {
   monitor?: MonitorController;
   exportDetectionPdf?(): Promise<Blob>;
-  soar?: {
-    listPendingApprovals(): Promise<any>;
-    approveAction(actionId: string, approver?: string, comment?: string): Promise<any>;
-    rejectAction(actionId: string, approver?: string, comment?: string): Promise<any>;
-    executeAction(actionId: string, dryRun?: boolean): Promise<any>;
-    verifyIncident(incidentId: string, containmentConfirmed?: boolean): Promise<any>;
-    exportIncidentPdf?(incidentId: string): Promise<Blob>;
-    chatAboutIncident?(incidentId: string, question: string): Promise<any>;
-  };
+  soar?: any;
   read(signal: AbortSignal): Promise<Snapshot>;
   subscribe?(
     update: (value: Snapshot) => void,

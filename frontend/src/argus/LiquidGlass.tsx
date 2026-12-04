@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion } from "motion/react";
 
 // Encode the surface normal in red and green for SVG's displacement filter.
 function bevelMap(width: number, height: number, depth: number) {
@@ -141,7 +141,7 @@ export function LiquidGlass({
           backgroundColor: `rgb(255 255 255 / ${tint})`,
           backdropFilter: lowPower ? "none" : `url(#${id}) blur(${frost}px)`,
         }}
-        onKeyDown={(e) => {
+        onKeyDown={(e: any) => {
           const bounds = rail.current?.getBoundingClientRect(),
             box = e.currentTarget.getBoundingClientRect();
           if (

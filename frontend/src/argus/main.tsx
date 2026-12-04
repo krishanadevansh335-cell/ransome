@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
 import {
   LayoutDashboard,
   Radio,
@@ -44,7 +45,10 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Mark, Panel, Badge } from "./Glass";
+import { Tickets, ticketPages } from "./Tickets";
+import { Performance } from "./Performance";
 import { Terrain } from "./Terrain";
+import { MatrixTrail } from "./MatrixTrail";
 import { LiquidGlass } from "./LiquidGlass";
 import { Pulse, ThreatCore } from "./Charts";
 import {
@@ -58,30 +62,26 @@ import {
 } from "./modules";
 import type { Snapshot } from "./contracts";
 import { demo } from "./demo";
-import { createArgusAdapter } from "../services/argusAdapter";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/jetbrains-mono/400.css";
 import "./style.css";
 const groups: { name: string; items: [string, LucideIcon][] }[] = [
   {
     name: "Command center",
     items: [
       ["Overview", LayoutDashboard],
-      ["Live Monitoring", Radio],
-      ["Threat Detection", Radar],
+      ["Threat Ticket", Radar],
+      ["All Tickets", ChartNoAxesCombined],
       ["AI Investigator", ScanFace],
     ],
   },
   {
-    name: "Security intelligence",
+    name: "Incident",
     items: [
-      ["Endpoint Security", Monitor],
-      ["Network Security", Network],
-      ["Log Intelligence", ScrollText],
-      ["Threat Intelligence", Globe],
-    ],
-  },
-  {
-    name: "Incident response",
-    items: [
+      ["Response", Workflow],
       ["Incident Management", ShieldAlert],
       ["Response Runbooks", Workflow],
       ["Investigation Timeline", History],
@@ -91,7 +91,6 @@ const groups: { name: string; items: [string, LucideIcon][] }[] = [
   {
     name: "System",
     items: [
-      ["ML Model Intelligence", Cpu],
       ["System Health", HeartPulse],
       ["Settings", Settings],
     ],
@@ -100,33 +99,12 @@ const groups: { name: string; items: [string, LucideIcon][] }[] = [
 const all = groups.flatMap((g) => g.items);
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const current = () =>
+  location.hash === "#report" ? "All Tickets" :
   all.find(([s]) => slug(s) === location.hash.slice(1))?.[0] ?? "Overview";
 function stored(k: string, f: string) {
   return localStorage.getItem("argus." + k) ?? f;
 }
-function Spark({ i }: { i: number }) {
-  const ys = [
-    [24, 23, 25, 20, 21, 15, 18, 10, 14, 12, 17, 8, 9, 2],
-    [24, 24, 21, 21, 21, 14, 14, 14, 15, 10, 10, 6, 6, 6],
-    [22, 22, 19, 19, 14, 15, 18, 18, 11, 11, 7, 10, 5, 6],
-    [23, 21, 21, 16, 16, 17, 11, 13, 10, 13, 6, 6, 6, 4],
-  ][i];
-  return (
-    <svg viewBox="0 0 85 32" className="spark" aria-hidden="true">
-      <path
-        d={ys.map((y, j) => (j ? "L" : "M") + j * 6.5 + " " + y).join(" ")}
-        fill="none"
-        stroke="currentColor"
-        pathLength="1"
-        strokeWidth="1.7"
-      />
-    </svg>
-  );
-}
 function App() {
-  if (typeof window !== "undefined" && !window.argusAdapter) {
-    window.argusAdapter = createArgusAdapter();
-  }
   const [page, P] = useState(current),
     [demoMode, D] = useState(
       new URLSearchParams(location.search).get("demo") === "1",
@@ -308,30 +286,10 @@ function App() {
       </select>
     </label>
   );
-  const stats: [string, LucideIcon, number | undefined, string, string][] = [
-    ["Security events", Activity, d?.counts?.events, "Event records", "lime"],
-    [
-      "Active incidents",
-      Layers,
-      d?.incidents?.filter((x) => x.stage !== "Resolved").length,
-      "Unresolved incidents",
-      "apricot",
-    ],
-    [
-      "Suspicious events",
-      TriangleAlert,
-      d?.counts?.suspicious,
-      "Flagged for review",
-      "violet",
-    ],
-    [
-      "Monitored endpoints",
-      MonitorCheck,
-      d?.counts?.endpoints,
-      "Endpoint inventory",
-      "blue",
-    ],
-  ];
+  const stageCount = (stage: string) =>
+    d?.incidents
+      ? String(d.incidents.filter((item) => item.stage === stage).length)
+      : "—";
   return (
     <div
       className={
@@ -358,10 +316,13 @@ function App() {
           onClick={() => M(false)}
         />
       )}
+      <MatrixTrail
+        still={motion === "Reduced" || perf === "On"}
+        light={theme === "Arctic"}
+      />
       <aside>
         <div className="brand">
           <Mark />
-          <strong>ARGUS</strong>
           <button
             aria-label="Collapse navigation"
             className="collapse"
@@ -377,9 +338,7 @@ function App() {
           {groups.map((g, index) => {
             const open = index === 0 || !!expanded[g.name];
             const id = "nav-" + slug(g.name);
-            const GroupIcon = [LayoutDashboard, Globe, ShieldAlert, Settings][
-              index
-            ];
+            const GroupIcon = [LayoutDashboard, ShieldAlert, Settings][index];
             return (
               <div className="navgroup" key={g.name}>
                 {index === 0 ? (
@@ -432,7 +391,7 @@ function App() {
             <Server size={16} />
           </span>
           <span>
-            ARGUS workspace
+            Workspace
             <small>{demoMode ? "Demonstration" : "Local console"}</small>
           </span>
           <ChevronDown size={13} />
@@ -487,7 +446,7 @@ function App() {
             </button>
           </div>
         </header>
-        <div className="content" key={page}>
+        <div className="content">
           <div className="sectionline">
             <span className="eyebrow">
               <i />
@@ -507,7 +466,9 @@ function App() {
                   ? "Unified visibility across your security environment."
                   : ((
                       {
-                        Settings: "Personalize your ARGUS console.",
+                        "Threat Ticket":
+                          "Review the intake record and record your triage decision.",
+                        Settings: "Personalize your console.",
                         "AI Investigator":
                           "Review evidence, investigation progress and findings.",
                         "Response Runbooks":
@@ -525,22 +486,23 @@ function App() {
                   value={range}
                   onChange={(e) => R(+e.target.value)}
                 >
-                  {[6, 12, 24].map((i) => (
-                    <option value={i} key={i}>
-                      Last {i} hours
+                  {[6, 12, 24].map((n) => (
+                    <option key={n} value={n}>
+                      Last {n} hours
                     </option>
                   ))}
                 </select>
               </div>
             )}
           </div>
+
           {d?.risk?.classification === "CRITICAL" && (
             <div role="alert" className="critical">
               Critical endpoint risk reported{" "}
               <button onClick={() => go("AI Investigator")}>Investigate</button>
             </div>
           )}
-          {page === "Overview" ? (
+          {page === "Overview" && (
             <>
               <section className="banner">
                 <Terrain
@@ -579,60 +541,17 @@ function App() {
                   {pending ? "Resume feed" : "Pause feed"}
                 </button>
               </section>
-              <div className="stats">
-                {stats.map(([t, I, v, sub, c], i) => (
-                  <button
-                    key={t}
-                    className={"stat " + c}
-                    onPointerMove={(event) => {
-                      if (
-                        event.pointerType !== "mouse" ||
-                        motion === "Reduced" ||
-                        perf === "On" ||
-                        window.matchMedia("(prefers-reduced-motion: reduce)")
-                          .matches
-                      )
-                        return;
-                      const card = event.currentTarget,
-                        rect = card.getBoundingClientRect();
-                      card.style.setProperty(
-                        "--glint-x",
-                        event.clientX - rect.left + "px",
-                      );
-                      card.style.setProperty(
-                        "--glint-y",
-                        event.clientY - rect.top + "px",
-                      );
-                    }}
-                    onClick={() =>
-                      go(
-                        [
-                          "Log Intelligence",
-                          "Incident Management",
-                          "Threat Detection",
-                          "Endpoint Security",
-                        ][i],
-                      )
-                    }
-                  >
-                    <span className="statlabel">
-                      <I size={16} />
-                      {t}
-                    </span>
-                    <div>
-                      <b>{v?.toLocaleString() ?? "—"}</b>
-                      {demoMode && <Spark i={i} />}
-                    </div>
-                    <small>{d ? sub : "Unavailable"}</small>
-                  </button>
-                ))}
-              </div>
+              <Performance
+                demo={demoMode}
+                paused={pending}
+                health={d?.health}
+              />
               <div className="visualgrid">
                 <ThreatCore data={d} />
                 <Pulse data={d} range={range} />
               </div>
               <div className="below">
-                <EventList data={d} go={go} />
+                <EventList data={d} go={() => go("Investigation Timeline")} />
                 <AICore data={d} go={go} />
               </div>
               <div className="modulegrid">
@@ -640,16 +559,7 @@ function App() {
                 <Rows
                   title="Response queue"
                   rows={[
-                    [
-                      "Awaiting approval",
-                      d?.incidents
-                        ? String(
-                            d.incidents.filter(
-                              (i) => i.stage === "Awaiting approval",
-                            ).length,
-                          )
-                        : "—",
-                    ],
+                    ["Awaiting approval", stageCount("Awaiting approval")],
                     ["Completed actions", "Unavailable"],
                     ["Failed actions", "Unavailable"],
                   ]}
@@ -657,12 +567,7 @@ function App() {
                 <FileActivity data={d} />
                 <Rows
                   title="Incident lifecycle"
-                  rows={stages.map((s) => [
-                    s,
-                    d?.incidents
-                      ? String(d.incidents.filter((i) => i.stage === s).length)
-                      : "—",
-                  ])}
+                  rows={stages.map((stage) => [stage, stageCount(stage)])}
                 />
                 <Rows
                   title="Security inventory"
@@ -675,21 +580,15 @@ function App() {
                       "AI investigations",
                       String(d?.counts?.investigations ?? "—"),
                     ],
-                    [
-                      "Resolved incidents",
-                      d?.incidents
-                        ? String(
-                            d.incidents.filter((i) => i.stage === "Resolved")
-                              .length,
-                          )
-                        : "—",
-                    ],
+                    ["Resolved incidents", stageCount("Resolved")],
                     ["Current threat risk", d?.risk?.classification ?? "—"],
                   ]}
                 />
               </div>
             </>
-          ) : page === "Settings" ? (
+          )}
+          <Tickets key={String(demoMode)} page={page} demo={demoMode} go={go} />
+          {page === "Overview" ? null : page === "Settings" ? (
             <Panel title="Presentation settings" icon={SlidersHorizontal}>
               {option("Color theme", theme, T, ["Obsidian", "Arctic"])}
               {option("Glass intensity", glass, G, ["Frosted", "Solid"])}
@@ -708,8 +607,15 @@ function App() {
                 <button onClick={toggleMode}>Enter Command Center</button>
               </label>
             </Panel>
-          ) : (
+          ) : ticketPages.includes(page) ? null : (
             <div className="modulegrid">
+              {page === "System Health" && (
+                <Performance
+                  demo={demoMode}
+                  paused={pending}
+                  health={d?.health}
+                />
+              )}
               <Modules
                 key={page}
                 name={page}
@@ -719,7 +625,7 @@ function App() {
             </div>
           )}
           <div className="footnote">
-            <span>ARGUS</span> Detect. Correlate. Investigate. Respond.
+            Detect. Correlate. Investigate. Respond.
           </div>
         </div>
       </main>

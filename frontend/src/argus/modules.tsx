@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { Stage5ApprovalPanel, type Stage5PendingAction } from "./Stage5ApprovalPanel";
+import { useState } from "react";
 import {
   Activity,
   ListFilter,
@@ -137,7 +136,7 @@ export function AICore({
 }) {
   return (
     <Panel
-      title="ARGUS AI Core"
+      title="AI Core"
       icon={Sparkles}
       className="ai"
       action={<Badge>{data?.investigation?.state ?? "Offline"}</Badge>}
@@ -320,48 +319,12 @@ export function Modules({
   );
   const [run, R] = useState(0);
   const [incidentId, setIncidentId] = useState("");
-  const [pendingActions, setPendingActions] = useState<Stage5PendingAction[]>([]);
-
-  const refreshApprovals = async () => {
-    try {
-      const res = await window.argusAdapter?.soar?.listPendingApprovals();
-      if (res?.pending_actions) setPendingActions(res.pending_actions);
-    } catch {
-      // Backend offline or unavailable
-    }
-  };
-
-  useEffect(() => {
-    refreshApprovals();
-  }, [data?.asOf]);
   const routines = [
     "Triage file activity",
     "Review endpoint evidence",
     "Document incident findings",
   ];
   switch (name) {
-    case "Network Security":
-      return (
-        <>
-          <Topology data={data} />
-          <Rows
-            title="Active connections"
-            icon={Network}
-            rows={
-              data?.connections?.map((c) => [
-                c.remote,
-                c.protocol + " · " + c.process,
-              ]) ?? [["Connection collector", absent]]
-            }
-          />
-          {unavailable("Traffic evidence", [
-            "Inbound / outbound bytes",
-            "DNS evidence",
-            "Flagged connections",
-            "Incident correlation",
-          ])}
-        </>
-      );
     case "Incident Management":
       return (
         <>
@@ -420,27 +383,8 @@ export function Modules({
           </ol>
           <footer>
             <CheckCircle2 size={14} />
-            Live Stage 5 SOAR Approval & Execution
+            Approval and execution services unavailable
           </footer>
-          <Stage5ApprovalPanel
-            actions={pendingActions}
-            onApprove={async (id) => {
-              await window.argusAdapter?.soar?.approveAction(id);
-              await refreshApprovals();
-            }}
-            onReject={async (id) => {
-              await window.argusAdapter?.soar?.rejectAction(id);
-              await refreshApprovals();
-            }}
-            onExecute={async (id, dryRun) => {
-              await window.argusAdapter?.soar?.executeAction(id, dryRun);
-              await refreshApprovals();
-            }}
-            onVerify={async (incId) => {
-              await window.argusAdapter?.soar?.verifyIncident(incId, true);
-              await refreshApprovals();
-            }}
-          />
         </Panel>
       );
     case "AI Investigator": {
@@ -512,78 +456,37 @@ export function Modules({
         </>
       );
     }
-    case "ML Model Intelligence":
+    case "System Health": {
+      const health = data?.health;
       return (
         <>
           <Rows
-            title="Documented model configuration"
-            icon={Cpu}
+            title="Sensor health"
             rows={[
-              ["Classifier", "Random Forest"],
-              ["Feature schema", "33 features"],
-              ["Locked threshold", "0.69"],
-              ["Observation window", "30 seconds"],
-              ["Deployed version", absent],
+              ["Database", health?.database ?? absent],
+              ["Socket.IO", health?.socket ?? absent],
+              ["Watchdog", health?.watchdog ?? absent],
+              ["ML model", health?.model ?? absent],
+              ["Network collector", health?.collector ?? absent],
+              ["AI subsystem", health?.ai ?? absent],
             ]}
           />
-          {unavailable("Internal evaluation", [
-            "Verified metrics",
-            "Confusion matrix",
-            "ROC / PR curves",
-            "Feature importance",
-          ])}
-          {unavailable("MLRan evaluation", [
-            "Verified metrics",
-            "Evaluation artifacts",
-            "Model limitations",
-          ])}
-        </>
-      );
-    case "System Health":
-      return (
-        <>
-          {unavailable("Infrastructure health", [
-            "CPU utilization",
-            "RAM utilization",
-            "Disk activity",
-            "Network utilization",
-            "Uptime",
-          ])}
-          {unavailable("Sensor health", [
-            "Database",
-            "Socket.IO",
-            "Watchdog",
-            "ML model",
-            "Network collector",
-            "AI subsystem",
-          ])}
           <Rows
             title="Console connection"
             rows={[
+              ["Uptime", health?.uptime ?? absent],
+              ["Backend", health?.backend ?? absent],
               [
                 "Snapshot adapter",
-                window.argusAdapter ? "Configured" : "Not configured",
+                health?.adapter ?? (adapter ? "Configured" : "Not configured"),
               ],
+              ["Sensor freshness", health?.freshness ?? absent],
               ["Last snapshot", data?.asOf ?? absent],
             ]}
           />
         </>
       );
-    case "Threat Intelligence":
-      return (
-        <>
-          {unavailable("Intelligence sources", [
-            "Indicator feeds",
-            "Reputation provider",
-            "Technique mappings",
-          ])}
-          {unavailable("Indicator matches", [
-            "File hashes",
-            "Network indicators",
-            "Correlated evidence",
-          ])}
-        </>
-      );
+    }
     case "Reports & Analytics":
       return (
         <>
@@ -626,42 +529,8 @@ export function Modules({
           <EventList full data={data} />
         </>
       );
-    case "Endpoint Security":
-    case "Threat Detection":
-      return (
-        <>
-          <Rows
-            title="Detection evidence"
-            icon={Shield}
-            rows={[
-              ["Endpoint", data?.endpoint ?? absent],
-              ["Risk score", String(data?.risk?.score ?? "—")],
-              ["Classification", data?.risk?.classification ?? absent],
-              ["Honeypot", data?.risk?.honeypot ?? absent],
-              ["System / VSS", data?.risk?.system ?? absent],
-            ]}
-          />
-          {unavailable("Behavioural analysis", [
-            "Entropy",
-            "Extension changes",
-            "Risk contributions",
-            "Process telemetry",
-          ])}
-          <EventList full data={data} title="Detection history" />
-        </>
-      );
-    default:
-      return (
-        <EventList
-          full
-          data={data}
-          title={
-            name === "Investigation Timeline"
-              ? "Chronological evidence"
-              : "Unified security logs"
-          }
-        />
-      );
+    case "Investigation Timeline":
+      return <EventList full data={data} title="Chronological evidence" />;
   }
 }
 

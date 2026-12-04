@@ -32,6 +32,22 @@ const stages: Stage[] = [
 ];
 const levels: Severity[] = ["GUARDED", "GUARDED", "HIGH", "LOW", "LOW"];
 export const demo: Snapshot = {
+  health: {
+    cpu: "24%",
+    ram: "6.4 / 16 GB (40%)",
+    disk: "Read 8.2 · Write 3.1 MB/s",
+    network: "In 12.4 · Out 4.7 Mb/s",
+    uptime: "3 days, 7 hours",
+    database: "Connected · 8 ms",
+    socket: "Connected",
+    watchdog: "Monitoring",
+    model: "Loaded",
+    collector: "Healthy",
+    ai: "Idle",
+    backend: "Available · 42 ms",
+    freshness: "2 seconds at snapshot",
+    adapter: "Demo fixture",
+  },
   investigation: { state: "Idle", references: [] },
   endpoint,
   asOf: "2026-12-04T14:32:00Z",
