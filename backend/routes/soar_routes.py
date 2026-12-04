@@ -4,17 +4,17 @@ Stages 5-8 SOAR API routes: Human-Approved Responses, Incidents, Verification, R
 
 from __future__ import annotations
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, Response, jsonify, request
 
 try:
     from backend.incident_manager import PersistenceError, incident_manager
-    from backend.report_generator import generate_post_incident_report
+    from backend.report_generator import generate_post_incident_report, render_incident_pdf
     from backend.resolution_verifier import resolution_verifier
     from backend.response_manager import response_manager
     from backend.runbook_engine import runbook_engine
 except ImportError:
     from incident_manager import PersistenceError, incident_manager
-    from report_generator import generate_post_incident_report
+    from report_generator import generate_post_incident_report, render_incident_pdf
     from resolution_verifier import resolution_verifier
     from response_manager import response_manager
     from runbook_engine import runbook_engine
@@ -166,3 +166,17 @@ def get_incident_report(incident_id: str):
         return jsonify({"error": "Incident not found"}), 404
     report = generate_post_incident_report(ticket)
     return jsonify(report), 200
+
+
+@soar_bp.route("/incidents/<incident_id>/pdf", methods=["GET"])
+def get_incident_pdf(incident_id: str):
+    ticket = incident_manager.get_incident(incident_id)
+    if not ticket:
+        return jsonify({"error": "Incident not found"}), 404
+    pdf_bytes = render_incident_pdf(ticket)
+    return Response(
+        pdf_bytes,
+        status=200,
+        mimetype="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{incident_id}.pdf"'},
+    )

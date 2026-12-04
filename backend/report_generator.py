@@ -553,3 +553,49 @@ def generate_post_incident_report(incident: Dict[str, Any]) -> Dict[str, Any]:
         "resolution_verification": ver,
         "preventive_recommendations": inv.get("recommended_containment") or [],
     }
+
+
+def render_incident_pdf(incident: Dict[str, Any]) -> bytes:
+    """
+    Render a Stage 8 post-incident report as a PDF document using ReportLab.
+    Includes incident ID and the Stage 2 SHA-256 integrity hash.
+    """
+    from io import BytesIO
+    from xml.sax.saxutils import escape
+    from reportlab.lib.pagesizes import letter
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+
+    report = generate_post_incident_report(incident)
+    ev = report.get("evidence") or {}
+    sha256_hash = str(ev.get("sha256_integrity_hash") or "NOT_AVAILABLE")
+    triage = report.get("threat_classification") or {}
+    ver = report.get("resolution_verification") or {}
+
+    buf = BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=letter, title=f"ARGUS Incident Report - {report.get('incident_id')}")
+    styles = getSampleStyleSheet()
+    story = [
+        Paragraph(f"<b>ARGUS Post-Incident Report</b>", styles["Title"]),
+        Spacer(1, 10),
+        Paragraph(f"<b>Incident ID:</b> {escape(str(report.get('incident_id') or 'UNKNOWN'))}", styles["Normal"]),
+        Paragraph(f"<b>Generated At:</b> {escape(str(report.get('generated_at') or ''))}", styles["Normal"]),
+        Paragraph(f"<b>Evidence SHA-256 Integrity Hash:</b> {escape(sha256_hash)}", styles["Normal"]),
+        Paragraph(
+            f"<b>Threat Classification:</b> {escape(str(triage.get('ransomware_type') or 'UNKNOWN'))} "
+            f"(confidence={escape(str(triage.get('confidence') or 0.0))})",
+            styles["Normal"],
+        ),
+        Paragraph(
+            f"<b>Resolution Status:</b> {escape(str(ver.get('verification_status') or incident.get('status') or 'OPEN'))}",
+            styles["Normal"],
+        ),
+        Spacer(1, 10),
+        Paragraph("<b>Executive Summary</b>", styles["Heading2"]),
+        Paragraph(escape(str(report.get("executive_summary") or "")), styles["Normal"]),
+        Spacer(1, 8),
+        Paragraph("<b>Affected Endpoints</b>", styles["Heading2"]),
+        Paragraph(escape(", ".join(str(e) for e in (report.get("affected_endpoints") or [])) or "None recorded"), styles["Normal"]),
+    ]
+    doc.build(story)
+    return buf.getvalue()
