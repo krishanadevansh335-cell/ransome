@@ -177,7 +177,7 @@ class NormalizedEventHandler(FileSystemEventHandler):
 
 
 class SystemMonitorService:
-    def __init__(self, max_buffer_size: int = 500) -> None:
+    def __init__(self, max_buffer_size: int = 500, auto_collect_evidence: bool = True) -> None:
         self.lock = Lock()
         self.window_lock = RLock()
         self.observer: Observer | None = None
@@ -195,6 +195,12 @@ class SystemMonitorService:
             "response_mode": "DETECT_ALERT_LOG_REPORT",
         }
         self.behavioral_window: BehavioralWindow | None = None
+        self.auto_collect_evidence = auto_collect_evidence
+        self._stage2_cooldown_seconds = 30.0
+        self._last_stage2_trigger: dict[str, float] = {}
+        self.latest_evidence_bundle: dict | None = None
+        self.latest_triage: dict | None = None
+        self.latest_rulebook: dict | None = None
         self.window_started_at: float | None = None
         self.window_event_count = 0
         self.current_window_log_ids: list[int] = []
@@ -294,6 +300,7 @@ class SystemMonitorService:
         dir_changed = False
         old_dir = self.monitored_directory
         new_dir = None
+        validation_error = None
 
         with self.lock:
             if "detection_sensitivity" in new_settings:
@@ -310,12 +317,15 @@ class SystemMonitorService:
                     candidate = str(dirs[0])
                     valid, resolved, err_msg = validate_monitored_directory(candidate)
                     if not valid:
-                        res = self.get_settings()
-                        res["error"] = err_msg
-                        return res
-                    if resolved != self.monitored_directory:
+                        validation_error = err_msg
+                    elif resolved != self.monitored_directory:
                         dir_changed = True
                         new_dir = resolved
+
+        if validation_error is not None:
+            res = self.get_settings()
+            res["error"] = validation_error
+            return res
 
         if dir_changed and new_dir:
             self.set_monitored_directory(new_dir)
@@ -396,6 +406,92 @@ class SystemMonitorService:
             self.window_event_count = 0
             self.current_window_log_ids = []
 
+    def _collect_layer6a_signals(self) -> dict:
+        """Populate Layer 6A (process/VSS) runtime signals without touching ml_model/."""
+        vssadmin_detected = False
+        vss_activity_detected = False
+        suspicious_process_activity = False
+        try:
+            import psutil
+            for proc in psutil.process_iter(["name", "exe", "cmdline"]):
+                try:
+                    name = (proc.info.get("name") or "").lower()
+                    exe = (proc.info.get("exe") or "").lower()
+                    cmd = " ".join(proc.info.get("cmdline") or []).lower()
+                    if "vssadmin" in name or "vssadmin" in cmd:
+                        vssadmin_detected = True
+                        vss_activity_detected = True
+                    if any(t in cmd for t in ("wbadmin", "bcdedit", "shadowcopy")):
+                        vss_activity_detected = True
+                    if exe and any(m in exe for m in ("\\temp\\", "\\appdata\\local\\temp\\")):
+                        suspicious_process_activity = True
+                except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+                    continue
+        except Exception:
+            pass
+        return {
+            "vssadmin_detected": vssadmin_detected,
+            "vss_activity_detected": vss_activity_detected,
+            "suspicious_process_activity": suspicious_process_activity,
+        }
+
+    def _collect_layer6b_signals(self, layer2_result: dict) -> dict:
+        """Populate Layer 6B (honeypot/decoy) signals from recent monitored events."""
+        decoy_markers = ("canary", "decoy", "honeypot", "_rg_decoy")
+        recent = list(self.events_buffer)[-50:]
+        decoy_hits = [
+            ev for ev in recent
+            if any(m in str(ev.get("file_path", "")).lower() for m in decoy_markers)
+        ]
+        return {
+            "suspicious_activity": len(decoy_hits) > 0,
+            "honeypot_activity_detected": len(decoy_hits) > 0,
+            "events_observed": len(decoy_hits),
+            "files_modified": sum(1 for e in decoy_hits if e.get("event_type") == "modified"),
+            "files_renamed": sum(1 for e in decoy_hits if e.get("event_type") in ("moved", "renamed")),
+            "files_deleted": sum(1 for e in decoy_hits if e.get("event_type") == "deleted"),
+        }
+
+    def _trigger_stage2_evidence_async(self, record: dict) -> None:
+        """Non-blocking Stage 1 -> Stage 2 trigger with cooldown deduplication."""
+        if not self.auto_collect_evidence:
+            return
+        pred = record.get("prediction", {})
+        alert = record.get("alert", {})
+        classification = str(pred.get("classification", "")).upper()
+        severity = str(alert.get("severity", "")).upper()
+        if classification != "RANSOMWARE" and severity not in ("ALERT", "CRITICAL", "HIGH"):
+            return
+
+        dedup_key = f"{self.monitored_directory}:{classification}:{severity}"
+        now = time.time()
+        last_ts = self._last_stage2_trigger.get(dedup_key, 0.0)
+        if now - last_ts < self._stage2_cooldown_seconds:
+            return
+        self._last_stage2_trigger[dedup_key] = now
+
+        def _worker() -> None:
+            try:
+                try:
+                    from backend.evidence_collector import evidence_collector
+                    from backend.socket_events import socketio
+                except ImportError:
+                    from evidence_collector import evidence_collector
+                    from socket_events import socketio
+                bundle = evidence_collector.collect_evidence_bundle(
+                    filesystem_events=list(self.events_buffer)[-50:],
+                    trigger_event={"classification": classification, "severity": severity},
+                )
+                self.latest_evidence_bundle = bundle
+                socketio.emit("stage2_evidence_collected", {
+                    "sha256_integrity_hash": bundle.get("sha256_integrity_hash"),
+                    "collected_at": bundle.get("collected_at"),
+                })
+            except Exception as err:
+                logger.warning("Async Stage 2 evidence collection failed: %s", err)
+
+        threading.Thread(target=_worker, daemon=True, name="Stage2EvidenceTrigger").start()
+
     def _finalize_window(self) -> dict | None:
         """
         Finalize the currently active Layer-2 BehavioralWindow.
@@ -469,10 +565,12 @@ class SystemMonitorService:
                 ),
             )
 
+            layer6a = self._collect_layer6a_signals()
+            layer6b = self._collect_layer6b_signals(result)
             record = telemetry.build_and_save_record(
                 layer2=result,
-                layer6a={},
-                layer6b={},
+                layer6a=layer6a,
+                layer6b=layer6b,
                 extra={
                     "monitored_directory": self.monitored_directory,
                     "window_event_count": events_observed,
@@ -485,6 +583,7 @@ class SystemMonitorService:
                 window_log_ids=window_log_ids,
             )
             self._publish_detection(record)
+            self._trigger_stage2_evidence_async(record)
             return record
 
         except Exception as err:
@@ -604,8 +703,42 @@ class SystemMonitorService:
         self.latest_risk_score = float(risk.get("risk_score", 0.0))
         self.latest_risk_level = risk.get("risk_level", "LOW")
 
+        triage_data = None
+        rulebook_data = None
+        if str(self.latest_classification).upper() == "RANSOMWARE" or str(self.latest_risk_level).upper() in ("GUARDED", "HIGH", "CRITICAL"):
+            try:
+                try:
+                    from backend.triage_engine import classify_ransomware_type
+                    from backend.rulebook_engine import get_rulebook_for_type
+                except ImportError:
+                    from triage_engine import classify_ransomware_type
+                    from rulebook_engine import get_rulebook_for_type
+                feats = record.get("layer2", {}).get("features", {})
+                triage_data = classify_ransomware_type(
+                    features=feats,
+                    evidence_bundle=self.latest_evidence_bundle,
+                    alert=alert,
+                )
+                rulebook_data = get_rulebook_for_type(triage_data["ransomware_type"])
+                record["triage"] = triage_data
+                record["rulebook"] = rulebook_data
+            except Exception as err:
+                logger.debug("Live triage skipped: %s", err)
+
+        self.latest_triage = triage_data
+        self.latest_rulebook = rulebook_data
+
+        triage_fields = {
+            "ransomware_type": triage_data.get("ransomware_type") if triage_data else None,
+            "triage_confidence": triage_data.get("confidence") if triage_data else None,
+            "matched_indicators": triage_data.get("matched_indicators", []) if triage_data else [],
+            "triage": triage_data,
+            "rulebook": rulebook_data,
+        }
+
         broadcast_prediction_event({
             **prediction,
+            **triage_fields,
             "risk_score": risk.get("risk_score", 0),
             "risk_level": risk.get("risk_level", "LOW"),
             "decision": risk.get("decision"),
@@ -619,6 +752,7 @@ class SystemMonitorService:
         if alert.get("performed"):
             broadcast_threat_alert({
                 **alert,
+                **triage_fields,
                 "prediction": prediction.get("classification"),
                 "confidence": prediction.get("confidence"),
                 "ransomware_probability": prediction.get("ransomware_probability"),

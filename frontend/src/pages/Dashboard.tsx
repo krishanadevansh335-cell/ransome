@@ -467,6 +467,60 @@ export default function Dashboard() {
         eventCount={eventsData.length}
       />
 
+      {(predictionData?.ransomware_type || predictionData?.triage?.ransomware_type) && (
+        <div
+          className="panel"
+          style={{
+            marginTop: "16px",
+            padding: "16px 20px",
+            border: "1px solid rgba(242, 118, 118, 0.35)",
+            background: "rgba(242, 118, 118, 0.06)",
+            display: "grid",
+            gap: "10px",
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
+            <strong style={{ fontSize: "12px", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+              Threat Classification & Response Rulebook
+            </strong>
+            <span
+              style={{
+                padding: "3px 10px",
+                fontSize: "11px",
+                fontWeight: 600,
+                background: "rgba(242, 118, 118, 0.18)",
+                border: "1px solid rgba(242, 118, 118, 0.5)",
+                color: "var(--red)",
+              }}
+            >
+              {predictionData?.ransomware_type || predictionData?.triage?.ransomware_type}
+            </span>
+          </div>
+          {((predictionData?.matched_indicators || predictionData?.triage?.matched_indicators || []).length > 0) && (
+            <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "12px", color: "#cbd5e1" }}>
+              {(predictionData?.matched_indicators || predictionData?.triage?.matched_indicators || []).map((ind: string, i: number) => (
+                <li key={i}>{ind}</li>
+              ))}
+            </ul>
+          )}
+          {predictionData?.rulebook?.phases && (
+            <details>
+              <summary style={{ cursor: "pointer", fontSize: "12px", color: "var(--blue)" }}>
+                View 4-Phase Response Rulebook
+              </summary>
+              <div style={{ display: "grid", gap: "8px", marginTop: "8px", fontSize: "12px" }}>
+                {Object.entries(predictionData.rulebook.phases as Record<string, Array<{ id: string; step: string }>>).map(([phase, steps]) => (
+                  <div key={phase}>
+                    <strong style={{ color: "var(--blue)" }}>{phase}:</strong>{" "}
+                    {steps.map((s) => s.step).join(" → ")}
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
+        </div>
+      )}
+
     </div>
   );
 }

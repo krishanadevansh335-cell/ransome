@@ -506,3 +506,50 @@ class ReportGeneratorService:
 
 
 report_generator = ReportGeneratorService()
+
+
+def generate_post_incident_report(incident: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Stage 8: Generate a complete, structured post-incident report from a Stage 6
+    incident ticket without mutating raw Stage 2 evidence.
+    """
+    inv = incident.get("investigation_summary") or {}
+    ev = incident.get("evidence_ref") or {}
+    rb = incident.get("runbook_execution") or {}
+    ver = incident.get("verification_result") or {}
+    triage = incident.get("triage") or {}
+    rulebook = incident.get("rulebook") or {}
+
+    if not triage and inv:
+        try:
+            from backend.triage_engine import classify_ransomware_type
+            from backend.rulebook_engine import get_rulebook_for_type
+        except ImportError:
+            from triage_engine import classify_ransomware_type
+            from rulebook_engine import get_rulebook_for_type
+        triage = classify_ransomware_type(evidence_bundle=ev)
+        rulebook = get_rulebook_for_type(triage["ransomware_type"])
+
+    return {
+        "stage": "post_incident_report",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "incident_id": incident.get("incident_id"),
+        "executive_summary": inv.get("attack_chain_summary") or "Incident lifecycle completed.",
+        "threat_classification": triage,
+        "response_rulebook": rulebook,
+        "attack_timeline": [
+            {"event": "incident_created", "timestamp": incident.get("created_at")},
+            {"event": "evidence_collected", "timestamp": ev.get("collected_at")},
+            {"event": "investigation_completed", "timestamp": inv.get("investigated_at")},
+            {"event": "runbook_selected", "timestamp": rb.get("selected_at")},
+            {"event": "resolution_verified", "timestamp": ver.get("verified_at")},
+        ],
+        "root_cause": inv.get("attack_chain_summary"),
+        "affected_endpoints": incident.get("affected_endpoints") or [],
+        "evidence": ev,
+        "investigation_findings": inv,
+        "containment_actions": incident.get("response_actions") or [],
+        "approval_history": incident.get("approval_history") or [],
+        "resolution_verification": ver,
+        "preventive_recommendations": inv.get("recommended_containment") or [],
+    }

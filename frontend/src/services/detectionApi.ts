@@ -55,6 +55,17 @@ export interface FolderCheckResult {
     response?: any;
     reasons?: string[];
   };
+  ransomware_type?: string;
+  matched_indicators?: string[];
+  triage?: {
+    ransomware_type: string;
+    confidence: number;
+    matched_indicators: string[];
+  };
+  rulebook?: {
+    ransomware_type: string;
+    phases: Record<string, Array<{ id: string; step: string; requires_approval: boolean }>>;
+  };
   error?: string;
 }
 

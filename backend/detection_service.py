@@ -140,6 +140,8 @@ class FolderCheckSession:
         self.prediction: Optional[Dict[str, Any]] = None
         self.risk_decision: Optional[Dict[str, Any]] = None
         self.alert: Optional[Dict[str, Any]] = None
+        self.triage: Optional[Dict[str, Any]] = None
+        self.rulebook: Optional[Dict[str, Any]] = None
         self.error: Optional[str] = None
 
         self.behavioral_window = BehavioralWindow(duration_seconds=self.duration_seconds)
@@ -242,6 +244,17 @@ class FolderCheckSession:
                 self.prediction = record.get("prediction")
                 self.risk_decision = record.get("risk_decision")
                 self.alert = record.get("alert")
+                cls_label = str((self.prediction or {}).get("classification", "")).upper()
+                risk_lvl = str((self.risk_decision or {}).get("risk_level", "")).upper()
+                if cls_label == "RANSOMWARE" or risk_lvl in ("GUARDED", "HIGH", "CRITICAL"):
+                    try:
+                        from backend.triage_engine import classify_ransomware_type
+                        from backend.rulebook_engine import get_rulebook_for_type
+                    except ImportError:
+                        from triage_engine import classify_ransomware_type
+                        from rulebook_engine import get_rulebook_for_type
+                    self.triage = classify_ransomware_type(features=self.features, alert=self.alert)
+                    self.rulebook = get_rulebook_for_type(self.triage["ransomware_type"])
                 self.status = "COMPLETED"
                 self.completed_at = datetime.now(timezone.utc).isoformat()
 
@@ -346,6 +359,12 @@ class FolderCheckSession:
                 res["risk_decision"] = self.risk_decision
             if self.alert:
                 res["alert"] = self.alert
+            if self.triage:
+                res["triage"] = self.triage
+                res["ransomware_type"] = self.triage.get("ransomware_type")
+                res["matched_indicators"] = self.triage.get("matched_indicators", [])
+            if self.rulebook:
+                res["rulebook"] = self.rulebook
             if self.error:
                 res["error"] = self.error
             return res

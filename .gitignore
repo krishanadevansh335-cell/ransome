@@ -55,3 +55,7 @@ logs/
 Thumbs.db
 
 _refs/
+
+.venv/
+argus-dashboard (1).zip
+argus/

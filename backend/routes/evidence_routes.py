@@ -31,7 +31,7 @@ def collect_evidence():
     fs_events = payload.get("filesystem_events")
     if fs_events is None:
         try:
-            fs_events = monitor_service.get_recent_events(limit=max_events)
+            fs_events = monitor_service.get_events(limit=max_events)
         except Exception:
             fs_events = []
 
