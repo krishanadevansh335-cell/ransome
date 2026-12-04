@@ -26,12 +26,14 @@ try:
         broadcast_status_change,
         socketio,
     )
+    from backend.rulebook_engine import rulebook_executor, triage_threat
 except ImportError:
     from database import get_db_connection
     from socket_events import (
         broadcast_status_change,
         socketio,
     )
+    from rulebook_engine import rulebook_executor, triage_threat
 
 from ml_model.feature_extraction.entropy import calculate_entropy, calculate_file_entropy
 from ml_model.monitoring.behavioral_window import BehavioralWindow
@@ -140,6 +142,8 @@ class FolderCheckSession:
         self.prediction: Optional[Dict[str, Any]] = None
         self.risk_decision: Optional[Dict[str, Any]] = None
         self.alert: Optional[Dict[str, Any]] = None
+        self.triage: Optional[Dict[str, Any]] = None
+        self.rulebook: Optional[Dict[str, Any]] = None
         self.error: Optional[str] = None
 
         self.behavioral_window = BehavioralWindow(duration_seconds=self.duration_seconds)
@@ -245,6 +249,21 @@ class FolderCheckSession:
                 self.status = "COMPLETED"
                 self.completed_at = datetime.now(timezone.utc).isoformat()
 
+                pred_label = str((self.prediction or {}).get("prediction", "")).upper()
+                risk_level = str((self.risk_decision or {}).get("risk_level", "")).upper()
+                if pred_label == "RANSOMWARE" or risk_level in ("HIGH", "CRITICAL", "RANSOMWARE", "SUSPICIOUS"):
+                    self.triage = triage_threat(
+                        features=self.features,
+                        evidence=None,
+                        prediction=self.prediction,
+                    )
+                    self.rulebook = rulebook_executor.trigger(
+                        ransomware_type=self.triage["ransomware_type"],
+                        session_id=self.session_id,
+                        context={"directory": self.directory, "source": "quick_folder_check"},
+                        async_exec=True,
+                    )
+
             self._persist_session_record(record)
 
         except Exception as err:
@@ -346,6 +365,11 @@ class FolderCheckSession:
                 res["risk_decision"] = self.risk_decision
             if self.alert:
                 res["alert"] = self.alert
+            if self.triage:
+                res["triage"] = self.triage
+            if self.rulebook:
+                latest_rb = rulebook_executor.get_execution(self.session_id)
+                res["rulebook"] = latest_rb or self.rulebook
             if self.error:
                 res["error"] = self.error
             return res
