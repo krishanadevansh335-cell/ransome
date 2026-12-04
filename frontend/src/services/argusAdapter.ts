@@ -148,5 +148,48 @@ export function createArgusAdapter(): SecurityAdapter {
       if (!res.ok) throw new Error(`PDF export failed: HTTP ${res.status}`);
       return res.blob();
     },
+    soar: {
+      async listPendingApprovals() {
+        const res = await fetch(`${API_BASE_URL}/responses/pending`);
+        if (!res.ok) throw new Error(`Pending approvals failed: HTTP ${res.status}`);
+        return res.json();
+      },
+      async approveAction(actionId: string, approver = "soc-analyst", comment = "") {
+        const res = await fetch(`${API_BASE_URL}/responses/${actionId}/approve`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ approver, comment }),
+        });
+        if (!res.ok) throw new Error(`Approve failed: HTTP ${res.status}`);
+        return res.json();
+      },
+      async rejectAction(actionId: string, approver = "soc-analyst", comment = "") {
+        const res = await fetch(`${API_BASE_URL}/responses/${actionId}/reject`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ approver, comment }),
+        });
+        if (!res.ok) throw new Error(`Reject failed: HTTP ${res.status}`);
+        return res.json();
+      },
+      async executeAction(actionId: string, dryRun = true) {
+        const res = await fetch(`${API_BASE_URL}/responses/${actionId}/execute`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ dry_run: dryRun }),
+        });
+        if (!res.ok) throw new Error(`Execute failed: HTTP ${res.status}`);
+        return res.json();
+      },
+      async verifyIncident(incidentId: string, containmentConfirmed = true) {
+        const res = await fetch(`${API_BASE_URL}/incidents/${incidentId}/verify`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ containment_confirmed: containmentConfirmed }),
+        });
+        if (!res.ok) throw new Error(`Verify failed: HTTP ${res.status}`);
+        return res.json();
+      },
+    },
   };
 }

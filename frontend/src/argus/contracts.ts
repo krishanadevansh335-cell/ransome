@@ -59,6 +59,13 @@ export interface Snapshot {
 export interface SecurityAdapter {
   monitor?: MonitorController;
   exportDetectionPdf?(): Promise<Blob>;
+  soar?: {
+    listPendingApprovals(): Promise<any>;
+    approveAction(actionId: string, approver?: string, comment?: string): Promise<any>;
+    rejectAction(actionId: string, approver?: string, comment?: string): Promise<any>;
+    executeAction(actionId: string, dryRun?: boolean): Promise<any>;
+    verifyIncident(incidentId: string, containmentConfirmed?: boolean): Promise<any>;
+  };
   read(signal: AbortSignal): Promise<Snapshot>;
   subscribe?(
     update: (value: Snapshot) => void,
