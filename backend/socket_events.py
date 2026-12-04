@@ -1,11 +1,15 @@
 """Socket.IO event broadcaster for live telemetry."""
 
 import logging
+import os
 
 from flask_socketio import SocketIO, emit
 
 logger = logging.getLogger(__name__)
-socketio = SocketIO(cors_allowed_origins="*", async_mode="threading")
+_default_origins = [
+    o.strip() for o in os.getenv("ARGUS_CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()
+] or ["http://localhost:5173"]
+socketio = SocketIO(cors_allowed_origins=_default_origins, async_mode="threading")
 
 
 @socketio.on("connect")

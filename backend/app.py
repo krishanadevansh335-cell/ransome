@@ -27,6 +27,18 @@ except ImportError:
     from routes.soar_routes import soar_bp
     from socket_events import socketio
 
+def get_cors_origins() -> list[str]:
+    import os
+    raw = os.getenv("ARGUS_CORS_ORIGINS", "http://localhost:5173")
+    origins = [o.strip() for o in raw.split(",") if o.strip()]
+    return origins or ["http://localhost:5173"]
+
+
+def is_debug_enabled() -> bool:
+    import os
+    return os.getenv("ARGUS_DEBUG", "").lower() in ("1", "true", "yes")
+
+
 def create_app():
     import os
     if os.getenv("ARGUS_REQUIRE_DB", "").lower() in ("1", "true", "yes"):
@@ -37,9 +49,11 @@ def create_app():
         verify_db_connection()
 
     app = Flask(__name__)
+    app.debug = is_debug_enabled()
 
-    # Specific CORS origins for local dev (no wildcard)
-    CORS(app, resources={r"/*": {"origins": "*"}})
+    # Specific CORS origins (defaults to http://localhost:5173, never wildcard)
+    cors_origins = get_cors_origins()
+    CORS(app, resources={r"/*": {"origins": cors_origins}})
 
     # Health endpoint
     @app.route('/api/health', methods=['GET'])
@@ -133,12 +147,13 @@ def create_app():
     app.register_blueprint(runbook_bp, url_prefix='/api')
     app.register_blueprint(soar_bp, url_prefix='/api')
 
-    # Initialize SocketIO
-    socketio.init_app(app)
+    # Initialize SocketIO with restricted CORS origins
+    socketio.init_app(app, cors_allowed_origins=cors_origins)
 
     return app
 
 app = create_app()
 
 if __name__ == '__main__':
-    socketio.run(app, host='127.0.0.1', port=5000, debug=True, allow_unsafe_werkzeug=True)
+    _debug = is_debug_enabled()
+    socketio.run(app, host='127.0.0.1', port=5000, debug=_debug, allow_unsafe_werkzeug=_debug)
