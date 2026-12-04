@@ -1,0 +1,146 @@
+{
+  "ml_baseline": {
+    "confusion_matrix": {
+      "fn": 3,
+      "fp": 0,
+      "tn": 9,
+      "tp": 0
+    },
+    "false_positive_rate": 0.0,
+    "families": {
+      "benign_edit": {
+        "count": 3,
+        "max_prob": 0.026,
+        "mean_prob": 0.0247,
+        "min_prob": 0.022
+      },
+      "bulk_copy_lowentropy": {
+        "count": 3,
+        "max_prob": 0.092,
+        "mean_prob": 0.09,
+        "min_prob": 0.086
+      },
+      "crypto_burst": {
+        "count": 3,
+        "max_prob": 0.198,
+        "mean_prob": 0.1967,
+        "min_prob": 0.196
+      },
+      "locker_like": {
+        "count": 3,
+        "max_prob": 0.024,
+        "mean_prob": 0.024,
+        "min_prob": 0.024
+      }
+    },
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "not_specified_metamorphic": [
+    "Adding benign background traffic without changing burst ratios (not specified by rule intent)"
+  ],
+  "pytest_exit_code": 0,
+  "rule_classifier": {
+    "by_tag": {
+      "benign": 10,
+      "boundary": 16,
+      "crypto": 12,
+      "double_extortion": 10,
+      "empty": 3,
+      "invalid": 7,
+      "locker": 10,
+      "negative": 22,
+      "positive": 42,
+      "raas": 10,
+      "zero-entropy": 1,
+      "zero-events": 1
+    },
+    "confusion_matrix": {
+      "Crypto-Ransomware": {
+        "Crypto-Ransomware": 21,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "Locker Ransomware": 0,
+        "Modern / Double Extortion": 0,
+        "RaaS": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "Crypto-Ransomware": 0,
+        "INSUFFICIENT_EVIDENCE": 25,
+        "Locker Ransomware": 0,
+        "Modern / Double Extortion": 0,
+        "RaaS": 0
+      },
+      "Locker Ransomware": {
+        "Crypto-Ransomware": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "Locker Ransomware": 12,
+        "Modern / Double Extortion": 0,
+        "RaaS": 0
+      },
+      "Modern / Double Extortion": {
+        "Crypto-Ransomware": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "Locker Ransomware": 0,
+        "Modern / Double Extortion": 11,
+        "RaaS": 0
+      },
+      "RaaS": {
+        "Crypto-Ransomware": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "Locker Ransomware": 0,
+        "Modern / Double Extortion": 0,
+        "RaaS": 11
+      }
+    },
+    "per_type": {
+      "Crypto-Ransomware": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 21
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 25
+      },
+      "Locker Ransomware": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 12
+      },
+      "Modern / Double Extortion": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 11
+      },
+      "RaaS": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 11
+      }
+    },
+    "total_fixtures": 80
+  },
+  "xfails": [
+    {
+      "defect_id": "F2.3/P2.2",
+      "doc": "docs/findings/folder_check_safe_verdict.md",
+      "test": "tests/classification/test_ml_contract.py::test_c3_3_burst_window_sensitivity"
+    }
+  ]
+}
