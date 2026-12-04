@@ -38,6 +38,11 @@ def _sync_action_to_incident(action: dict) -> None:
         )
 
 
+@soar_bp.route("/responses/pending", methods=["GET"])
+def list_pending_responses():
+    return jsonify({"pending_actions": response_manager.list_pending_approvals()}), 200
+
+
 @soar_bp.route("/responses/recommend", methods=["POST"])
 def recommend_response():
     payload = request.get_json(silent=True) or {}
