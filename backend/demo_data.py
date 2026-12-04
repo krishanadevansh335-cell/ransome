@@ -114,32 +114,7 @@ def get_demo_prediction():
             "layer6b": {"suspicious_activity": False, "files_touched": 0},
             "layer6c": {"combined_activity_detected": False}
         },
-        "triage": {
-            "ransomware_type": "Crypto-Ransomware",
-            "confidence": 0.91,
-            "matched_indicators": [
-                "Demo indicator: elevated entropy and rapid rename burst simulation"
-            ]
-        },
         "created_at": get_iso_timestamp()
-    }
-
-
-def get_demo_triage_showcase():
-    try:
-        from backend.rulebook_engine import PHASED_RULEBOOKS
-    except ImportError:
-        from rulebook_engine import PHASED_RULEBOOKS
-    return {
-        "source": "demo",
-        "demo": True,
-        "types": [
-            {
-                "ransomware_type": rtype,
-                "phases": phases,
-            }
-            for rtype, phases in PHASED_RULEBOOKS.items()
-        ],
     }
 
 DEMO_REPORTS = [

@@ -50,7 +50,6 @@ export default function DetectionModal({ isOpen, onClose, onNavigate }: Detectio
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [fileResult, setFileResult] = useState<StaticFileInspectionResult | null>(null);
   const [fileError, setFileError] = useState("");
-  const [checkedSteps, setCheckedSteps] = useState<Record<string, boolean>>({});
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Lock background body scroll while modal is open
@@ -682,74 +681,6 @@ export default function DetectionModal({ isOpen, onClose, onNavigate }: Detectio
                       <div>Avg entropy: <strong style={{ color: "#f8fafc" }}>{folderResult.features.average_entropy ?? 0}</strong></div>
                       <div>Max entropy: <strong style={{ color: "#f8fafc" }}>{folderResult.features.maximum_entropy ?? 0}</strong></div>
                     </div>
-                  </div>
-                )}
-
-                {/* Stage 2: Ransomware Type Triage */}
-                {folderResult.triage && (
-                  <div
-                    style={{
-                      background: "rgba(8, 12, 17, 0.7)",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
-                      padding: "14px 16px",
-                      display: "grid",
-                      gap: "8px",
-                      fontSize: "11px",
-                      fontFamily: '"IBM Plex Mono", monospace',
-                    }}
-                  >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: "9px", color: "#788796", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                        STAGE 2 · IDENTIFIED THREAT TYPE
-                      </span>
-                      <span style={{ padding: "2px 8px", background: "rgba(242, 118, 118, 0.15)", border: "1px solid rgba(242, 118, 118, 0.45)", color: "var(--red)", fontWeight: 600 }}>
-                        {folderResult.triage.ransomware_type} ({Math.round((folderResult.triage.confidence ?? 0) * 100)}%)
-                      </span>
-                    </div>
-                    <ul style={{ margin: 0, paddingLeft: "16px", color: "#cbd5e1", fontSize: "10px", display: "grid", gap: "4px" }}>
-                      {(folderResult.triage.matched_indicators || []).map((ind, idx) => (
-                        <li key={idx}>{ind}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* Stage 3: Interactive Response Rulebook */}
-                {folderResult.rulebook?.phases && (
-                  <div
-                    style={{
-                      background: "rgba(8, 12, 17, 0.7)",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
-                      padding: "14px 16px",
-                      display: "grid",
-                      gap: "10px",
-                      fontSize: "11px",
-                      fontFamily: '"IBM Plex Mono", monospace',
-                    }}
-                  >
-                    <div style={{ fontSize: "9px", color: "#788796", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                      STAGE 3 · RESPONSE RULEBOOK ({folderResult.rulebook.ransomware_type})
-                    </div>
-                    {Object.entries(folderResult.rulebook.phases).map(([phase, steps]) => (
-                      <div key={phase} style={{ display: "grid", gap: "4px" }}>
-                        <div style={{ fontSize: "10px", color: "var(--blue)", fontWeight: 600 }}>{phase}</div>
-                        {steps.map((st) => (
-                          <label key={st.id} style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "10px", color: "#cbd5e1", cursor: "pointer" }}>
-                            <input
-                              type="checkbox"
-                              checked={!!checkedSteps[st.id]}
-                              onChange={() => setCheckedSteps((prev) => ({ ...prev, [st.id]: !prev[st.id] }))}
-                            />
-                            <span style={{ textDecoration: checkedSteps[st.id] ? "line-through" : "none" }}>
-                              {st.step}
-                            </span>
-                            {st.requires_approval && (
-                              <span style={{ fontSize: "9px", color: "#f59e0b" }}>[Approval Req]</span>
-                            )}
-                          </label>
-                        ))}
-                      </div>
-                    ))}
                   </div>
                 )}
               </div>

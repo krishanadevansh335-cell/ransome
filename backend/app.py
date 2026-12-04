@@ -9,9 +9,6 @@ try:
     from backend.routes.demo_routes import demo_bp
     from backend.routes.detection_routes import detection_bp
     from backend.routes.evidence_routes import evidence_bp
-    from backend.routes.investigation_routes import investigation_bp
-    from backend.routes.runbook_routes import runbook_bp
-    from backend.routes.soar_routes import soar_bp
     from backend.socket_events import socketio
 except ImportError:
     from demo_data import get_demo_health
@@ -22,9 +19,6 @@ except ImportError:
     from routes.demo_routes import demo_bp
     from routes.detection_routes import detection_bp
     from routes.evidence_routes import evidence_bp
-    from routes.investigation_routes import investigation_bp
-    from routes.runbook_routes import runbook_bp
-    from routes.soar_routes import soar_bp
     from socket_events import socketio
 
 def create_app():
@@ -121,9 +115,6 @@ def create_app():
     app.register_blueprint(demo_bp, url_prefix='/api/demo')
     app.register_blueprint(detection_bp, url_prefix='/api/detection')
     app.register_blueprint(evidence_bp, url_prefix='/api/evidence')
-    app.register_blueprint(investigation_bp, url_prefix='/api')
-    app.register_blueprint(runbook_bp, url_prefix='/api')
-    app.register_blueprint(soar_bp, url_prefix='/api')
 
     # Initialize SocketIO
     socketio.init_app(app)

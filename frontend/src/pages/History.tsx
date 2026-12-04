@@ -266,23 +266,7 @@ export default function History() {
                     alignItems: "center",
                   }}
                 >
-                  <span className="incident-index">
-                    {incident.id}
-                    {(incident.ransomware_type || detail?.threat_classification?.ransomware_type) && (
-                      <span
-                        style={{
-                          marginLeft: "8px",
-                          padding: "1px 6px",
-                          fontSize: "10px",
-                          background: "rgba(242, 118, 118, 0.15)",
-                          border: "1px solid rgba(242, 118, 118, 0.45)",
-                          color: "var(--red)",
-                        }}
-                      >
-                        {incident.ransomware_type || detail?.threat_classification?.ransomware_type}
-                      </span>
-                    )}
-                  </span>
+                  <span className="incident-index">{incident.id}</span>
                   
                   {/* Left Icon with State Color */}
                   <span

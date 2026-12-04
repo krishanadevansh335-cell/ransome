@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080c14" />
+    <script>
+      if (localStorage.getItem("argus.theme") === "Arctic") {
+        document.documentElement.dataset.theme = "Arctic";
+        document.querySelector('meta[name="theme-color"]').content = "#f1f4f7";
+      }
+    </script>
+    <title>ARGUS · Security Overview</title>
+  </head>
+  <body style="margin: 0">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

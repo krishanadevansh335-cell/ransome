@@ -11,7 +11,6 @@ import MLEngine from "./pages/MLEngine";
 import Detection from "./pages/Detection";
 import History from "./pages/History";
 import Settings from "./pages/Settings";
-import ArgusApp from "./argus/main";
 import { demoPhases } from "./data/mockData";
 
 const DemoContext = createContext<any>(null);
@@ -97,7 +96,6 @@ function RoutedConsole() {
         <Route path="/detection" component={Detection} />
         <Route path="/history" component={History} />
         <Route path="/settings" component={Settings} />
-        <Route path="/argus" component={ArgusApp} />
         <Route component={Dashboard} />
       </Switch>
     </ConsoleShell>

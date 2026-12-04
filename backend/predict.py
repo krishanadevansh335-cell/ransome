@@ -217,11 +217,6 @@ class PredictionService:
                 "model_test_samples": MODEL_TEST_SAMPLES,
                 "evidence": evidence,
                 "alert": alert_section,
-                "triage": evidence.get("triage"),
-                "rulebook": evidence.get("rulebook"),
-                "ransomware_type": (evidence.get("triage") or {}).get("ransomware_type"),
-                "triage_confidence": (evidence.get("triage") or {}).get("confidence"),
-                "matched_indicators": (evidence.get("triage") or {}).get("matched_indicators", []),
                 "file_name": file_name,
                 "file_path": file_path,
                 "event_type": event_type,
@@ -235,8 +230,6 @@ class PredictionService:
                 pred_sec = monitor_service.latest_prediction or {}
                 risk_sec = monitor_service.latest_risk_decision or {}
                 alert_sec = monitor_service.latest_alert or {}
-                triage_sec = getattr(monitor_service, "latest_triage", None)
-                rulebook_sec = getattr(monitor_service, "latest_rulebook", None)
                 return {
                     "source": "live",
                     "demo": False,
@@ -258,11 +251,6 @@ class PredictionService:
                     "model_accuracy": MODEL_ACCURACY,
                     "model_test_samples": MODEL_TEST_SAMPLES,
                     "alert": alert_sec,
-                    "triage": triage_sec,
-                    "rulebook": rulebook_sec,
-                    "ransomware_type": triage_sec.get("ransomware_type") if triage_sec else None,
-                    "triage_confidence": triage_sec.get("confidence") if triage_sec else None,
-                    "matched_indicators": triage_sec.get("matched_indicators", []) if triage_sec else [],
                 }
             except Exception:
                 return {
