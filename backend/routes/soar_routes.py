@@ -137,6 +137,18 @@ def incidents():
         return jsonify({"incidents": items[start : start + limit], "total": len(items), "page": page, "limit": limit}), 200
     payload = request.get_json(silent=True) or {}
     try:
+        raw_conf = payload.get("risk_score", payload.get("confidence", 0.5))
+        conf = float(raw_conf)
+        if not (0.0 <= conf <= 1.0):
+            return jsonify({"error": {"code": "VALIDATION_ERROR", "message": "confidence must be between 0.0 and 1.0"}}), 400
+    except (TypeError, ValueError):
+        return jsonify({"error": {"code": "VALIDATION_ERROR", "message": "confidence must be a number"}}), 400
+
+    sev = str(payload.get("severity", "medium")).lower()
+    if sev not in ("low", "medium", "high", "critical"):
+        return jsonify({"error": {"code": "VALIDATION_ERROR", "message": "severity must be low, medium, high, or critical"}}), 400
+
+    try:
         evidence_ref = payload.get("evidence_ref") or {}
         if payload.get("file_path") and not evidence_ref.get("file_path"):
             evidence_ref = {**evidence_ref, "file_path": payload.get("file_path")}
@@ -148,8 +160,8 @@ def incidents():
         default_src = "user" if (payload.get("file_path") or payload.get("note")) else "watchdog"
         ticket = incident_manager.create_incident(
             incident_id=payload.get("incident_id"),
-            severity=payload.get("severity", "medium"),
-            confidence=float(payload.get("risk_score", payload.get("confidence", 0.5))),
+            severity=sev,
+            confidence=conf,
             affected_endpoints=payload.get("affected_endpoints", []),
             evidence_ref=evidence_ref,
             investigation_summary=inv_summary,

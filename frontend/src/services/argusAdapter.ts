@@ -49,12 +49,17 @@ export function createArgusAdapter(): SecurityAdapter {
       fetchJson("/incidents", signal),
     ]);
 
-    const state = stateRes.status === "fulfilled" ? stateRes.value : {};
+    const state = stateRes.status === "fulfilled" ? stateRes.value : null;
+    const pred = predRes.status === "fulfilled" ? predRes.value : null;
+    const incData = incRes.status === "fulfilled" ? incRes.value : null;
+
+    if (!state && !pred && !incData) {
+      throw new Error("Backend unavailable: all core API requests failed");
+    }
+
     const rawEvents: any[] =
       eventsRes.status === "fulfilled" ? eventsRes.value?.events || [] : [];
-    const pred = predRes.status === "fulfilled" ? predRes.value : {};
-    const rawIncidents: any[] =
-      incRes.status === "fulfilled" ? incRes.value?.incidents || [] : [];
+    const rawIncidents: any[] = incData?.incidents || [];
 
     const riskScore = Number(pred?.risk_score ?? state?.risk_score ?? 0);
     const riskLevel = mapSeverity(pred?.risk_level ?? state?.risk_level ?? riskScore);
@@ -161,7 +166,7 @@ export function createArgusAdapter(): SecurityAdapter {
         const res = await fetch(`${API_BASE_URL}/responses/${actionId}/approve`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ approver, comment }),
+          body: JSON.stringify({ approver, reason: comment, comment }),
         });
         if (!res.ok) throw new Error(`Approve failed: HTTP ${res.status}`);
         return res.json();
@@ -170,7 +175,7 @@ export function createArgusAdapter(): SecurityAdapter {
         const res = await fetch(`${API_BASE_URL}/responses/${actionId}/reject`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ approver, comment }),
+          body: JSON.stringify({ approver, reason: comment, comment }),
         });
         if (!res.ok) throw new Error(`Reject failed: HTTP ${res.status}`);
         return res.json();
