@@ -55,16 +55,33 @@ export interface FolderCheckResult {
     response?: any;
     reasons?: string[];
   };
-  ransomware_type?: string;
-  matched_indicators?: string[];
   triage?: {
     ransomware_type: string;
+    display_name: string;
     confidence: number;
     matched_indicators: string[];
+    triage_source?: string;
   };
   rulebook?: {
+    execution_id: string;
+    session_id?: string | null;
     ransomware_type: string;
-    phases: Record<string, Array<{ id: string; step: string; requires_approval: boolean }>>;
+    display_name: string;
+    status: "EXECUTING" | "COMPLETED" | "PENDING";
+    automated: boolean;
+    started_at: string;
+    completed_at?: string | null;
+    steps: Array<{
+      step_id: string;
+      phase: string;
+      title: string;
+      action: string;
+      status: "PENDING" | "EXECUTING" | "COMPLETED";
+      automated: boolean;
+      executed_at?: string | null;
+      result_summary?: string | null;
+    }>;
+    phases?: Record<string, Array<{ id: string; step: string; requires_approval: boolean }>>;
   };
   error?: string;
 }
