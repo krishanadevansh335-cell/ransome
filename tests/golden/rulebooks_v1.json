@@ -1,0 +1,134 @@
+{
+  "Crypto-Ransomware": {
+    "ransomware_type": "Crypto-Ransomware",
+    "phases": {
+      "Containment": [
+        {
+          "id": "crypto_contain_1",
+          "step": "Halt Rapid File Encryption Activity",
+          "requires_approval": true
+        }
+      ],
+      "Isolation": [
+        {
+          "id": "crypto_isolate_1",
+          "step": "Isolate Target Directory & Mapped Shares",
+          "requires_approval": true
+        }
+      ],
+      "Recovery": [
+        {
+          "id": "crypto_recover_1",
+          "step": "Verify Immutable Backup & Shadow Copy Integrity",
+          "requires_approval": false
+        }
+      ],
+      "Reporting": [
+        {
+          "id": "crypto_report_1",
+          "step": "Preserve Forensic Evidence & Generate Incident PDF",
+          "requires_approval": false
+        }
+      ]
+    }
+  },
+  "Locker Ransomware": {
+    "ransomware_type": "Locker Ransomware",
+    "phases": {
+      "Containment": [
+        {
+          "id": "locker_contain_1",
+          "step": "Block Persistence & Registry/Startup Modifications",
+          "requires_approval": true
+        }
+      ],
+      "Isolation": [
+        {
+          "id": "locker_isolate_1",
+          "step": "Isolate Host UI & Administrative Session",
+          "requires_approval": true
+        }
+      ],
+      "Recovery": [
+        {
+          "id": "locker_recover_1",
+          "step": "Restore Clean Boot & Shell Configuration",
+          "requires_approval": false
+        }
+      ],
+      "Reporting": [
+        {
+          "id": "locker_report_1",
+          "step": "Preserve Persistence Artifacts & Generate PDF",
+          "requires_approval": false
+        }
+      ]
+    }
+  },
+  "RaaS": {
+    "ransomware_type": "RaaS",
+    "phases": {
+      "Containment": [
+        {
+          "id": "raas_contain_1",
+          "step": "Contain Multi-Folder Affiliate Spread",
+          "requires_approval": true
+        }
+      ],
+      "Isolation": [
+        {
+          "id": "raas_isolate_1",
+          "step": "Revoke Lateral Movement & Shadow-Copy Tampering",
+          "requires_approval": true
+        }
+      ],
+      "Recovery": [
+        {
+          "id": "raas_recover_1",
+          "step": "Stage Clean Recovery from Offline Snapshots",
+          "requires_approval": false
+        }
+      ],
+      "Reporting": [
+        {
+          "id": "raas_report_1",
+          "step": "Export RaaS IOCs & Generate Incident PDF",
+          "requires_approval": false
+        }
+      ]
+    }
+  },
+  "Modern / Double Extortion": {
+    "ransomware_type": "Modern / Double Extortion",
+    "phases": {
+      "Containment": [
+        {
+          "id": "de_contain_1",
+          "step": "Sever Suspicious Outbound Exfiltration Channel",
+          "requires_approval": true
+        }
+      ],
+      "Isolation": [
+        {
+          "id": "de_isolate_1",
+          "step": "Isolate Host & Revoke Active Credentials",
+          "requires_approval": true
+        }
+      ],
+      "Recovery": [
+        {
+          "id": "de_recover_1",
+          "step": "Assess Data Exposure & Stage Backup Restore",
+          "requires_approval": false
+        }
+      ],
+      "Reporting": [
+        {
+          "id": "de_report_1",
+          "step": "Generate Breach & Incident Compliance PDF",
+          "requires_approval": false
+        }
+      ]
+    }
+  }
+}
