@@ -10,6 +10,7 @@ import hashlib
 import json
 import logging
 import os
+import socket
 import threading
 import time
 import uuid
@@ -203,6 +204,7 @@ class FolderCheckSession:
         }
         self.classification_basis: Optional[str] = None
         self.pre_existing_scan: Optional[Dict[str, Any]] = None
+        self.incident_id: Optional[str] = None
         self.error: Optional[str] = None
 
         self.behavioral_window = BehavioralWindow(duration_seconds=self.duration_seconds)
@@ -350,6 +352,8 @@ class FolderCheckSession:
                         context={"directory": self.directory, "source": "quick_folder_check"},
                         async_exec=True,
                     )
+                    if os.getenv("ARGUS_FOLDER_CHECK_CREATES_INCIDENT", "false").strip().lower() in ("1", "true", "yes") and self.triage.get("ransomware_type") != "INSUFFICIENT_EVIDENCE":
+                        self.incident_id = self._create_stage6_incident(risk_level)
                 else:
                     self.classification_basis = "below_triage_risk_threshold"
 
@@ -363,6 +367,47 @@ class FolderCheckSession:
                 self.completed_at = datetime.now(timezone.utc).isoformat()
 
         self._emit_status()
+
+    def _create_stage6_incident(self, risk_level: str) -> Optional[str]:
+        """Opt-in idempotent Stage 6 incident creation for quick folder checks."""
+        try:
+            try:
+                from backend.incident_manager import incident_manager
+            except ImportError:
+                from incident_manager import incident_manager
+            sev_map = {
+                "CRITICAL": "critical",
+                "RANSOMWARE": "critical",
+                "HIGH": "high",
+                "SUSPICIOUS": "high",
+                "GUARDED": "medium",
+            }
+            severity = sev_map.get(risk_level, "medium")
+            deterministic_id = f"INC-QFC-{self.session_id}"
+            ticket = incident_manager.create_incident(
+                incident_id=deterministic_id,
+                severity=severity,
+                confidence=float((self.triage or {}).get("confidence", 0.0)),
+                affected_endpoints=[socket.gethostname()],
+                evidence_ref={
+                    "session_id": self.session_id,
+                    "directory": self.directory,
+                    "features": self.features,
+                    "signals_available": self.signals_available,
+                    "pre_existing_scan": self.pre_existing_scan,
+                },
+                investigation_summary={
+                    "source": "quick_folder_check",
+                    "triage": self.triage,
+                    "classification_basis": self.classification_basis,
+                },
+                runbook_execution=self.rulebook or {},
+                ransomware_type=(self.triage or {}).get("canonical_type") or (self.triage or {}).get("ransomware_type"),
+            )
+            return ticket.get("incident_id")
+        except Exception as err:
+            logger.warning("Opt-in quick check incident creation failed: %s", err)
+            return None
 
     def _persist_session_record(self, record: dict) -> None:
         """Persist quick check result tagged with source = 'quick_folder_check' in MySQL."""
@@ -462,6 +507,8 @@ class FolderCheckSession:
             if self.rulebook:
                 latest_rb = rulebook_executor.get_execution(self.session_id)
                 res["rulebook"] = latest_rb or self.rulebook
+            if self.incident_id:
+                res["incident_id"] = self.incident_id
             if self.error:
                 res["error"] = self.error
             return res
