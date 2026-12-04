@@ -370,27 +370,13 @@ export async function getLatestPrediction(): Promise<PredictionResponse> {
   const response = await apiClient.get("/predictions/latest");
   let data: PredictionResponse = response.data;
 
-  // Filter out any stale demo records from old simulations
+  // Preserve demo provenance honestly rather than fabricating live SAFE predictions
   const modelName = String(data?.model || data?.model_name || "").toUpperCase();
   if (modelName === "DEMO" || modelName.includes("DEMO") || data?.demo === true) {
     data = {
-      source: "live",
-      demo: false,
-      model: "RandomForestClassifier",
-      model_name: "RandomForestClassifier",
-      version: "1.0.0",
-      model_version: "1.0.0",
-      classification: "SAFE",
-      prediction: "SAFE",
-      risk_score: 0,
-      risk_level: "LOW",
-      confidence: 99.0,
-      ransomware_probability: 0.01,
-      benign_probability: 0.99,
-      threshold: 0.69,
-      feature_count: 33,
-      model_accuracy: 98.45,
-      model_test_samples: 129,
+      ...data,
+      source: "demo",
+      demo: true,
     };
   }
 

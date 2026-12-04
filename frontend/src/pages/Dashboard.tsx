@@ -124,11 +124,11 @@ export default function Dashboard() {
 
   // Derive real continuous metrics
   const risk = Number(predictionData?.risk_score ?? stateData?.risk_score ?? 0);
-  const confidence = predictionData?.confidence != null ? Number(predictionData.confidence) : 99.0;
-  const classification = predictionData?.classification ?? predictionData?.prediction ?? stateData?.classification ?? "SAFE";
+  const confidence = predictionData?.confidence != null ? Number(predictionData.confidence) : 0;
+  const classification = predictionData?.classification ?? predictionData?.prediction ?? stateData?.classification ?? "BACKEND_UNAVAILABLE";
   const riskLevel = predictionData?.risk_level ?? stateData?.risk_level ?? (risk >= 70 ? "CRITICAL" : risk >= 40 ? "GUARDED" : "LOW");
   const prob = predictionData?.ransomware_probability;
-  const isWatchdogActive = Boolean(stateData?.active ?? true);
+  const isWatchdogActive = Boolean(stateData?.active ?? false);
 
   // Threat banner visibility derived strictly from REAL threat status
   const isThreat = (risk >= 70 || riskLevel === "CRITICAL" || (classification && classification !== "SAFE" && classification !== "NORMAL")) && !threatDismissed;
@@ -222,7 +222,7 @@ export default function Dashboard() {
                   ? `${modelMetadata.deployed_model.metrics.accuracy.toFixed(2)}%`
                   : predictionData?.model_accuracy != null
                     ? `${Number(predictionData.model_accuracy).toFixed(2)}%`
-                    : "98.45%"}
+                    : "—"}
               </h2>
             </div>
             <div>
