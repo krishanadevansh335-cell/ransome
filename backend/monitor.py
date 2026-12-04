@@ -127,7 +127,7 @@ class NormalizedEventHandler(FileSystemEventHandler):
         norm_type = "RENAMED" if raw_type in ("MOVED", "RENAMED") else raw_type
 
         file_path = str(dest_path or src_path)
-        excludes_raw = os.getenv("ARGUS_MONITOR_EXCLUDES", "AppData\\Local\\Temp,node_modules,.git,__pycache__")
+        excludes_raw = os.getenv("ARGUS_MONITOR_EXCLUDES", "node_modules,.git,__pycache__")
         excludes = [x.strip().lower() for x in excludes_raw.split(",") if x.strip()]
         if any(ex in file_path.lower() for ex in excludes):
             return
@@ -201,6 +201,7 @@ class SystemMonitorService:
         self.is_running = False
         self.start_time: float | None = None
         self.events_buffer = deque(maxlen=max_buffer_size)
+        self.network_events = deque(maxlen=200)
         self.event_counts = {"CREATED": 0, "MODIFIED": 0, "DELETED": 0, "RENAMED": 0}
         self.settings = {
             "monitoring_enabled": False,
@@ -551,6 +552,7 @@ class SystemMonitorService:
                         "directory": self.monitored_directory,
                         "classification": classification,
                         "severity": severity,
+                        "evidence_bundle": bundle,
                         "filesystem_events": list(self.events_buffer)[-50:],
                         "trigger_event": {"classification": classification, "severity": severity},
                     },
@@ -966,10 +968,10 @@ class SystemMonitorService:
         return True
 
     def _record_network_events(self, events: list[dict]) -> None:
-        """Append network delta events into events_buffer (without touching 33-feature ML vector)."""
+        """Append network delta events into dedicated network_events buffer (without touching 33-feature ML vector or FS buffer)."""
         with self.lock:
             for ev in events:
-                self.events_buffer.appendleft(ev)
+                self.network_events.appendleft(ev)
 
     def record_event(self, event_record: dict, timestamp: float | None = None) -> None:
         timestamp = timestamp or time.time()

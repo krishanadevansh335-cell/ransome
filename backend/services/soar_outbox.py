@@ -147,8 +147,8 @@ class SoarOutboxService:
                 from incident_manager import incident_manager
                 from socket_events import socketio
 
-            # Stage 2: Evidence Collection
-            bundle = evidence_collector.collect_evidence_bundle(
+            # Stage 2: Evidence Collection (reuse pre-collected bundle if provided)
+            bundle = payload.get("evidence_bundle") or evidence_collector.collect_evidence_bundle(
                 filesystem_events=payload.get("filesystem_events") or [],
                 trigger_event=payload.get("trigger_event") or {},
             )
