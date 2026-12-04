@@ -223,6 +223,15 @@ class SystemMonitorService:
         self.stop_event = Event()
         self.started_event = Event()
         self.handler = NormalizedEventHandler(self)
+        try:
+            try:
+                from backend.services.decoy_manager import DecoyManager
+            except ImportError:
+                from services.decoy_manager import DecoyManager
+            self.decoy_manager = DecoyManager()
+        except Exception as err:
+            logger.debug("DecoyManager initialization skipped: %s", err)
+            self.decoy_manager = None
         self._load_persisted_settings()
 
     @property
@@ -463,17 +472,22 @@ class SystemMonitorService:
         """Populate Layer 6B (honeypot/decoy) signals from recent monitored events."""
         decoy_markers = ("canary", "decoy", "honeypot", "_rg_decoy")
         recent = list(self.events_buffer)[-50:]
-        decoy_hits = [
-            ev for ev in recent
-            if any(m in str(ev.get("file_path", "")).lower() for m in decoy_markers)
-        ]
+        decoy_hits = []
+        for ev in recent:
+            fp = str(ev.get("file_path", "") or ev.get("path", ""))
+            src = str(ev.get("source_path", "") or "")
+            is_marker = any(m in fp.lower() or m in src.lower() for m in decoy_markers)
+            is_manifest = bool(self.decoy_manager and (self.decoy_manager.is_decoy_path(fp) or self.decoy_manager.is_decoy_path(src)))
+            if is_marker or is_manifest:
+                decoy_hits.append(ev)
+
         return {
             "suspicious_activity": len(decoy_hits) > 0,
             "honeypot_activity_detected": len(decoy_hits) > 0,
             "events_observed": len(decoy_hits),
-            "files_modified": sum(1 for e in decoy_hits if e.get("event_type") == "modified"),
-            "files_renamed": sum(1 for e in decoy_hits if e.get("event_type") in ("moved", "renamed")),
-            "files_deleted": sum(1 for e in decoy_hits if e.get("event_type") == "deleted"),
+            "files_modified": sum(1 for e in decoy_hits if str(e.get("event_type", "")).lower() == "modified"),
+            "files_renamed": sum(1 for e in decoy_hits if str(e.get("event_type", "")).lower() in ("moved", "renamed")),
+            "files_deleted": sum(1 for e in decoy_hits if str(e.get("event_type", "")).lower() == "deleted"),
         }
 
     def _trigger_stage2_evidence_async(self, record: dict) -> None:
@@ -837,6 +851,9 @@ class SystemMonitorService:
                 return False
             target_dir = Path(resolved)
             self.monitored_directory = str(target_dir)
+            if self.decoy_manager is not None:
+                # Deploy decoys before starting Watchdog so initial creation isn't logged as attack activity
+                self.decoy_manager.deploy(self.monitored_directory)
             self.events_buffer.clear()
             self.event_counts = {"CREATED": 0, "MODIFIED": 0, "DELETED": 0, "RENAMED": 0}
             self.latest_risk_score = 0.0
@@ -875,6 +892,8 @@ class SystemMonitorService:
             self.window_thread.join(timeout=2)
         if was_running:
             self._finalize_window()
+        if self.decoy_manager is not None:
+            self.decoy_manager.cleanup()
         broadcast_status_change({"active": False, "status": "idle", "monitored_directory": self.monitored_directory})
         return True
 
@@ -946,6 +965,7 @@ class SystemMonitorService:
                 "status": "monitoring" if self.is_running else "idle",
                 "active": self.is_running,
                 "is_ready": self.is_ready,
+                "honeypot_decoys_deployed": len(self.decoy_manager.deployed_paths) if self.decoy_manager else 0,
                 "monitored_directory": self.monitored_directory,
                 "uptime_seconds": uptime,
                 "event_count": len(self.events_buffer),
