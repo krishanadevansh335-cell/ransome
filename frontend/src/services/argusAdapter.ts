@@ -103,7 +103,10 @@ export function createArgusAdapter(): SecurityAdapter {
         system: pred?.evidence?.layer6a?.vssadmin_detected ? "VSS Alert" : "Normal",
         honeypot: pred?.evidence?.layer6b?.honeypot_activity_detected ? "Triggered" : "Clear",
       },
-      events,
+      events: events.map((ev) => ({
+        ...ev,
+        incident: ev.incident ?? (incidents.length > 0 ? incidents[0].id : null),
+      })),
       incidents,
       counts: {
         events: rawEvents.length,
