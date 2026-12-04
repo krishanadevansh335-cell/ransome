@@ -66,7 +66,7 @@
     },
     "expected": {
       "verdict": "confirmed_ransomware",
-      "ransomware_type": "Modern / Double Extortion",
+      "ransomware_type": "RaaS",
       "severity": "critical"
     },
     "rationale": "Full 4-section evidence bundle with vssadmin + external C2 connection.",
