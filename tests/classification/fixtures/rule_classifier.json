@@ -1866,9 +1866,9 @@
       }
     },
     "expected": {
-      "ransomware_type": "Locker Ransomware"
+      "ransomware_type": "INSUFFICIENT_EVIDENCE"
     },
-    "rationale": "Just below crypto entropy/rename/modify thresholds with non-zero low entropy -> Locker low-entropy rule.",
+    "rationale": "Just below crypto entropy/rename/modify thresholds and above locker thresholds -> INSUFFICIENT_EVIDENCE.",
     "tags": [
       "boundary"
     ],
