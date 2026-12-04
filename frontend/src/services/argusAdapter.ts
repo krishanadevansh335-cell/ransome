@@ -123,14 +123,7 @@ export function createArgusAdapter(): SecurityAdapter {
         const ctrl = new AbortController();
         read(ctrl.signal).then(update).catch(() => onDisconnect());
       };
-      const u1 = socketService.onPrediction(triggerRefresh);
-      const u2 = socketService.onThreatAlert(triggerRefresh);
-      const u3 = socketService.onFilesystemEvent(triggerRefresh);
-      return () => {
-        u1();
-        u2();
-        u3();
-      };
+      return socketService.subscribe(triggerRefresh);
     },
     monitor: {
       async selectDirectory() {
