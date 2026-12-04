@@ -127,6 +127,11 @@ class NormalizedEventHandler(FileSystemEventHandler):
         norm_type = "RENAMED" if raw_type in ("MOVED", "RENAMED") else raw_type
 
         file_path = str(dest_path or src_path)
+        excludes_raw = os.getenv("ARGUS_MONITOR_EXCLUDES", "AppData\\Local\\Temp,node_modules,.git,__pycache__")
+        excludes = [x.strip().lower() for x in excludes_raw.split(",") if x.strip()]
+        if any(ex in file_path.lower() for ex in excludes):
+            return
+
         file_name = os.path.basename(file_path)
         file_size = 0 if norm_type == "DELETED" else safe_get_file_size(file_path)
 
@@ -154,6 +159,7 @@ class NormalizedEventHandler(FileSystemEventHandler):
             "confidence": self.monitor.latest_prediction.get("confidence", 0.0) if isinstance(self.monitor.latest_prediction, dict) else 0.0,
             "risk_level": self.monitor.latest_risk_level or "LOW",
             "layer": "layer2",
+            "monitored_root": self.monitor._find_root_for_path(file_path),
             "status": "processed",
             "timestamp": datetime.fromtimestamp(now, timezone.utc).isoformat(),
             "time": datetime.now().strftime("%H:%M:%S.%f")[:-3],
@@ -189,7 +195,9 @@ class SystemMonitorService:
         self.lock = Lock()
         self.window_lock = RLock()
         self.observer: Observer | None = None
+        self.observers: list[tuple[str, Observer]] = []
         self.monitored_directory = ""
+        self.monitored_directories: list[str] = []
         self.is_running = False
         self.start_time: float | None = None
         self.events_buffer = deque(maxlen=max_buffer_size)
@@ -860,20 +868,46 @@ class SystemMonitorService:
                 logger.exception("Layer-2 window worker error: %s", err)
                 time.sleep(0.5)
 
-    def start(self, directory: str | None = None) -> bool:
+    def _find_root_for_path(self, file_path: str) -> str:
+        roots = self.monitored_directories or ([self.monitored_directory] if self.monitored_directory else [])
+        norm = os.path.normcase(os.path.abspath(file_path))
+        for r in roots:
+            if norm.startswith(os.path.normcase(os.path.abspath(r))):
+                return r
+        return self.monitored_directory
+
+    def start(self, directory: str | None = None, directories: list[str] | None = None) -> bool:
         with self.lock:
             if self.is_running and self.observer and self.observer.is_alive():
                 return True
-            candidate = str(directory or self.monitored_directory or "").strip()
-            if not candidate:
+            raw_roots: list[str] = []
+            if directories:
+                raw_roots = [str(d).strip() for d in directories if str(d).strip()]
+            elif directory:
+                raw_roots = [str(directory).strip()]
+            else:
+                env_roots = os.getenv("ARGUS_MONITORED_DIRECTORIES", "").strip()
+                if env_roots:
+                    sep = ";" if ";" in env_roots else ","
+                    raw_roots = [d.strip() for d in env_roots.split(sep) if d.strip()]
+                elif self.monitored_directory:
+                    raw_roots = [self.monitored_directory]
+
+            if not raw_roots:
                 logger.info("Watchdog monitoring start requested with no configured directory; remaining idle.")
                 return False
-            valid, resolved, err_msg = validate_monitored_directory(candidate)
-            if not valid:
-                logger.warning("Cannot start Watchdog monitoring on invalid directory '%s': %s", candidate, err_msg)
-                return False
-            target_dir = Path(resolved)
-            self.monitored_directory = str(target_dir)
+
+            validated_roots: list[str] = []
+            for cand in raw_roots:
+                valid, resolved, err_msg = validate_monitored_directory(cand)
+                if not valid:
+                    logger.warning("Cannot start Watchdog monitoring on invalid directory '%s': %s", cand, err_msg)
+                    return False
+                if resolved not in validated_roots:
+                    validated_roots.append(resolved)
+
+            self.monitored_directories = validated_roots
+            self.monitored_directory = validated_roots[0]
             if self.decoy_manager is not None:
                 # Deploy decoys before starting Watchdog so initial creation isn't logged as attack activity
                 self.decoy_manager.deploy(self.monitored_directory)
@@ -884,9 +918,13 @@ class SystemMonitorService:
             self.latest_classification = "SAFE"
             self.stop_event.clear()
             self.started_event.clear()
-            self.observer = Observer()
-            self.observer.schedule(self.handler, self.monitored_directory, recursive=True)
-            self.observer.start()
+            self.observers = []
+            for root_dir in validated_roots:
+                obs = Observer()
+                obs.schedule(self.handler, root_dir, recursive=True)
+                obs.start()
+                self.observers.append((root_dir, obs))
+            self.observer = self.observers[0][1] if self.observers else None
             self.is_running = True
             self.start_time = time.time()
         self._new_window()
@@ -904,13 +942,16 @@ class SystemMonitorService:
             was_running = self.is_running
             self.is_running = False
             self.started_event.clear()
-            observer = self.observer
+            observers = list(self.observers)
+            if self.observer and all(obs is not self.observer for _, obs in observers):
+                observers.append((self.monitored_directory, self.observer))
+            self.observers = []
             self.observer = None
         self.stop_event.set()
-        if observer is not None:
+        for _, obs in observers:
             try:
-                observer.stop()
-                observer.join(timeout=2)
+                obs.stop()
+                obs.join(timeout=2)
             except Exception:
                 logger.exception("Error stopping Watchdog observer")
         if self.window_thread and self.window_thread.is_alive():
