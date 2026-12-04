@@ -66,11 +66,23 @@ def test_demo_and_report_integration():
     assert showcase["demo"] is True and showcase["source"] == "demo"
     assert len(showcase["types"]) == 4
 
+    rep_empty = generate_post_incident_report(
+        {
+            "incident_id": "INC-TRIAGE-EMPTY",
+            "investigation_summary": {"attack_chain_summary": "Crypto burst"},
+            "evidence_ref": {},
+        }
+    )
+    assert rep_empty["threat_classification"]["ransomware_type"] == "INSUFFICIENT_EVIDENCE"
+
     rep = generate_post_incident_report(
         {
             "incident_id": "INC-TRIAGE-1",
             "investigation_summary": {"attack_chain_summary": "Crypto burst"},
-            "evidence_ref": {},
+            "evidence_ref": {
+                "correlations": {"external_connections_count": 2},
+                "processes": {"processes": [{"cmdline": ["rclone.exe", "copy"]}]},
+            },
         }
     )
     assert rep["threat_classification"]["ransomware_type"] in RANSOMWARE_TYPES
