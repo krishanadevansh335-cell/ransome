@@ -139,6 +139,7 @@ def get_demo_triage_showcase():
                 "phases": phases,
             }
             for rtype, phases in PHASED_RULEBOOKS.items()
+            if rtype != "INSUFFICIENT_EVIDENCE"
         ],
     }
 

@@ -30,6 +30,7 @@ RANSOMWARE_TYPES = {
     "LOCKER_RANSOMWARE": "Locker Ransomware",
     "RAAS": "RaaS (Ransomware-as-a-Service)",
     "DOUBLE_EXTORTION": "Modern / Double Extortion",
+    "INSUFFICIENT_EVIDENCE": "Insufficient Evidence",
 }
 
 # Tailored automated playbooks per ransomware type
@@ -138,7 +139,79 @@ RULEBOOKS: Dict[str, List[Dict[str, str]]] = {
             "action": "Document exfiltration telemetry, affected assets, and compile incident report.",
         },
     ],
+    "INSUFFICIENT_EVIDENCE": [
+        {
+            "step_id": "ie_contain_1",
+            "phase": "Containment",
+            "title": "Preserve Telemetry & Collect Forensic Snapshot",
+            "action": "Insufficient evidence to classify ransomware type; trigger read-only Stage 2 evidence capture without containment.",
+        },
+        {
+            "step_id": "ie_isolate_1",
+            "phase": "Isolation",
+            "title": "Hold Isolation Pending Verification",
+            "action": "Keep endpoint online while verifying telemetry anomalies with analyst review.",
+        },
+        {
+            "step_id": "ie_recover_1",
+            "phase": "Recovery",
+            "title": "Verify Baseline Integrity",
+            "action": "Confirm baseline file hashes and host health before closing observation.",
+        },
+        {
+            "step_id": "ie_report_1",
+            "phase": "Reporting",
+            "title": "Record Inconclusive Triage Event",
+            "action": "Log missing evidence fields and audit trace for post-review tracking.",
+        },
+    ],
 }
+
+
+def _normalize_legacy_evidence(
+    features: Optional[Dict[str, Any]],
+    evidence: Optional[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Translate legacy rulebook boolean hint flags into Stage 2 evidence_bundle shape."""
+    feats = features or {}
+    ev: Dict[str, Any] = dict(evidence or {})
+    outbound_spike = bool(ev.get("outbound_network_spike", False) or feats.get("outbound_network_spike", False))
+    registry_edit = bool(ev.get("registry_startup_change", False) or feats.get("registry_startup_change", False))
+    shadow_tamper = bool(ev.get("shadow_copy_tamper", False) or feats.get("shadow_copy_tamper", False))
+
+    if outbound_spike:
+        corrs = dict(ev.get("correlations") or {})
+        corrs["external_connections_count"] = max(int(corrs.get("external_connections_count", 0) or 0), 1)
+        ev["correlations"] = corrs
+    if shadow_tamper:
+        procs_obj = dict(ev.get("processes") or {})
+        procs = list(procs_obj.get("processes") or [])
+        procs.append({"cmdline": ["vssadmin.exe", "delete", "shadows"]})
+        procs_obj["processes"] = procs
+        ev["processes"] = procs_obj
+    if registry_edit:
+        win_obj = dict(ev.get("windows_event_logs") or {})
+        events = list(win_obj.get("events") or [])
+        events.append({"event_id": 13})
+        win_obj["events"] = events
+        ev["windows_event_logs"] = win_obj
+    return ev
+
+
+def _to_rulebook_key(ransomware_type: str) -> str:
+    """Resolve canonical or legacy ransomware type label to RULEBOOKS key."""
+    if ransomware_type in RULEBOOKS:
+        return ransomware_type
+    try:
+        from backend.triage_engine import LEGACY_LABEL_MAP, RansomwareType
+    except ImportError:
+        from triage_engine import LEGACY_LABEL_MAP, RansomwareType
+    for enum_member, legacy_key in LEGACY_LABEL_MAP.items():
+        if ransomware_type == enum_member.value or ransomware_type == legacy_key:
+            return legacy_key
+    if ransomware_type == "RaaS (Ransomware-as-a-Service)":
+        return "RAAS"
+    return "INSUFFICIENT_EVIDENCE"
 
 
 def triage_threat(
@@ -147,51 +220,27 @@ def triage_threat(
     prediction: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
-    Stage 2 (Identify) Triage Contract.
-    Placeholder heuristic that can be replaced by the dedicated triage module later.
-    Returns standardized classification into one of the 4 core ransomware types.
+    Stage 2 (Identify) Triage Contract adapter delegating to canonical
+    backend.triage_engine.classify_ransomware_type.
     """
-    feats = features or {}
-    ev = evidence or {}
+    try:
+        from backend.triage_engine import LEGACY_LABEL_MAP, RansomwareType, classify_ransomware_type
+    except ImportError:
+        from triage_engine import LEGACY_LABEL_MAP, RansomwareType, classify_ransomware_type
 
-    avg_entropy = float(feats.get("average_entropy", 0.0) or 0.0)
-    renames = float(feats.get("files_renamed", 0) or 0)
-    modifications = float(feats.get("files_modified", 0) or 0)
-    outbound_spike = bool(ev.get("outbound_network_spike", False) or feats.get("outbound_network_spike", False))
-    registry_edit = bool(ev.get("registry_startup_change", False) or feats.get("registry_startup_change", False))
-    shadow_tamper = bool(ev.get("shadow_copy_tamper", False) or feats.get("shadow_copy_tamper", False))
-
-    matched_indicators: List[str] = []
-    if outbound_spike:
-        r_type = "DOUBLE_EXTORTION"
-        confidence = 0.89
-        matched_indicators = ["Outbound network/exfiltration spike", "Concurrent file activity"]
-    elif shadow_tamper:
-        r_type = "RAAS"
-        confidence = 0.87
-        matched_indicators = ["Shadow-copy/backup tampering", "Multi-folder spread pattern"]
-    elif registry_edit and avg_entropy < 5.0:
-        r_type = "LOCKER_RANSOMWARE"
-        confidence = 0.85
-        matched_indicators = ["Registry/startup persistence change", "Low file entropy"]
-    else:
-        r_type = "CRYPTO_RANSOMWARE"
-        confidence = 0.91 if (avg_entropy >= 6.5 or renames >= 3 or modifications >= 3) else 0.78
-        if avg_entropy >= 6.5:
-            matched_indicators.append(f"High average entropy ({avg_entropy:.2f})")
-        if renames > 0:
-            matched_indicators.append(f"File renames observed ({int(renames)})")
-        if modifications > 0:
-            matched_indicators.append(f"Rapid file modifications ({int(modifications)})")
-        if not matched_indicators:
-            matched_indicators.append("Behavioral ransomware signature")
+    norm_ev = _normalize_legacy_evidence(features, evidence)
+    res = classify_ransomware_type(features=features, evidence_bundle=norm_ev, alert=prediction)
+    canonical = RansomwareType(res["ransomware_type"])
+    legacy_key = LEGACY_LABEL_MAP[canonical]
 
     return {
-        "ransomware_type": r_type,
-        "display_name": RANSOMWARE_TYPES[r_type],
-        "confidence": confidence,
-        "matched_indicators": matched_indicators,
-        "triage_source": "stub_v1",
+        "ransomware_type": legacy_key,
+        "canonical_type": canonical.value,
+        "display_name": RANSOMWARE_TYPES[legacy_key],
+        "confidence": res["confidence"],
+        "matched_indicators": res["matched_indicators"],
+        "label_version": res.get("label_version", "2.0"),
+        "triage_source": "triage_engine_v2",
     }
 
 
@@ -209,7 +258,7 @@ class RulebookExecutor:
         context: Optional[Dict[str, Any]] = None,
         async_exec: bool = True,
     ) -> Dict[str, Any]:
-        r_type = ransomware_type if ransomware_type in RULEBOOKS else "CRYPTO_RANSOMWARE"
+        r_type = _to_rulebook_key(ransomware_type)
         execution_id = f"rb_{uuid.uuid4().hex[:10]}"
         now = datetime.now(timezone.utc).isoformat()
 
@@ -295,9 +344,17 @@ class RulebookExecutor:
 rulebook_executor = RulebookExecutor()
 
 
+def _phased_key(key: str, label: str) -> str:
+    if key == "RAAS":
+        return "RaaS"
+    if key == "INSUFFICIENT_EVIDENCE":
+        return "INSUFFICIENT_EVIDENCE"
+    return label
+
+
 # Compatibility exports for live monitor, demo showcase, and Stage 8 report
 PHASED_RULEBOOKS: Dict[str, Dict[str, List[Dict[str, Any]]]] = {
-    ("RaaS" if key == "RAAS" else label): {
+    _phased_key(key, label): {
         phase: [
             {
                 "id": s["step_id"],
@@ -316,8 +373,11 @@ PHASED_RULEBOOKS: Dict[str, Dict[str, List[Dict[str, Any]]]] = {
 def get_rulebook_for_type(ransomware_type: str) -> Dict[str, Any]:
     """Return the structured phased response rulebook for a classified ransomware type."""
     normalized = "RaaS" if ransomware_type == "RaaS (Ransomware-as-a-Service)" else ransomware_type
-    phases = PHASED_RULEBOOKS.get(normalized) or PHASED_RULEBOOKS["Crypto-Ransomware"]
+    if normalized not in PHASED_RULEBOOKS:
+        key = _to_rulebook_key(normalized)
+        normalized = _phased_key(key, RANSOMWARE_TYPES[key])
+    phases = PHASED_RULEBOOKS[normalized]
     return {
-        "ransomware_type": normalized if normalized in PHASED_RULEBOOKS else "Crypto-Ransomware",
+        "ransomware_type": normalized,
         "phases": phases,
     }
