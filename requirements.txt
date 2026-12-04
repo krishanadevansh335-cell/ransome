@@ -21,3 +21,4 @@ watchdog>=4.0.0
 reportlab>=4.0.0
 winotify>=1.1.0
 pytest>=8.0.0
+supabase>=2.0.0
