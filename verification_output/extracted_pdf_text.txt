@@ -1,0 +1,3096 @@
+
+--- Page 1 ---
+RansomGuard AI — Interview Study Guide 
+AI-Powered Early Ransomware Detection Using Real-Time Behavioral 
+Analysis and Machine Learning 
+Technical Interview Preparation Document 
+Prepared for Saturday’s Interview 
+Table of Contents 
+PART I — Project Fundamentals ................................ ................................ ................................ .................... 5 
+1. What This Project Is................................ ................................ ................................ ................................ .... 5 
+2. Design Philosophy: DETECT → ALERT → LOG → REPORT ................................ .........................  6 
+PART II — System Architecture ................................ ................................ ................................ ......................  6 
+3. The Real Architecture: A Six-Layer Pipeline ................................ ................................ ..................... 6 
+PART III — Technology Stack ................................ ................................ ................................ ..........................  8 
+4. Stack Overview and Rationale ................................ ................................ ................................ ................ 8 
+PART IV — Real-Time Monitoring ................................ ................................ ................................ ................. 9 
+5. Watchdog: Continuous Monitoring In Depth ................................ ................................ .................... 9 
+6. Continuous Monitoring vs. On-Demand Detection ................................ ................................ ...... 10 
+PART V — On-Demand Detection ................................ ................................ ................................ ................ 11 
+7. Folder Check ................................ ................................ ................................ ................................ ............... 11 
+8. File Inspection (Static Analysis) — Confirmed Exact Logic From 
+detection_service.py ................................ ................................ ................................ ..........................  11 
+PART VI — Feature Engineering ................................ ................................ ................................ .................. 12 
+9. The Behavioral Window ................................ ................................ ................................ ........................  12 
+10. The 33 Features, Explained Individually — Verified Against feature_schema.py . 13 
+10a. VSS Detection Lives Outside the 33 Features — Layer 6A ................................ .................. 15 
+11. From Aggregated Events to a Feature Vector ................................ ................................ ............. 15 
+12. Numerical vs. Categorical Features................................ ................................ ................................ . 16 
+PART VI (cont.) — Preprocessing Pipeline ................................ ................................ ..............................  16 
+13. Preprocessing, Step by Step ................................ ................................ ................................ ............... 16 
+14. Data Leakage ................................ ................................ ................................ ................................ ............ 17 
+PART VII — The Dataset ................................ ................................ ................................ ................................ . 18 
+15. Dataset Composition ................................ ................................ ................................ .............................  18 
+--- Page 2 ---
+PART VIII — Model Comparison ................................ ................................ ................................ .................. 18 
+16. Three Candidate Models — Validation Results (n=70)................................ ...........................  18 
+PART V (ML) — Machine Learning Theory ................................ ................................ .............................  19 
+17. Random Forest, Taught From Scratch ................................ ................................ ...........................  19 
+Decision Trees first ................................ ................................ ................................ ................................ .. 19 
+Random Forest = many decision trees, combined intelligently ................................ ............. 20 
+18. Logistic Regression ................................ ................................ ................................ ...............................  21 
+19. XGBoost ................................ ................................ ................................ ................................ ......................  22 
+PART VI (Evaluation) — Model Locking, Threshold, and Metrics ................................ .................. 23 
+20. Model Locking ................................ ................................ ................................ ................................ ......... 23 
+21. The Decision Threshold (0.69) — Exact Selection Methodology, Confirmed ................ 23 
+22. Final Test Performance and the Confusion Matrix ................................ ................................ ... 24 
+23. Model Accuracy vs. Live Inference Probability — A Critical Distinction .........................  25 
+24. Probability vs. Classification vs. Risk Score vs. Risk Level vs. Alert ................................ ... 26 
+PART IX — Risk Engine, Alerts, and Honeypots ................................ ................................ .................... 26 
+25. Risk Engine (Layer 4) — Exact Weighted Formula, Confirmed From 
+risk_engine.py................................ ................................ ................................ ................................ .......... 26 
+26. Alert Engine (Layer 5) — Exact Severity Mapping, Confirmed From 
+alert_engine.py ................................ ................................ ................................ ................................ ....... 28 
+27. Honeypot Concept (Layer 6B) ................................ ................................ ................................ .......... 28 
+PART X — Backend Architecture ................................ ................................ ................................ ................. 29 
+28. Process Telemetry (psutil) ................................ ................................ ................................ ................. 29 
+29. SHA-256 ................................ ................................ ................................ ................................ ..................... 29 
+30. REST API — Confirmed Complete Route List ................................ ................................ ............. 29 
+31. Socket.IO / WebSockets ................................ ................................ ................................ .......................  30 
+32. Threads and In-Memory State ................................ ................................ ................................ .......... 31 
+32a. Authentication — Confirmed JWT-Based ................................ ................................ .................. 31 
+PART XI — Database ................................ ................................ ................................ ................................ ......... 31 
+33. MySQL and Relational Concepts ................................ ................................ ................................ ....... 31 
+33a. Your Actual Schema — Confirmed From database/schema.sql and 
+migrate_layer5.sql ................................ ................................ ................................ ...............................  32 
+PART XII — Frontend Architecture ................................ ................................ ................................ ............ 33 
+34. React Pages and Concepts ................................ ................................ ................................ .................. 33 
+35. Settings, Protected Directory, and Real Watchdog Start/Stop ................................ ............. 34 
+--- Page 3 ---
+36. Real vs. Demo Data — Corrected: It’s an Intentional, Labeled Feature ............................  34 
+37. Event Count Semantics and Timestamps ................................ ................................ ..................... 34 
+PART XIII — Model Artifacts and Single Source of Truth ................................ ................................ .. 35 
+38. Model Metadata as Single Source of Truth ................................ ................................ ................... 35 
+39. Model and Preprocessing Artifacts (joblib) ................................ ................................ ................. 35 
+PART XIV — Feature Count Design and Detection Philosophy ................................ ........................  36 
+40. Why 33 Features, Not Hundreds ................................ ................................ ................................ ...... 36 
+41. Early Detection vs. Post-Infection Detection ................................ ................................ ............... 36 
+PART XV — Limitations and Future Improvements ................................ ................................ ............ 36 
+42. Limitations (State These Honestly and Confidently) ................................ ...............................  36 
+43. Future Improvements ................................ ................................ ................................ ..........................  37 
+PART XVI — Core ML Theory Reference (Definition → Mechanics → Project Link → 
+Interview Answer) ................................ ................................ ................................ ................................ ............. 37 
+PART XVII — “Why?” Rapid-Fire Reference ................................ ................................ ............................  40 
+PART XVIII — Trick Questions (Do Not Overclaim) ................................ ................................ ............. 41 
+PART XIX — Backend, Database, Frontend, and ML Coding Warm-Ups ................................ ...... 43 
+44. Python ................................ ................................ ................................ ................................ ........................  43 
+45. ML (scikit-learn) ................................ ................................ ................................ ................................ ..... 43 
+46. Flask ................................ ................................ ................................ ................................ ............................  44 
+47. React ................................ ................................ ................................ ................................ ............................  44 
+48. SQL ................................ ................................ ................................ ................................ ...............................  45 
+PART XX — Project Defense: 50 Evaluator Questions ................................ ................................ ......... 45 
+EASY ................................ ................................ ................................ ................................ ...............................  45 
+MEDIUM ................................ ................................ ................................ ................................ .......................  45 
+HARD ................................ ................................ ................................ ................................ .............................  46 
+VERY HARD ................................ ................................ ................................ ................................ ................. 46 
+PART XXI — End-to-End Walkthrough (Whiteboard-Ready) ................................ ..........................  48 
+PART XXII — Polished Interview Answers ................................ ................................ ..............................  49 
+30-Second Answer ................................ ................................ ................................ ................................ ........ 49 
+1-Minute Answer ................................ ................................ ................................ ................................ ........... 49 
+3-Minute Answer ................................ ................................ ................................ ................................ ........... 50 
+PART XXIII — Whiteboard Architecture ................................ ................................ ................................ ... 51 
+PART XXIV — Rapid Revision Sheet ................................ ................................ ................................ ........... 52 
+PART XXV — HOW RANSOMGUARD ACTUALLY WORKS: FROM USER TO DETECTION ...... 53 
+--- Page 4 ---
+25.0 The Whole Journey, One Arrow at a Time ................................ ................................ ................. 53 
+25.1 Starting RansomGuard ................................ ................................ ................................ ......................  55 
+25.2 Settings → Protected Directory ................................ ................................ ................................ ...... 56 
+25.3 What “Real-Time Monitoring” Actually Means ................................ ................................ ........ 57 
+25.4 Event vs. Behavioral Window — The Distinction That Matters Most ............................  58 
+25.5 The 33 Features — A Simpler Mental Model ................................ ................................ ............ 59 
+25.6 Preprocessing, Simply ................................ ................................ ................................ .......................  60 
+25.7 Random Forest — Simple and Mathematical ................................ ................................ ........... 61 
+25.8 VERY IMPORTANT: ML Classification ≠ Final Incident Status ................................ ........... 62 
+25.9 Risk Engine — Worked Example ................................ ................................ ................................ .. 62 
+25.10 Why 100 Renames May Be “Suspicious” and NOT “Ransomware” ...............................  63 
+25.11 System Telemetry (Recap + What’s Currently Implemented) ................................ ........ 64 
+25.12 Honeypot (Recap + What Current Code Actually Claims) ................................ ................ 65 
+25.13 Alert Engine (Recap) ................................ ................................ ................................ .......................  65 
+25.14 Windows Desktop Notifications ................................ ................................ ................................ . 66 
+25.15 Database (Recap, Simply) ................................ ................................ ................................ .............. 66 
+25.16 Flask (Recap) ................................ ................................ ................................ ................................ ...... 67 
+25.17 Socket.IO (Recap)................................ ................................ ................................ ..............................  67 
+25.18 React Frontend — Every Current Page, Confirmed ................................ ............................  67 
+25.19 PDF Report — How an Incident Report Is Actually Generated ................................ ...... 69 
+25.20 Three Different Ways to Use RansomGuard ................................ ................................ .......... 70 
+25.21 Complete Real-Life Walkthrough ................................ ................................ ...............................  70 
+25.22 Presentation Script: “How to Present RansomGuard in 7 Minutes” .............................  71 
+25.23 Demo Explanation — What to Say While Demonstrating ................................ ................ 72 
+25.24 Viva Cheat Sheet — Quick Revision ................................ ................................ ...........................  73 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+--- Page 5 ---
+ 
+How to use this document. This is not a project report — it is a study guide. 
+Every concept is taught from first principles, then tied back to your project, then 
+turned into a ready-to-say interview answer. Sections marked IMPORTANT, 
+COMMON INTERVIEW QUESTION, DO NOT SAY THIS, and REMEMBER THIS 
+deserve extra attention the night before your interview. 
+Verification note. This edition was cross-checked directly against your uploaded 
+source code (feature_schema.py, layer3_metadata.json, train_layer3.py, 
+risk_engine.py, alert_engine.py, detection_service.py, backend routes, and 
+the database schema). Every number, threshold, feature name, and architectural 
+claim below is verified against actual code, not inferred. Where something 
+genuinely couldn’t be confirmed from the code you provided, it’s flagged as such. 
+PART I — Project Fundamentals 
+1. What This Project Is 
+RansomGuard AI (formally: AI-Powered Early Ransomware Detection Using Real-Time 
+Behavioral Analysis and Machine Learning) is a system that watches how files and processes 
+behave on a Windows machine and uses a trained machine learning model to decide 
+whether that behavior looks like ransomware — before the ransomware necessarily 
+finishes its job. 
+Definition. Instead of asking “have I seen this exact malicious file before?” (signature-
+based detection), the system asks “does what’s happening on this machine right now look 
+like what ransomware typically does?” (behavior-based detection). 
+How it works, in one sentence. A background watcher observes filesystem and process 
+activity for a short window, converts what it sees into 33 numbers (a feature vector), feeds 
+those numbers through a trained Random Forest classifier, gets back a probability, 
+compares that probability to a locked decision threshold (0.69), and — if crossed — raises 
+a risk-scored alert that is surfaced to a React dashboard through a Flask API and Socket.IO. 
+Why we used it (project rationale). Ransomware operators constantly change file hashes 
+and packers to dodge signature scanners, but the behavior — mass file modification, 
+renaming, rising entropy, shadow-copy tampering — is much harder to disguise because 
+it’s intrinsic to what ransomware has to do to hold your data hostage. 
+Interview-ready answer: “RansomGuard AI is a behavioral ransomware detector. Rather 
+than matching known malware signatures, it monitors filesystem and process activity in real 
+time, extracts a 33-feature behavioral vector over a rolling window, and classifies that 
+behavior using a trained Random Forest model. If the model’s ransomware probability crosses 
+a locked threshold, the system raises a risk-scored alert. It’s designed as a detect-alert-log-
+report system — not an automatic file-killer — because in an academic context, false 
+positives triggering destructive action would be unacceptably risky.” 
+--- Page 6 ---
+2. Design Philosophy: DETECT → ALERT → LOG → REPORT 
+DEFINITION. The system deliberately stops at alerting, not acting. It does not 
+automatically kill processes or delete files. 
+WHY WE USED IT. Automatic containment on a model that hasn’t been validated at 
+production scale (359 samples) is dangerous — a false positive could kill a legitimate 
+backup job or a compiler; a mis-tuned automatic deletion could destroy user data even 
+faster than the ransomware would. 
+INTERVIEW ANSWER: “I intentionally scoped automatic response out. Detection and 
+alerting are the safe, demonstrable core of the project. Autonomous containment is a 
+production feature that needs far more validation, safeguards, and human-in-the-loop design 
+before it’s responsible to automate.” 
+IMPORTANT: If asked “why didn’t you make it automatically stop ransomware?” 
+— do not apologize for this. Frame it as a deliberate safety decision, not a missing 
+feature. 
+PART II — System Architecture 
+3. The Real Architecture: A Six-Layer Pipeline 
+IMPORTANT — this is the single most impressive thing you can say in the 
+interview. Your codebase is not just “Watchdog → model → alert.” It’s explicitly 
+organized into six numbered, single-responsibility layers, each with its own 
+module, its own docstring contract, and explicit statements of what it does not do. 
+This is professional-grade separation of concerns, and naming it by layer number 
+will immediately signal architectural maturity to an interviewer. 
+The layers, confirmed directly from your source code’s module docstrings: 
+Layer Name Module(s) Responsibility 
+1 Filesystem 
+Monitoring 
+watchdog_monitor.py Watchdog Observer — 
+subscribes to OS filesystem 
+notifications 
+2 Behavioral 
+Feature 
+Extraction 
+behavioral_window.py, 
+feature_extractor.py, 
+feature_schema.py 
+Aggregates events into a 30-
+second window → 33-feature 
+vector 
+3 Machine 
+Learning 
+preprocess_layer3.py, 
+train_layer3.py, predict.py 
+Preprocessing + locked 
+RandomForestClassifier → 
+ransomware probability 
+4 Risk / 
+Decision 
+Engine 
+risk_engine.py Combines Layer 3 + Layer 2 + 
+Layer 6A + Layer 6B evidence 
+into one weighted risk score 
+5 Alert & alert_engine.py Converts the Layer 4 decision 
+--- Page 7 ---
+Layer Name Module(s) Responsibility 
+Response 
+Engine 
+into a structured, actionable 
+alert 
+6A System 
+Activity 
+Telemetry 
+system_activity_monitor.py Process/CPU/memory 
+telemetry and VSS/VSSAdmin 
+detection 
+6B Honeypot 
+Telemetry 
+honeypot.py Decoy-file monitoring 
+6C Unified 
+Telemetry 
+unified_telemetry.py Coordinates and persists the 
+output of every other layer 
+The real pipeline, exactly as your own unified_telemetry.py docstring draws it: 
+Layer 2  (33-feature behavioral telemetry) 
+   | 
+   v 
+Layer 6C  (Unified Telemetry — coordinator) 
+   | 
+   +---- Layer 6A  (process / system / VSS telemetry) 
+   | 
+   +---- Layer 6B  (honeypot / decoy telemetry) 
+   | 
+   v 
+Layer 3  (locked ML model → ransomware probability) 
+   | 
+   v 
+Layer 4  (risk/decision engine — weighted combination of ALL evidence) 
+   | 
+   v 
+Layer 5  (alert/response engine) 
+   | 
+   v 
+Unified JSONL + MySQL + Flask API/Socket.IO + React Frontend 
+CRITICAL CORRECTION vs. common assumption: VSS/VSSAdmin detection is 
+not one of the 33 ML features. It lives entirely in Layer 6A, completely separate 
+from the Layer 3 model. VSS evidence reaches a final decision only through Layer 
+4’s risk engine, as one of four independently-weighted evidence sources — never 
+as an input to the Random Forest itself. This is actually a better design than 
+feeding it directly into the model: it means VSS tampering can raise overall risk 
+even in a behavioral window where filesystem activity alone wasn’t quite enough 
+to cross the ML threshold, without ever touching the locked, versioned ML 
+artifact. 
+What happens at every stage (explain each in the interview): 
+• Layer 1 (Watchdog): The OS notifies the Observer of filesystem changes; no 
+polling. 
+--- Page 8 ---
+• Layer 2 (Behavioral Window + Feature Extraction): Events are aggregated over a 
+30-second window (configurable in the on-demand folder check, see Section 7) into 
+the 33-number vector defined by feature_schema.py. 
+• Layer 6A (System Activity): In parallel, psutil-based process/CPU/memory 
+telemetry is collected, and running processes are scanned for VSS/VSSAdmin-
+related activity. 
+• Layer 6B (Honeypot): Decoy files placed in the monitored directory are watched 
+independently; any touch is recorded as honeypot telemetry. 
+• Layer 6C (Unified Telemetry): Coordinates Layer 2, 6A, and 6B output, hands the 
+33-feature vector to Layer 3, and persists the combined result. 
+• Layer 3 (ML): The 33-feature vector is preprocessed (using the exact fitted training 
+artifact) and passed through the locked RandomForestClassifier, producing a 
+ransomware probability. 
+• Layer 4 (Risk Engine): Independently scores the ML output, the raw filesystem 
+evidence, the Layer 6A system/VSS evidence, and the Layer 6B honeypot evidence, 
+then combines them into one weighted 0–100 risk score (exact formula in Section 
+25 — this is not a vague “may incorporate” anymore, it’s a real, confirmed weighted 
+sum). 
+• Layer 5 (Alert Engine): Maps the Layer 4 risk level to a severity and a 
+recommended action (exact mapping in Section 26), and builds a structured alert 
+object. 
+• Persistence/API: Results are persisted to MySQL and exposed via Flask REST + 
+Socket.IO to the React frontend. 
+COMMON INTERVIEW QUESTION: “Walk me through your architecture.” Draw 
+the six-layer diagram above and narrate it layer by layer — naming the layers by 
+number is a strong signal you actually understand your own codebase’s 
+organization, not just its outward behavior. 
+PART III — Technology Stack 
+4. Stack Overview and Rationale 
+Layer Technology Why 
+Frontend React + TypeScript 
++ Vite 
+Component-based UI, type safety for a data-heavy 
+dashboard, fast dev/build tooling 
+Backend Python + Flask + 
+Flask-SocketIO 
+Lightweight REST framework; same language as the 
+ML stack, simplifying integration; Socket.IO adds real-
+time push 
+ML pandas, NumPy, 
+scikit-learn, joblib 
+Industry-standard tabular ML tooling; joblib 
+efficiently persists trained sklearn objects 
+System 
+monitoring 
+Watchdog, psutil Event-driven filesystem notifications; cross-platform 
+process/CPU/memory telemetry 
+Database MySQL Mature relational database well suited to structured 
+--- Page 9 ---
+Layer Technology Why 
+event/prediction/alert history 
+Why React? Ransomware monitoring is inherently about changing state (new events, live 
+risk levels) — React’s component + state model maps naturally onto “re-render this piece 
+of UI when this piece of data changes.” TypeScript catches shape mismatches between what 
+the backend sends and what the frontend expects, which matters a lot when the API surface 
+is still evolving. 
+Why Flask? It’s minimal and unopinionated — good for a project that needs REST 
+endpoints plus a WebSocket layer without a lot of framework ceremony. It’s also Python, so 
+the exact same process (or same language ecosystem) can host both API-serving code and 
+ML inference code, avoiding a network hop between “web server” and “ML server.” 
+Why Python for ML? scikit-learn, pandas, and NumPy are the de facto standard for tabular 
+classical ML — there is no serious competing ecosystem for a Random Forest / Logistic 
+Regression / XGBoost comparison of this kind. 
+Why Watchdog? It subscribes to OS-level filesystem change notifications instead of 
+repeatedly scanning the directory tree — see Section 5 for the full explanation of why this 
+matters. 
+Why psutil? It’s the standard cross-platform library for reading process, CPU, and memory 
+information from Python without shelling out to OS-specific tools. 
+Why MySQL? A relational database is a natural fit for structured, tabular records 
+(predictions, events, alerts) that need to be queried by time, session, or classification — 
+exactly the kind of workload SQL is built for. 
+Why joblib? It’s the standard way to serialize (pickle-like) scikit-learn estimators and 
+pipelines efficiently, including NumPy arrays inside them, so a trained model can be saved 
+once and loaded quickly at every backend startup. 
+Why scikit-learn? It provides consistent, well-tested implementations of Random Forest, 
+Logistic Regression, preprocessing transformers, and evaluation metrics, all sharing the 
+same fit/transform/predict API — which makes the model-comparison workflow 
+(Section 13) clean. 
+PART IV — Real-Time Monitoring 
+5. Watchdog: Continuous Monitoring In Depth 
+DEFINITION. Watchdog is a Python library that lets a program subscribe to filesystem 
+change notifications from the operating system, instead of repeatedly listing/scanning a 
+directory to detect changes. 
+HOW IT WORKS. 
+--- Page 10 ---
+• Observer — a background thread that talks to the OS’s native file-notification 
+mechanism and dispatches change events. 
+• Event Handler — a class you implement with callback methods: on_created, 
+on_modified, on_deleted, on_moved. Watchdog calls the right method the instant 
+the OS reports that kind of change. 
+• Filesystem events — created (new file/dir appeared), modified (contents or 
+metadata changed), deleted (file/dir removed), moved/renamed (path changed — 
+Watchdog reports this as a single “moved” event with a source and destination path, 
+which is how the project detects renames). 
+• Recursive monitoring — the Observer can be told to watch a directory tree 
+recursively, so subfolders are covered without registering each one manually. 
+Why Watchdog beats repeated scanning: 
+Repeated Scanning (polling) Watchdog (event-driven) 
+You re-list every file every N seconds and diff 
+against the last snapshot 
+The OS tells you the instant 
+something changes 
+Cost grows with folder size regardless of activity Cost is proportional to actual 
+activity 
+Detection latency = polling interval Detection latency ≈ near-instant 
+Can miss very short-lived files created and deleted 
+between polls 
+Sees the events as they happen 
+Starting/stopping and switching directories. When the user changes the protected 
+directory in Settings, the backend must: (1) stop the existing Observer thread cleanly, (2) 
+create a new Observer + Event Handler bound to the new path, (3) start it. If the old 
+Observer isn’t stopped, you end up with duplicate observers — the same filesystem 
+events get reported (and counted, and fed into feature extraction) twice, which silently 
+corrupts every rate-based feature (Section 7, features 5–9) and every count-based feature. 
+IMPORTANT: Preventing duplicate observers is not a nice-to-have — it’s a 
+correctness requirement. A duplicated event stream would make the feature 
+vector describe activity that never actually happened at that rate. 
+6. Continuous Monitoring vs. On-Demand Detection 
+ Continuous Monitoring On-Demand Detection 
+Trigger Runs indefinitely once started User explicitly runs it 
+Scope Whatever directory is set in 
+Settings 
+A folder or single file chosen at that moment 
+Output Live event stream + live risk state A single classification result (or static file 
+report) 
+Use 
+case 
+Ongoing protection Ad-hoc check / demo 
+--- Page 11 ---
+PART V — On-Demand Detection 
+7. Folder Check 
+The user selects a folder; the system observes it for a default of 30 seconds, but this is 
+configurable per-request between 5 and 300 seconds 
+(MIN_OBSERVATION_SECONDS/MAX_OBSERVATION_SECONDS in detection_service.py, 
+clamped server-side even if a caller requests something outside that range). It aggregates 
+whatever activity occurs, extracts the 33 features, runs the locked Random Forest, and 
+reports probability, classification, risk score, and recommendation. 
+If no filesystem activity occurs, the UI reports “NO ACTIVITY OBSERVED” rather than 
+running the model on an all-zero (or meaningless) vector and presenting a confident-
+looking result. 
+Why this is scientifically preferable: A model trained on behavioral activity has no valid 
+basis for a classification when there was no behavior to observe. Reporting a number 
+anyway (e.g., “2% ransomware probability”) would imply the system evaluated something, 
+when in fact it evaluated silence. Silence isn’t evidence of safety — it’s absence of data. 
+Being explicit about that distinction is a mark of a scientifically honest system, and it’s a 
+good thing to say out loud in an interview. 
+8. File Inspection (Static Analysis) — Confirmed Exact Logic From 
+detection_service.py 
+The user selects a single file. The system performs static inspection only, computing: 
+• file name, extension, size in bytes 
+• SHA-256 hash 
+• Shannon entropy of the file’s bytes 
+• executable / suspicious-extension indicators, feeding a rule-based 
+static_assessment 
+The file is treated as opaque bytes and is never executed. 
+Confirmed exact classification rules (inspect_static_file, in priority order): 
+1. Known ransomware extension match (extension is in a hardcoded suspicious set 
+— including .locked, .crypto, .enc, .crypted, .locky, .cerber, .cryptolocker, 
+.wannacry, .wnry, .wcry, .zepto, .odin, .aesir, .thor, .zzzzz, .osiris, .payme, 
+.ransom, .rnsmwr, .crypt) → assessment = "KNOWN_RANSOMWARE_EXTENSION", 
+risk_indication = "HIGH". 
+2. Else if entropy ≥ 7.6 → assessment = "HIGH_ENTROPY_FILE", risk_indication = 
+"GUARDED". 
+3. Else if the file is executable (extension in .exe, .dll, .sys, .bat, .cmd, .vbs, .ps1, 
+.scr, .pif, .com) and entropy ≥ 7.0 → assessment = 
+"PACKED_OR_ENCRYPTED_EXECUTABLE", risk_indication = "GUARDED". 
+--- Page 12 ---
+4. Else if executable (but lower entropy) → assessment = "EXECUTABLE_BINARY", 
+risk_indication = "LOW". 
+5. Else → assessment = "NORMAL_STATIC_PROFILE", risk_indication = "LOW". 
+The result object includes a field literally named behavioral_ml_performed: False, plus a 
+reason string stating that single-file static inspection cannot provide the 33 behavioral 
+features required by the live classifier — confirming the UI’s “Behavioral ML: NOT 
+PERFORMED” label maps directly to a real, explicit field in the backend response, not just 
+frontend copy. 
+Why. The Random Forest was trained on a 33-dimensional behavioral vector — counts and 
+rates of filesystem events, process activity, over a time window. A single static file, sitting 
+still, cannot produce that vector: there is no events_per_second, no 
+unique_files_affected, because nothing is happening. Feeding zeros or fabricated 
+placeholder values into the model and presenting the output as if the behavioral model 
+“classified the file” would misrepresent what the model actually evaluated. 
+Static vs. dynamic/behavioral analysis: 
+Static Analysis Dynamic / Behavioral Analysis 
+Examines the file as data (bytes, hash, 
+entropy, metadata) 
+Examines what happens over time when the 
+system is active 
+File is never run Requires observing real or simulated activity 
+Fast, safe, no execution risk Needs a time window and an event stream 
+Cannot see behavior that only appears at 
+runtime 
+Directly captures the signals ransomware 
+produces while operating 
+PART VI — Feature Engineering 
+9. The Behavioral Window 
+DEFINITION. A behavioral window is a fixed time interval (~30 seconds in this project) 
+over which raw filesystem/process events are collected before being reduced into a single 
+feature vector. 
+Why not classify every individual event? One MODIFIED event tells you almost nothing — 
+saving a Word document also produces a MODIFIED event. Ransomware is identified by 
+patterns: hundreds of modifications, rapid renames, extension churn, rising entropy, many 
+unique files touched, all within a short interval. That pattern only exists at the aggregate 
+level, so the unit of classification has to be a window of activity, not a single event. 
+Sliding vs. tumbling windows (concept). A tumbling window is a fixed, non-overlapping 
+interval (0–30s, 30–60s, 60–90s, …) — simplest to reason about. A sliding window moves 
+continuously (e.g., “the last 30 seconds, updated every second”) and can catch activity that 
+straddles a boundary, at higher computational cost. State clearly in the interview which one 
+your implementation uses if asked, and if you’re not 100% sure — say you’d verify it in the 
+--- Page 13 ---
+code (it is safest to describe your current window as effectively tumbling/periodic unless 
+you’ve confirmed sliding-window logic in source). 
+Window length tradeoff (Section 53, item 8): a longer window gives the model more 
+context (more evidence per decision) but delays detection; a shorter window detects faster 
+but each individual window carries less statistical signal, which can raise noise/false 
+positives. 30 seconds is a deliberate middle-ground choice for this project — verify any 
+deeper rationale from your dev notes before overclaiming a formal tuning process was run 
+on this parameter specifically. 
+10. The 33 Features, Explained Individually — Verified Against feature_schema.py 
+REMEMBER THIS: This is the exact, verified FEATURE_NAMES list from your 
+feature_schema.py, in the exact runtime order. Two groups: 23 file-system 
+features + 10 process/system features = 33. VSS detection, honeypot signals, 
+and a “suspicious process ratio” are not in this list — they’re separate Layer 
+6A/6B telemetry that only reaches a decision through the Layer 4 risk engine 
+(Section 3). Get this distinction right and it will make you sound like you actually 
+read your own code. 
+File-system behavioral features (23) — why ransomware affects each: 
+1. files_created — some ransomware creates new encrypted copies (or ransom-note 
+files) alongside/instead of originals. 
+2. files_modified — the core signal: encrypting a file means rewriting its contents, 
+which is a modification. 
+3. files_deleted — some families delete the original after writing an encrypted copy. 
+4. files_renamed — many ransomware families rename files to add a new extension 
+(e.g., .locked) after encrypting. 
+5. events_per_second — normal activity rarely sustains a high rate for long; 
+ransomware mass-processing many files produces a burst. 
+6. creations_per_second 
+7. modifications_per_second 
+8. deletions_per_second 
+9. renames_per_second — rates normalize activity against time, so a window with 
+300 modifications (10/sec) reads very differently from one with 3 (0.1/sec), even if 
+raw counts alone might look ambiguous across differently-sized windows. 
+10. unique_files_affected — ransomware tends to touch many distinct files quickly, 
+versus normal software repeatedly touching the same few files (e.g., a log file). 
+11. unique_extensions — ransomware doesn’t discriminate by file type; touching 
+many different original extensions together is atypical of most single benign 
+applications. 
+12. modification_to_creation_ratio 
+13. deletion_to_creation_ratio 
+--- Page 14 ---
+14. rename_to_creation_ratio — ratios capture the shape of activity independent of 
+overall volume, generalizing better across differently-sized windows/directories 
+than raw counts. 
+15. destructive_activity_ratio — a derived signal representing how much of observed 
+activity is “destructive” in character relative to total activity. 
+16. total_observed_size 
+17. average_file_size 
+18. maximum_file_size — size statistics help characterize what kind of activity is 
+happening. 
+19. average_entropy 
+20. maximum_entropy — see the dedicated Shannon entropy explanation below. 
+21. most_common_extension — the extension appearing most often among affected 
+files; the project’s one and only categorical feature (confirmed in 
+layer3_metadata.json’s "categorical_feature": "most_common_extension"). 
+22. most_common_extension_count — how many files had that extension; 
+frequency/concentration signal. 
+23. event_type_count — how many distinct event types 
+(created/modified/deleted/renamed) occurred in the window — a simple 
+diversity-of-activity signal. 
+CORRECTION: There is no most_common_directory / 
+most_common_directory_count pair in the runtime schema. Don’t claim 
+spatial/directory-concentration features exist — they don’t, in this version. 
+Process/system behavioral features (10): 
+24. process_count — total processes observed during the window. 
+25. accessible_process_count — how many of those processes psutil could actually 
+query (permission-limited processes may not be fully inspectable). 
+26. new_process_count — processes that started during the window. 
+27. terminated_process_count — processes that ended during the window. 
+28. running_process_count — processes in a running state at observation time. 
+29. sleeping_process_count — processes in a sleeping/idle state. Note: in your actual 
+training data, this feature was constant across all samples and was removed by the 
+zero-variance step of preprocessing (confirmed in preprocessing_metadata.json) 
+— a good, concrete example to cite if asked “give me an example of a real 
+preprocessing decision from your project.” 
+30. cpu_usage_percent 
+31. memory_usage_percent 
+32. memory_used_bytes 
+33. memory_available_bytes — sustained high CPU/memory plus unusual process 
+churn can accompany an active encryption routine, adding a system-level signal 
+alongside the filesystem signal. 
+--- Page 15 ---
+Shannon entropy, conceptually: entropy measures how “random”/unpredictable the 
+byte distribution of data is. Formula: 
+H(X) = − Σᵢ p(xᵢ) · log₂ p(xᵢ) 
+where p(xᵢ) is the probability (frequency) of byte value xᵢ occurring in the file. For byte 
+data, entropy ranges conceptually from 0 (every byte identical — maximally predictable) 
+to ~8 bits/byte (bytes are uniformly distributed — maximally unpredictable). 
+Why encryption raises entropy: good encryption is designed to make ciphertext 
+statistically indistinguishable from random noise. A freshly-encrypted file tends to have 
+byte values spread close to uniformly, pushing entropy toward 8. 
+DO NOT SAY THIS: “High entropy proves ransomware.” IMPORTANT — say this 
+instead: compressed files, images, video, and legitimate encrypted files also have 
+high entropy. Entropy is a useful signal, not proof by itself. 
+10a. VSS Detection Lives Outside the 33 Features — Layer 6A 
+DEFINITION. system_activity_monitor.py (Layer 6A) scans currently-running processes 
+for VSS/VSSAdmin-related activity without ever executing VSSAdmin itself. It 
+specifically watches for process names/command lines matching vssadmin.exe, 
+diskshadow.exe, and related keywords (shadowcopy, shadow copy, vssadmin, diskshadow), 
+producing two boolean signals: vssadmin_detected and vss_activity_detected. 
+Why this matters architecturally: these two signals are not part of the Random Forest’s 
+33-feature input. They flow instead into Layer 4 (Risk Engine) as part of the independently-
+weighted “system evidence” score (Section 25). This means VSS tampering can raise the 
+final operational risk even when the ML model’s own probability, based purely on 
+filesystem/process-count features, hasn’t crossed 0.69 — a real, deliberate architectural 
+advantage of separating “layers of evidence” from “the locked ML model.” 
+Windows VSS, explained: Windows Volume Shadow Copy Service maintains point-in-time 
+snapshots of files, used for backup and recovery (“Restore previous versions”). Some 
+ransomware families explicitly try to delete or disable shadow copies via vssadmin to block 
+recovery. But legitimate administration and backup tooling also interacts with VSS, so VSS 
+activity alone is not proof of ransomware — which is exactly why it’s weighted at only 15% 
+in the risk engine, not treated as a standalone verdict. 
+11. From Aggregated Events to a Feature Vector 
+The behavioral window’s raw event log is reduced to the exact ordered vector defined in 
+feature_schema.py: 
+[files_created, files_modified, files_deleted, files_renamed, 
+ events_per_second, ..., memory_available_bytes]   # 33 values, ending with 
+the last process feature 
+--- Page 16 ---
+Feature ordering matters enormously. The model was trained on vectors where position 
+0 always means files_created, position 1 always means files_modified, etc. If, at 
+inference time, the features were computed in a different order (or a feature were 
+added/removed) without updating both training and inference code identically, the model 
+would silently receive garbage — e.g., it might interpret cpu_usage_percent as if it were 
+files_deleted. The model has no way to detect this; it just outputs a wrong probability 
+with full apparent confidence. Your feature_schema.py even ships its own 
+validate_schema() and validate_feature_vector() functions that explicitly check the 
+count (33), reject booleans passed as numeric values, and reject non-finite floats — a real, 
+concrete example of defensive schema validation if asked “how do you guard against 
+feature-order bugs?” 
+This is exactly why feature_schema.py exists — a single, authoritative, shared definition 
+of feature names and order that both the training pipeline and the runtime inference 
+pipeline import, so they can never silently drift apart. 
+12. Numerical vs. Categorical Features 
+Most of the 33 features are numeric (counts, rates, ratios, sizes, percentages). Confirmed 
+from layer3_metadata.json: there is exactly one categorical feature — 
+most_common_extension. Machine learning models — including Random Forest as 
+implemented in scikit-learn — expect numeric input; they cannot directly consume 
+arbitrary strings like "txt". The preprocessing pipeline exists specifically to turn this 
+mixed numeric/categorical raw vector into an all-numeric vector the model can consume, 
+and to handle missing values along the way. 
+PART VI (cont.) — Preprocessing Pipeline 
+13. Preprocessing, Step by Step 
+The locked model’s preprocessing pipeline (per model metadata) applies: 
+Numeric features: - Median imputation — fills missing numeric values with the median 
+of that feature from training data. Missing values can occur if a particular window has, say, 
+zero files created (some ratio/statistic features become undefined divide-by-zero cases) — 
+median imputation is used rather than mean because it’s robust to outliers (a handful of 
+extreme values won’t drag the fill value away from the “typical” case the way an average 
+would). - Zero-variance removal — a feature that has the same value in every training 
+sample (variance = 0) carries no information the model can use to discriminate between 
+classes, so it’s dropped to reduce noise/dimensionality without losing signal. Confirmed in 
+your project: sleeping_process_count was detected as constant in the training split and 
+removed (preprocessing_metadata.json → "constant_numeric_features_detected": 
+["sleeping_process_count"]). Also worth knowing: an early baseline-training run 
+flagged that rename-related runtime features were constant in that particular training split 
+too (baseline_training_metadata.json’s warning note) — a good, honest example if 
+asked about a real data-quality issue you encountered during development. - Standard 
+--- Page 17 ---
+scaling — transforms each feature to have mean 0 and standard deviation 1: z = (x − μ) / σ 
+This matters most for models sensitive to feature magnitude (like Logistic Regression, 
+where a feature ranging 0–10,000 can dominate the learned weights purely due to scale). 
+Random Forest itself is largely insensitive to monotonic scaling — it makes threshold 
+splits per feature, so multiplying a feature by 1000 doesn’t change which splits it can make. 
+But the project uses one shared preprocessing pipeline across all three compared models 
+(Random Forest, Logistic Regression, XGBoost) for a fair, consistent comparison and a 
+single stable runtime transformation. 
+Categorical features: - Most-frequent imputation — missing categorical values (e.g., no 
+most_common_extension because there was no activity) are filled with the most common 
+category seen in training. - One-hot encoding — turns the single categorical feature 
+(most_common_extension) into binary indicator columns. Confirmed exact columns from 
+your training data (preprocessing_metadata.json): most_common_extension_.bin, 
+.dat, .log, .py, .tmp, .txt — six categories seen during training. - 
+handle_unknown="ignore" — if inference sees an extension never seen during training 
+(e.g., .docx or .pdf, which are not in the six trained categories above), the encoder doesn’t 
+crash; it produces all-zero indicator columns for that instance instead of raising an error. 
+Net effect on dimensionality — confirmed numbers: the 33 raw features become 37 
+processed features after preprocessing: 33 raw − 1 (the categorical 
+most_common_extension column, replaced) − 1 (sleeping_process_count, removed as 
+zero-variance) + 6 (one-hot extension columns) = 37. This exact shape transformation 
+(train_shape_processed: [160, 37]) is recorded in preprocessing_metadata.json — a 
+great concrete number to have ready if asked “how many features actually go into the 
+model after preprocessing?” 
+14. Data Leakage 
+DEFINITION. Data leakage happens when information from outside the training set — 
+especially from validation or test data — improperly influences how the model or its 
+preprocessing is fit, making evaluation results look better than the model will actually 
+perform on genuinely unseen data. 
+Concrete leakage examples to avoid (and that this project’s process guards against): - 
+Fitting the StandardScaler (i.e., computing its mean/std) on the entire dataset before 
+splitting, instead of fitting only on the training split. - Computing imputation statistics (like 
+the median) using the test set. - Choosing the decision threshold by looking at performance 
+on the test set and picking whatever number happens to maximize the test score. 
+Why this matters: if any of the above happens, the test set is no longer truly “unseen” — 
+its statistical fingerprints have already influenced the model or pipeline before evaluation. 
+The reported accuracy then measures how well the model fits data it’s already partially 
+seen, not how it will perform on genuinely new, real-world activity. This project’s protocol 
+fits preprocessing only on the training split, tunes decisions on the validation split, and 
+evaluates the final locked model on the test split exactly once — see Section 17 (Model 
+Locking). 
+--- Page 18 ---
+PART VII — The Dataset 
+15. Dataset Composition 
+Split Samples Purpose 
+Training 160 Learn model parameters 
+Validation 70 Compare candidate models, tune decisions (e.g., threshold) 
+Final test 129 Evaluate the already locked model, once 
+Total 359  
+Recorded sources: internal_controlled, cashcat_inspired, ransomsim3_inspired. 
+Why three separate splits: - Training set — the data the model actually learns patterns 
+from (fitting the trees). - Validation set — used to compare Random Forest vs. Logistic 
+Regression vs. XGBoost, and to pick the operating threshold, without touching the final test 
+set. - Final test set — held out completely until the model and threshold are already 
+locked; used exactly once, to produce an honest, leakage-free estimate of generalization. 
+The final test set’s metadata explicitly records used_for_training = false and 
+used_for_threshold_tuning = false — this is the project’s own internal proof that no 
+leakage occurred: the number reported (98.45% accuracy) is a genuinely held-out 
+evaluation, not a number massaged into existence by peeking at test data during 
+development. 
+IMPORTANT — say this honestly: 359 total samples is a small, 
+academic/development-scale dataset. Very strong metrics on it (100% precision, 
+97.98% recall) should be understood as “the model separates these particular 
+training/validation/test samples extremely well,” not as “this model will catch 98% 
+of all real-world ransomware.” Real-world ransomware families, benign high-
+activity software, and edge cases the dataset didn’t include could all behave 
+differently than anything in these 359 samples. 
+PART VIII — Model Comparison 
+16. Three Candidate Models — Validation Results (n=70) 
+Metric Random Forest Logistic Regression XGBoost 
+Accuracy 98.57% 98.57% 78.57% 
+Balanced Accuracy 96.67% 96.67% 86.36% 
+Precision 98.21% 98.21% 100% 
+Recall 100% 100% 72.73% 
+F1 99.10% 99.10% 84.21% 
+Specificity 93.33% 93.33% 100% 
+FPR 6.67% 6.67% 0% 
+--- Page 19 ---
+Metric Random Forest Logistic Regression XGBoost 
+ROC AUC 1.0 1.0 ≈0.9964 
+Why accuracy alone should not decide the model. Accuracy treats all errors as equal, 
+but in ransomware detection a false negative (missed ransomware) and a false positive 
+(false alarm on benign activity) have very different real-world costs. At this baseline 
+validation split, Random Forest and Logistic Regression tied almost exactly on every 
+metric, while XGBoost — despite perfect precision and zero false positives — missed over a 
+quarter of ransomware-like samples (72.73% recall), which is a serious problem for a 
+detection system where missed threats are the worse failure mode. Random Forest was 
+chosen over Logistic Regression as the deployed model on the basis of being the more 
+expressive, ensemble, nonlinear-relationship-capturing model for this kind of mixed 
+count/rate/statistic tabular data (Section 17) — with the two effectively tied on validation 
+metrics, this is a defensible modeling choice, not something the numbers alone force. 
+COMMON INTERVIEW QUESTION: “Random Forest and Logistic Regression tied 
+on validation — why not pick the simpler model?” Honest answer: “They were 
+extremely close on this validation split, and Logistic Regression would have been a 
+perfectly defensible choice. I went with Random Forest because behavioral security 
+data often has nonlinear interactions between features — e.g., high entropy only 
+matters much more when combined with a high modification rate — that a linear 
+model can’t naturally capture, and Random Forest tends to be a more robust default 
+for mixed tabular data like this. I’d want a larger dataset before being fully 
+confident that’s the right call in production.” 
+PART V (ML) — Machine Learning Theory 
+17. Random Forest, Taught From Scratch 
+Decision Trees first 
+A decision tree repeatedly splits data by asking yes/no questions about feature values. 
+• Root node — the first split, chosen because it best separates the classes (using a 
+criterion like Gini impurity or entropy — see below). 
+• Split — a rule like modifications_per_second > 12.5? 
+• Feature / threshold — the specific feature and cutoff value used for that split. 
+• Branches — the two paths (yes/no) leading out of a split. 
+• Leaf — a terminal node with no further splits, holding a prediction (a class label or 
+class probability, based on the training samples that ended up there). 
+A single decision tree, grown deep enough, can fit training data almost perfectly — but 
+that’s a problem: it’s memorizing the training set’s noise along with its signal, which hurts 
+performance on new data. This is overfitting. 
+--- Page 20 ---
+Random Forest = many decision trees, combined intelligently 
+Ensemble learning — combine many individually-imperfect models so their combined 
+prediction is more reliable than any one of them. 
+• Bootstrap sampling / bagging — each tree is trained on a random sample of the 
+training data drawn with replacement (a “bootstrap sample”), so different trees see 
+slightly different subsets of the data. 
+• Random feature subsets — at each split, each tree only considers a random subset 
+of the available features, not all 33, which decorrelates the trees from each other 
+(otherwise, if one feature is very strong, every tree would just split on it first and the 
+trees would end up highly similar). 
+• Majority voting / probability averaging — for classification, each tree effectively 
+“votes”; scikit-learn’s Random Forest averages the per-tree class probability 
+estimates to produce the final probability output. 
+Why many (decorrelated) trees reduce variance/overfitting: any one tree, trained on 
+one bootstrap sample with one random feature subset, might latch onto some noise specific 
+to its sample. But that noise is different, essentially random, across different trees. When 
+you average many such trees, their individual noise tends to cancel out, while the real, 
+shared signal (the pattern that’s actually predictive across most samples) reinforces and 
+survives the averaging. This is the same statistical idea as “the average of many noisy 
+independent measurements is more reliable than any single measurement.” 
+Why Random Forest suits this behavioral ransomware data: - Handles a mix of counts, 
+rates, ratios, and categorical-derived indicators without requiring careful feature scaling. - 
+Naturally captures nonlinear interactions (e.g., “high entropy AND high modification rate” 
+matters more than either alone) without manual feature-crossing. - Strong, robust baseline 
+performance on tabular data generally. - Produces a probability output, not just a hard 
+label, enabling threshold tuning. - Feature importance can be extracted (which features 
+drove predictions) — useful for explainability, though not confirmed as implemented in 
+this specific project unless verified in code. - More interpretable than a deep neural 
+network, though less interpretable than a single decision tree. 
+Disadvantages, stated honestly: - A forest of many trees is larger (memory/storage) than 
+one tree. - Harder to explain a single prediction than a single decision tree’s path. - Raw 
+probability outputs from tree ensembles aren’t always well-calibrated (i.e., “0.7 
+probability” doesn’t necessarily mean “70% of such cases really are positive”) without 
+additional calibration steps. - Quality is bounded by how representative the training data is 
+— a Random Forest, like any supervised model, cannot generalize to patterns 
+fundamentally unlike anything in training. - New/evolved ransomware behavior not 
+resembling training data risks concept drift — declining accuracy over time as the real-
+world distribution shifts away from the training distribution. 
+CONFIRMED HYPERPARAMETERS — from train_layer3.py, safe to state 
+confidently: 
+--- Page 21 ---
+RandomForestClassifier( 
+    n_estimators=500, 
+    class_weight="balanced", 
+    max_features="sqrt", 
+    random_state=42, 
+    n_jobs=-1, 
+) 
+• n_estimators=500 — 500 trees in the forest. A large ensemble for a 160-sample 
+training set, which helps stabilize the averaged probability estimate. 
+• class_weight="balanced" — automatically weights classes inversely proportional 
+to their frequency, so the model doesn’t get biased toward whichever class (benign 
+or ransomware-like) has more training samples. This matters because your training 
+split is imbalanced (85 ransomware-like vs. 75 benign). 
+• max_features="sqrt" — at each split, only √33 ≈ 5–6 features are considered, not 
+all 33 — this is exactly the “random feature subset” mechanism described above, 
+and it’s explicitly configured, not left to a default. 
+• random_state=42 — fixes the randomness (bootstrap sampling, feature subsets) so 
+training is reproducible. 
+• n_jobs=-1 — uses all available CPU cores to train trees in parallel (a training-time 
+performance detail, not a modeling one). 
+• max_depth was not set — trees are grown to full depth (until leaves are pure or 
+min_samples_split is hit, using scikit-learn’s defaults). If asked whether you 
+constrained tree depth, the honest answer is no — depth is implicitly controlled 
+instead by n_estimators, max_features, and class_weight combined with bagging. 
+18. Logistic Regression 
+DEFINITION. A linear model for binary classification: it computes a weighted sum of the 
+input features, then squashes that sum into a 0–1 probability using the sigmoid function: 
+p = 1 / (1 + e^(−z)), where z = w₀ + w₁x₁ + w₂x₂ + … 
+Each feature gets a learned weight; the sigmoid ensures the output is a valid probability 
+regardless of how large/small z gets. 
+Confirmed configuration (train_layer3.py): 
+LogisticRegression(class_weight="balanced", max_iter=5000, random_state=42). 
+max_iter=5000 is set high because Logistic Regression trains by iterative optimization 
+(gradient-based solvers), and with 37 processed features it needs enough iterations to 
+reliably converge; class_weight="balanced" addresses the same class imbalance as in 
+Random Forest. 
+Why it’s a strong baseline: it’s simple, fast, and — as this project’s own validation results 
+show (Section 16) — tied Random Forest almost exactly on this dataset, which is itself 
+informative: it suggests a large part of the separable signal in this data is close to linearly 
+separable. 
+--- Page 22 ---
+Why tree ensembles were still attractive: ransomware behavior likely involves feature 
+interactions (e.g., entropy only becomes alarming combined with a high modification rate) 
+that a plain linear model can’t represent without manually engineering interaction terms 
+— Random Forest captures such interactions automatically via its split structure. 
+19. XGBoost 
+DEFINITION. Gradient boosting builds trees sequentially, where each new tree is trained 
+specifically to correct the errors (residuals) of the trees built so far, combined with 
+regularization terms that penalize model complexity, and a learning rate that controls 
+how much each new tree is allowed to influence the combined prediction. 
+Bagging (Random Forest) vs. Boosting (XGBoost): 
+Random Forest (bagging) XGBoost (boosting) 
+Trees trained largely 
+independently, in parallel 
+Trees trained sequentially, each correcting previous 
+errors 
+Reduces variance Reduces bias, can also reduce variance with 
+regularization 
+Generally more robust to 
+hyperparameter choices 
+Can be very powerful but more sensitive to tuning 
+(learning rate, depth, regularization) 
+Confirmed configuration (train_layer3.py): 
+XGBClassifier( 
+    n_estimators=400, max_depth=5, learning_rate=0.05, 
+    subsample=0.9, colsample_bytree=0.9, 
+    objective="binary:logistic", eval_metric="logloss", 
+    random_state=42, n_jobs=-1, 
+) 
+Note this config does not set class_weight/scale_pos_weight the way Random Forest 
+and Logistic Regression explicitly correct for class imbalance — that’s a real, defensible 
+technical reason XGBoost may have underperformed here specifically, worth mentioning if 
+pushed on “why.” 
+Why XGBoost underperformed at this baseline operating point (Section 16): at 
+72.73% recall vs. Random Forest/Logistic Regression’s 100%, XGBoost in this comparison 
+was likely under-tuned for this dataset/configuration relative to the other two — notably, 
+it’s the only one of the three models in your training script without explicit class-imbalance 
+correction. This is not a claim that XGBoost is inherently a worse algorithm — gradient 
+boosting is state-of-the-art on many tabular problems; it simply didn’t win in this specific 
+comparison, at this operating point, on this data, with this configuration. 
+--- Page 23 ---
+PART VI (Evaluation) — Model Locking, Threshold, and Metrics 
+20. Model Locking 
+DEFINITION. “LOCKED” means the model artifact, its version, and its decision threshold 
+are frozen after the validation-based selection process — they are not adjusted afterward 
+based on final test results. 
+Why this matters: if you look at final test performance and then tweak the model or 
+threshold to improve that number, the “final test” set has effectively become another 
+validation set — and you no longer have any genuinely unseen data left to report an honest 
+generalization estimate. Any future change requires a new model version and a fresh 
+evaluation protocol (new validation, new final test), not silent post-hoc tuning of the locked 
+artifact. 
+Locked artifact facts: 
+Field Value 
+Artifact Layer 3 Ransomware Detector 
+Version 1.0.0 
+Status LOCKED 
+Model RandomForestClassifier 
+Feature count 33 
+Threshold 0.69 
+21. The Decision Threshold (0.69) — Exact Selection Methodology, Confirmed 
+The Random Forest outputs a probability P(ransomware-like). That probability is 
+compared to the locked threshold: 
+• P = 0.21 → below 0.69 → BENIGN 
+• P = 0.83 → at/above 0.69 → RANSOMWARE_LIKE 
+This is not an arbitrary or hand-picked number — 
+threshold_optimization_summary.json records the exact, reproducible algorithm 
+used: 
+1. Grid search thresholds from 0.05 to 0.99 in steps of 0.01 on the validation set (70 
+samples: 55 ransomware-like, 15 benign). 
+2. Hard constraint: only consider thresholds where recall ≥ 0.95 
+(minimum_required_recall) — the system must catch at least 95% of ransomware-
+like validation samples to even be eligible, reflecting the priority on not missing real 
+threats. 
+3. Among thresholds satisfying that constraint, select the one with the lowest 
+false-positive rate. 
+4. Tie-breaking order: specificity → precision → F1 → prefer the higher threshold. 
+--- Page 24 ---
+5. This produced threshold = 0.69, which on the validation set achieved a perfect 1.0 
+across accuracy, recall, precision, and specificity (15 TN, 0 FP, 0 FN, 55 TP) — the 
+validation confusion matrix is even cleaner than the final test set’s. 
+6. "test_set_used": false is explicitly recorded — the threshold was locked before 
+the final test set was ever touched, matching the leakage-avoidance discipline in 
+Section 14. 
+Interview-ready answer for “how exactly was 0.69 chosen?”: “I ran a grid search over 
+candidate thresholds from 0.05 to 0.99 on the validation set only, with a hard constraint that 
+recall had to stay at or above 95% — reflecting that missing ransomware is the costlier 
+failure mode. Among thresholds meeting that bar, I picked the one with the lowest false-
+positive rate, tie-breaking by specificity, then precision, then F1. That process selected 0.69, 
+and it was locked before I ever touched the final test set.” 
+Why the threshold isn’t 0.5: 0.5 is just the “default” midpoint; the actual best operating 
+point depends on the tradeoff between catching more ransomware (higher recall, lower 
+threshold) and generating fewer false alarms (higher precision, higher threshold). 
+Threshold selection must be done on the validation set — never on the final test set — 
+for exactly the data-leakage reasons discussed in Sections 14 and 20. 
+22. Final Test Performance and the Confusion Matrix 
+Confusion matrix (final test, n = 129): 
+ Predicted Benign Predicted Ransomware-like 
+Actually Benign TN = 30 FP = 0 
+Actually Ransomware-like FN = 2 TP = 97 
+• True Positive (TP): ransomware-like activity correctly flagged. (97) 
+• True Negative (TN): benign activity correctly left alone. (30) 
+• False Positive (FP): benign activity wrongly flagged as ransomware. (0) 
+• False Negative (FN): ransomware-like activity that was missed. (2) 
+Metrics, formula + this project’s numbers: 
+Metric Formula Calculation Result 
+Accuracy (TP+TN)/(TP+TN+FP+FN) (97+30)/129 ≈98.45% 
+Precision TP/(TP+FP) 97/97 100% 
+Recall (Sensitivity) TP/(TP+FN) 97/99 ≈97.98% 
+Specificity TN/(TN+FP) 30/30 100% 
+F1 Score 2·(P·R)/(P+R) — ≈98.98% 
+False Positive Rate FP/(FP+TN) 0/30 0% 
+False Negative Rate FN/(FN+TP) 2/99 ≈2.02% 
+Balanced Accuracy (Recall+Specificity)/2 (97.98+100)/2 ≈98.99% 
+ROC AUC area under ROC curve — 1.0 
+--- Page 25 ---
+Explaining each metric for the interview: 
+• Accuracy — overall fraction correct. Can be misleading on imbalanced datasets: if 
+90% of samples are benign, a model that always predicts “benign” scores 90% 
+accuracy while being useless. Always report accuracy alongside precision/recall for 
+exactly this reason. 
+• Precision — of everything the model called ransomware-like, what fraction actually 
+was. 100% here means, on this specific 129-sample test set, zero false alarms. Do 
+not describe this as “guaranteeing zero false alarms in the real world” — it 
+describes this test set, not a universal guarantee. 
+• Recall — of everything that actually was ransomware-like, what fraction the model 
+caught. Especially important here because a missed ransomware attack (false 
+negative) can mean real, ongoing data loss — arguably the costlier error type for a 
+detection system. 
+• Specificity — the mirror of recall for the negative class: of everything actually 
+benign, what fraction was correctly left alone. High specificity is what keeps a 
+system usable (low alert fatigue). 
+• F1 Score — the harmonic mean of precision and recall, a single number that 
+penalizes models that are lopsided (e.g., very high recall but terrible precision). 
+Harmonic mean (rather than arithmetic mean) punishes imbalance between the two 
+more heavily. 
+• False Positive Rate — operational cost: false positives cause alert fatigue, 
+unnecessary investigation/containment effort, disruption to legitimate work, and 
+erode users’ trust in the system over time. 
+• False Negative Rate — the ransomware “got through” rate on this test set; the 
+more dangerous error type in this domain. 
+• Balanced Accuracy — averages recall and specificity, correcting for class 
+imbalance in a way plain accuracy doesn’t. 
+• ROC / AUC — the ROC curve plots True Positive Rate against False Positive Rate as 
+the decision threshold is swept across all possible values; AUC (area under that 
+curve) summarizes how well the model ranks positive examples above negative 
+ones across all thresholds, independent of which single threshold you eventually 
+pick. An AUC of 1.0 means perfect separation on this test set — every ransomware-
+like sample’s predicted probability was higher than every benign sample’s. Again: 
+this describes performance on 129 held-out development samples, not a universal 
+claim about all real-world ransomware. 
+23. Model Accuracy vs. Live Inference Probability — A Critical Distinction 
+THIS IS ONE OF THE MOST IMPORTANT DISTINCTIONS IN THE WHOLE 
+PROJECT — interviewers love probing this. 
+• Model accuracy (98.45%) is a fixed, historical evaluation statistic — it was 
+computed once, on the 129-sample final test set, and describes how the already-
+trained, already-locked model performed on that dataset. It does not change at 
+runtime; it’s a property of the model, established during development. 
+--- Page 26 ---
+• Live ransomware probability (e.g., 2.8%) is the model’s fresh output for the 
+current 30-second behavioral window, right now, on the machine being 
+monitored. It changes constantly as behavior changes. 
+Do not confuse: “98.45% model accuracy” (a statement about past evaluation) with 
+“97.2% confidence the system is currently safe” (an incorrect reinterpretation of a live 
+probability as if it were the accuracy statistic, or vice versa). They are two unrelated 
+numbers that happen to sometimes look similar in magnitude. 
+Interview-ready explanation: “Model accuracy tells you how good the model historically 
+was at making the right call on held-out development data. Live probability tells you what the 
+model currently thinks about right-now behavior. One is a report card; the other is a live 
+reading. Neither one tells you the other.” 
+24. Probability vs. Classification vs. Risk Score vs. Risk Level vs. Alert 
+Concept What it is 
+Ransomware 
+probability 
+Direct model output — a single number, 0 to 1 
+Classification Probability compared against the locked threshold (0.69) → BENIGN or 
+RANSOMWARE_LIKE 
+Risk score The Layer 4 weighted combination: 50% ML + 20% filesystem + 15% 
+system/VSS + 15% honeypot, on a 0–100 scale — confirmed not 
+identical to the raw model probability (Section 25) 
+Risk level LOW (0–24) / GUARDED (25–49) / HIGH (50–74) / CRITICAL (75–
+100), derived from the risk score 
+Alert Severity + recommended action, mapped from risk level per the exact 
+table in Section 26 
+DO NOT SAY THIS: “The risk score shown on the dashboard is the model’s 
+probability.” Now confirmed false by your own risk_engine.py: the ML 
+probability contributes only 50% weight to the final risk score — the other 50% 
+comes from independent filesystem, system/VSS, and honeypot evidence. 
+PART IX — Risk Engine, Alerts, and Honeypots 
+25. Risk Engine (Layer 4) — Exact Weighted Formula, Confirmed From 
+risk_engine.py 
+This is one of the most impressive, precisely-documented parts of your codebase — it’s not 
+a vague “may incorporate other signals,” it’s a real, explicit weighted sum, confirmed 
+directly in source. 
+Evidence sources and weights (from risk_engine.py’s own docstring and 
+ML_WEIGHT/FILESYSTEM_WEIGHT/SYSTEM_WEIGHT/HONEYPOT_WEIGHT constants): 
+--- Page 27 ---
+Evidence source Weight What feeds it 
+Layer 3 — ML 
+probability 
+50% The locked Random Forest’s output 
+Layer 2 — Filesystem 
+evidence 
+20% Raw behavioral signals (activity intensity, 
+destructiveness) from the same window 
+Layer 6A — 
+System/VSS evidence 
+15% Process/CPU/memory telemetry + VSS/VSSAdmin 
+detection 
+Layer 6B — Honeypot 
+evidence 
+15% Whether decoy files were touched 
+How the ML evidence score is computed (calculate_ml_evidence, confirmed): the raw 
+model probability (0–1) is simply multiplied by 100 to become a 0–100 evidence score — 
+e.g., probability 0.83 → ML evidence score 83. The other three evidence sources (filesystem, 
+system, honeypot) are computed by their own dedicated functions in the same file, each 
+also producing a 0–100 score with accompanying human-readable “reasons” (e.g., 
+“Honeypot files modified”). 
+Final weighted score: 
+final_risk_score = (ML_score × 0.50) + (filesystem_score × 0.20) 
+                  + (system_score × 0.15) + (honeypot_score × 0.15) 
+Risk level bands (confirmed exact cutoffs, from risk_engine.py): 
+Score range Risk level 
+0–24 LOW 
+25–49 GUARDED 
+50–74 HIGH 
+75–100 CRITICAL 
+Reason-generation logic (confirmed): the engine also appends specific human-readable 
+reasons when component thresholds are crossed — e.g., “Layer 3 ML probability crossed the 
+locked ransomware threshold” (when ML probability ≥ 0.69), “Filesystem behavior shows 
+elevated ransomware-like activity” (filesystem score ≥ 50), “System-level security indicators 
+detected” (system score ≥ 40), “Honeypot evidence strongly indicates suspicious activity” 
+(honeypot score ≥ 50). This is what actually populates the reasons list you’d see attached 
+to an alert. 
+Interview-ready answer for “how does your risk score relate to the model’s 
+probability?”: “The risk score is a weighted combination of four independent evidence 
+sources — the ML model’s probability is the largest single contributor at 50%, and the other 
+50% comes from raw filesystem behavior, system/VSS telemetry, and honeypot activity, each 
+weighted 20/15/15. So the ML model heavily influences the risk score but doesn’t solely 
+determine it — this lets the system flag elevated risk even in edge cases where the ML 
+probability alone hasn’t crossed threshold but VSS tampering or a honeypot hit did occur.” 
+--- Page 28 ---
+Why separate raw probability from operational risk: the raw model probability is a 
+narrow statistical statement about one behavioral window, from one evidence source. 
+Operational risk deliberately incorporates independent, non-ML evidence (VSS, honeypot) 
+so a single point of failure in the ML model isn’t the system’s only line of defense — without 
+ever having to retrain or re-threshold the locked Layer 3 artifact to achieve that. 
+26. Alert Engine (Layer 5) — Exact Severity Mapping, Confirmed From 
+alert_engine.py 
+Layer 5 explicitly does not: retrain the ML model, change the Layer 3 threshold, modify 
+Layer 4 scoring, delete files, or terminate processes — its docstring states this outright. Its 
+only job is converting the Layer 4 risk level into a structured, actionable alert. 
+Confirmed exact risk-level → severity/action mapping: 
+Layer 4 Risk Level Alert Severity Recommended Action 
+LOW INFO RECORD 
+GUARDED WARNING MONITOR 
+HIGH ALERT CONTAINMENT_RECOMMENDED 
+CRITICAL CRITICAL EMERGENCY_CONTAINMENT_RECOMMENDED 
+Note the recommended action even at CRITICAL is recommended containment, not 
+automatic containment — consistent with the DETECT → ALERT → LOG → REPORT 
+philosophy (Section 2): the system tells a human what it thinks should happen, it doesn’t 
+do it unilaterally. 
+An alert record (persisted to the alerts MySQL table — see Section 33a) carries: alert_id, 
+prediction_id, severity, risk_level, risk_score, decision, title, message, 
+recommended_action, a response_json blob, a reasons_json array (populated from the 
+Layer 4 reasons described above), and an acknowledged flag for operator triage. 
+27. Honeypot Concept (Layer 6B) 
+DEFINITION. Confirmed from honeypot.py’s own docstring: harmless decoy files are 
+deployed into the monitored directory, and Watchdog filesystem events against those 
+specific files are recorded as honeypot telemetry. The module’s docstring is explicit that it 
+does not execute suspicious files, decrypt files, terminate processes, make ransomware 
+predictions, or block activity — it is telemetry-only, feeding Layer 6C. 
+Why useful: it’s a very low-noise signal — there’s essentially no legitimate reason for 
+anything to modify a pure decoy file, so a hit is unusually informative relative to the 33 
+behavioral features, which are inherently statistical/probabilistic. 
+Why it’s only one signal (and weighted accordingly — just 15% in the risk engine): a 
+decoy can be missed entirely if ransomware doesn’t happen to touch that specific 
+file/folder; and if unrelated software touches the decoy path, that’s a false positive from the 
+--- Page 29 ---
+honeypot specifically. It complements, but does not replace, the behavioral feature vector 
+or the ML model. 
+PART X — Backend Architecture 
+28. Process Telemetry (psutil) 
+psutil exposes process listings, per-process and system-wide CPU/memory usage, and 
+process lifecycle events (start/stop) in a cross-platform way from Python. Why filesystem 
+behavior + process behavior beats filesystem-only: file events alone can’t distinguish “a 
+process is quietly writing one large file” from “a process is churning through the CPU 
+encrypting hundreds of files in tight succession” — CPU/memory/process-churn signals 
+add an orthogonal dimension that strengthens the overall behavioral picture. 
+29. SHA-256 
+DEFINITION. A cryptographic hash function that deterministically maps any input (a file’s 
+bytes) to a fixed 256-bit (32-byte) output, with the avalanche effect: changing even one 
+byte of the input produces a completely different-looking output hash. 
+Uses in this project: as a stable fingerprint/identifier for a file (e.g., for deduplication, 
+logging, or cross-referencing). 
+Why SHA-256 alone doesn’t tell you if a file is malicious: a hash is just an identifier — it 
+says nothing about content unless you compare it to a known database of malicious hashes 
+(threat intelligence / signature database), which this project does not claim to maintain. 
+Two completely different files (one benign, one malicious) will simply have two completely 
+different hashes; the hash by itself carries no judgment about intent or danger. 
+30. REST API — Confirmed Complete Route List 
+DEFINITION. REST (Representational State Transfer) is an architectural style where the 
+server exposes resources via URLs, and clients interact with them using standard HTTP 
+methods. 
+Your backend registers six blueprints, each under its own URL prefix (confirmed in 
+backend/app.py): 
+Blueprint Prefix Purpose 
+monitor_bp /api/monitoring Continuous monitoring control and live state 
+prediction_bp /api/predictions ML prediction results and model metadata 
+report_bp /api/reports Generated reports, including PDF export 
+auth_bp /api/auth User registration/login/session (JWT-based) 
+demo_bp /api/demo The safe, harmless simulation mode (Section 36) 
+detection_bp /api/detection On-demand folder/file detection 
+--- Page 30 ---
+Confirmed real endpoints: 
+GET  /api/monitoring/state          GET  /api/monitoring/status 
+GET  /api/monitoring/events         GET  /api/monitoring/metrics 
+GET  /api/monitoring/locations      POST /api/monitoring/start 
+POST /api/monitoring/stop           GET  /api/monitoring/settings 
+POST /api/monitoring/settings       POST /api/monitoring/directory 
+ 
+GET  /api/predictions/latest        GET  /api/predictions/model 
+GET  /api/predictions/model/metadata   GET /api/predictions/metadata 
+POST /api/predictions/predict       GET  /api/predictions/history 
+GET  /api/predictions/<pred_id> 
+ 
+GET  /api/reports                   GET  /api/reports/<report_id> 
+GET  /api/reports/<report_id>/pdf   GET  /api/reports/export/<report_id> 
+ 
+POST /api/auth/register             POST /api/auth/login 
+GET  /api/auth/me                   POST /api/auth/logout 
+ 
+POST /api/demo/run   POST /api/demo/start   POST /api/demo/stop 
+POST /api/demo/reset                GET  /api/demo/status 
+ 
+POST /api/detection/folder/start 
+GET  /api/detection/folder/<session_id> 
+POST /api/detection/file 
+Notable correction: the on-demand folder check duration is not hardcoded to 30 seconds 
+— detection_service.py defines DEFAULT_OBSERVATION_SECONDS = 30.0, but also 
+MIN_OBSERVATION_SECONDS = 5.0 and MAX_OBSERVATION_SECONDS = 300.0, meaning the 
+caller can request a shorter or longer observation window (clamped to 5–300s) via POST 
+/api/detection/folder/start. Continuous monitoring’s Layer 2 behavioral window, by 
+contrast, is fixed at 30 seconds in BehavioralWindow’s default. 
+HTTP status codes — 200 (OK), 202 (Accepted — useful for an async folder check), 400 
+(Bad Request — invalid input), 401/403 (Unauthorized/Forbidden — relevant now that 
+you have real JWT auth, see Section 32a), 404 (Not Found), 500 (Internal Server Error). 
+31. Socket.IO / WebSockets 
+REST is pull-based: the frontend has to ask for updated state. Socket.IO (built on 
+WebSockets, with fallbacks) lets the server push updates the instant something changes — 
+new filesystem event, new risk level — without the frontend having to poll repeatedly. 
+Your backend/socket_events.py exposes broadcast functions including 
+broadcast_filesystem_event, broadcast_prediction_event, broadcast_threat_alert, 
+and broadcast_status_change — confirming Socket.IO events are pushed at each of those 
+specific moments (a new filesystem event, a new prediction, a new threat alert, and a 
+monitoring status change), not just generically “on every update.” 
+--- Page 31 ---
+Polling vs. push: polling means the client asks “anything new?” every N seconds regardless 
+of whether anything actually happened — wasteful and adds latency up to the polling 
+interval. Push means the server tells the client the moment something happens — lower 
+latency, less wasted traffic, and better suited to a “live monitoring dashboard” use case than 
+repeated polling. 
+32. Threads and In-Memory State 
+The Watchdog Observer runs as a background thread so filesystem monitoring continues 
+while Flask concurrently serves HTTP requests on the main request-handling path — the 
+two need to coexist without blocking each other. In-memory state (e.g., “the observer is 
+currently running on path X,” “the last computed risk level”) lives only as long as the 
+Python process does; if the backend restarts, in-memory state is lost. Only what has been 
+explicitly written to MySQL survives a restart — this is why persisting 
+predictions/events/alerts to the database matters for anything the user needs to see after a 
+restart (History page), separate from the live “what’s happening right now” state. 
+32a. Authentication — Confirmed JWT-Based 
+Your project includes real user authentication, confirmed in 
+backend/routes/auth_routes.py: 
+• Registration/Login (POST /api/auth/register, POST /api/auth/login) issue a 
+signed JWT (JSON Web Token) valid for 24 hours, using the HS256 algorithm. 
+• GET /api/auth/me and other protected routes decode and validate the token from 
+the Authorization header (or request args/JSON as a fallback), rejecting expired or 
+invalid tokens. 
+• Users carry a role (defaulting to "analyst") — a foundation for role-based access 
+control (listed as a future improvement in Section 43, but registration/login/JWT 
+itself is already implemented, not just planned). 
+Interview-ready answer if asked “does your system have authentication?”: “Yes — 
+registration and login issue a signed JWT valid for 24 hours using HS256, and protected 
+endpoints validate that token before serving data. Users have a role field, defaulting to 
+analyst, which lays the groundwork for role-based access control, though full RBAC 
+enforcement across every endpoint is more of a production hardening item than something 
+I’ve fully built out.” 
+PART XI — Database 
+33. MySQL and Relational Concepts 
+DEFINITION. MySQL is a relational database: data is organized into tables (rows and 
+columns), where each row is a record and each column is an attribute. A primary key 
+uniquely identifies each row; a foreign key references a primary key in another table to 
+--- Page 32 ---
+link related records. An index speeds up lookups/sorts on a column at the cost of extra 
+storage and slightly slower writes. 
+33a. Your Actual Schema — Confirmed From database/schema.sql and 
+migrate_layer5.sql 
+Four core tables, all InnoDB/utf8mb4: 
+users — id (PK), username (unique), email (unique), password_hash, role (default 
+'analyst'), created_at, updated_at. Indexed on email and username. 
+monitoring_logs — id (PK), user_id (FK → users.id, ON DELETE SET NULL), file_name, 
+file_path, event_type, file_size, risk_score, layer (default 'layer2' — literally tags 
+which architectural layer produced the log), status, timestamp. Indexed on user_id, 
+event_type, timestamp. 
+predictions — id (PK), monitoring_log_id (FK → monitoring_logs.id), prediction 
+(default 'SAFE'), confidence, risk_score, model_name, model_version, evidence_json (a 
+JSON column — likely holding the full Layer 4 evidence breakdown), timestamp. Indexed 
+on log id, prediction, timestamp. 
+reports — id (VARCHAR PK — string report IDs, not auto-increment), user_id (FK), 
+prediction_id (FK), title, directory, tone (default 'low'), event_count, confidence, 
+status (default 'PASSED'), report_data (JSON), created_at. 
+alerts (added via migrate_layer5.sql, matching Layer 5) — id (PK), alert_id (unique 
+string), prediction_id (FK → predictions.id), severity, risk_level, risk_score, 
+decision (default 'NO_RANSOMWARE_DECISION'), title, message, recommended_action 
+(default 'RECORD'), response_json, reasons_json, acknowledged (boolean, default FALSE), 
+created_at. Indexed on prediction id, severity, risk_level, created_at. 
+Interview-ready fact: “My schema has five tables — users, monitoring_logs, predictions, 
+reports, and alerts, added in a later migration to support Layer 5. The foreign keys chain 
+together: an alert references a prediction, a prediction references a monitoring log, and both 
+predictions and reports can reference the user who triggered them. Evidence and report 
+content are stored as JSON columns rather than fully normalized into more tables, which was 
+a deliberate simplicity tradeoff given the project’s scope.” 
+Core SQL you should be able to write on a whiteboard (using your real table/column 
+names): 
+-- latest prediction 
+SELECT * FROM predictions ORDER BY timestamp DESC LIMIT 1; 
+ 
+-- count monitoring log events for a user 
+SELECT COUNT(*) FROM monitoring_logs WHERE user_id = ?; 
+ 
+-- alert history, most recent first 
+SELECT * FROM alerts ORDER BY created_at DESC LIMIT 50; 
+--- Page 33 ---
+ 
+-- insert a new prediction 
+INSERT INTO predictions (monitoring_log_id, prediction, confidence, 
+risk_score, model_name, model_version) 
+VALUES (?, 'RANSOMWARE_LIKE', 0.83, 78, 'RandomForestClassifier', '1.0.0'); 
+ 
+-- unacknowledged high-severity alerts 
+SELECT * FROM alerts WHERE acknowledged = FALSE AND severity IN 
+('ALERT','CRITICAL'); 
+ 
+-- join an alert back to its originating prediction 
+SELECT a.title, a.severity, p.confidence, p.model_version 
+FROM alerts a JOIN predictions p ON a.prediction_id = p.id; 
+In-memory live state vs. persisted database history: live state answers “what is the 
+system doing right this second” and disappears on restart; the database answers “what has 
+happened over time” and survives restarts — both are necessary, for different questions. 
+PART XII — Frontend Architecture 
+34. React Pages and Concepts 
+• Overview — high-level current security state. 
+• Monitor — live filesystem event stream and system telemetry. 
+• Detection — risk/classification information and the signal flow behind a decision. 
+• ML Engine — model info: metrics, threshold, feature list, model-comparison results. 
+• History — past detections/events/alerts that were persisted. 
+• Settings — protected directory, monitoring controls, alert preferences, detection 
+policy. 
+• Run Detection — the on-demand folder/file check UI. 
+Core React concepts to be fluent in: - Components — reusable, composable UI building 
+blocks. - Props — data passed into a component from its parent. - State — data a 
+component owns and can change over time, triggering re-render (useState). - useEffect 
+— run side effects (like fetching data, or subscribing to a Socket.IO event) in response to a 
+component mounting or a dependency changing. - Conditional rendering — showing 
+different UI depending on state (e.g., “NO ACTIVITY OBSERVED” vs. a full result panel). - 
+TypeScript interfaces — define the expected shape of API responses so the frontend fails 
+fast (at compile time) rather than silently misreading backend data. 
+How live data reaches the page: either the component polls a REST endpoint periodically 
+inside a useEffect, or it subscribes to Socket.IO events on mount and updates local state 
+(useState) whenever a push event arrives, which naturally triggers React to re-render the 
+affected UI. 
+--- Page 34 ---
+35. Settings, Protected Directory, and Real Watchdog Start/Stop 
+Changing the protected directory must: stop the old Watchdog Observer → start a new one 
+on the new path → persist the new setting → reflect the actual backend-confirmed 
+monitored path in the frontend. Frontend display alone is not sufficient proof 
+monitoring changed — the backend must confirm the Observer is genuinely watching the 
+new path; otherwise the UI could show a new directory while the Observer is still silently 
+watching the old one (or watching nothing). Similarly, a Start/Stop toggle in the UI must 
+call real backend start/stop endpoints — flipping a visual switch that doesn’t actually stop 
+the Python Observer thread would be a “fake” UI state, disconnected from reality. 
+36. Real vs. Demo Data — Corrected: It’s an Intentional, Labeled Feature 
+Correction to a common assumption: demo/simulation data was not simply deleted 
+from this project — it’s a deliberate, clearly-separated feature that still exists today, 
+confirmed in backend/routes/demo_routes.py. Its own docstring describes it precisely: 
+“Provides 5-phase behavioral escalation simulation using purely harmless test events.” It lives 
+entirely under its own API prefix (/api/demo, with start/stop/reset/status endpoints), 
+completely separate from the real detection pipeline (/api/monitoring, /api/detection), 
+and it explicitly broadcasts through the same Socket.IO channels a real detection would 
+(broadcast_filesystem_event, broadcast_prediction_event, broadcast_threat_alert, 
+broadcast_status_change) — meaning it’s built to safely demonstrate what the 
+dashboard looks like during an escalating incident, using harmless simulated events, 
+without ever touching real files or the real ML pipeline. 
+Why this design is actually a strength to mention: rather than either (a) having no way 
+to demo the system without a real ransomware sample, or (b) accidentally leaving 
+stale/fake numbers mixed into the real monitoring flow, the project cleanly separates “this 
+is a real, live behavioral reading” from “this is a safe, labeled simulation for demonstration 
+purposes” at the API and routing level. If asked to demo the escalation dashboard live in the 
+interview without needing a real test-folder attack, this /api/demo mode is exactly the tool 
+for that. 
+Interview-ready answer: “I kept a clearly separated demo mode — a 5-phase simulated 
+escalation using harmless test events, on its own API namespace, that pushes through the 
+same Socket.IO channels a real detection would. It’s useful for demonstrating the dashboard’s 
+behavior without needing an actual ransomware sample, and because it’s architecturally 
+isolated from the real detection and monitoring routes, there’s no risk of it being confused 
+with genuine findings.” 
+37. Event Count Semantics and Timestamps 
+The Monitor page may show “SHOWING 50 EVENTS” because the events API intentionally 
+caps its response at the most recent 50 for readability/performance — events.length in 
+that response is not the true lifetime/session event count; a separate authoritative counter 
+(backend-tracked or database COUNT(*)) is needed for “total events observed.” 
+--- Page 35 ---
+UTC vs. local time: backend timestamps are stored/transmitted in UTC (a timezone-
+independent standard) using ISO 8601 format (e.g., 2026-08-21T21:49:00Z). The frontend 
+must convert to the browser’s local timezone for display (e.g., UTC + 5:30 for IST). Storing 
+UTC is standard practice because it avoids ambiguity across users/servers in different 
+timezones; the conversion to local time belongs at the presentation layer, not the storage 
+layer. (This project specifically hit a bug where a UTC timestamp was displayed as if it were 
+already local — a good, honest anecdote for “tell me about a bug you fixed.”) 
+PART XIII — Model Artifacts and Single Source of Truth 
+38. Model Metadata as Single Source of Truth 
+Originally, some ML metrics were manually typed into frontend JSX. This was replaced with 
+a pipeline where authoritative numbers live in ml_model/models/layer3_metadata.json 
+(and comparison results in 
+ml_model/processed/layer3_training/validation_model_comparison.csv), flowing: 
+ML evaluation → saved metadata/results → backend/model_metadata.py → backend 
+API → React frontend. 
+Why this is better than hardcoding 98.45% into JSX: prevents frontend/backend 
+numbers silently disagreeing after retraining; gives full traceability back to the evaluation 
+that produced a number; supports reproducibility; makes model versioning natural (bump 
+the metadata file, not hunt through UI code); avoids stale numbers lingering in the UI after 
+a model update. 
+39. Model and Preprocessing Artifacts (joblib) 
+Training happens once, offline: RandomForestClassifier → joblib.dump() → 
+layer3_model.joblib. At backend startup: joblib.load() → ready for inference. Why 
+train once, infer many times: training is comparatively expensive (fitting many trees over 
+the training set) while inference (running one vector through an already-built forest) is 
+cheap — there’s no reason to pay the training cost on every request or every backend 
+restart, and doing so would also risk the model changing slightly between restarts (from 
+any nondeterminism) rather than staying a stable, evaluated artifact. 
+Preprocessing must also be persisted as a fitted artifact, not re-fit at runtime: training 
+uses raw features → fitted preprocessing (learned on training data) → 
+transformed features → model; runtime inference must apply the exact same fitted 
+transformation (raw 33 features → SAME fitted preprocessing artifact → 
+transformed features → locked model). Fitting a brand-new scaler/encoder at runtime 
+— even on the same schema — would compute different mean/std/category statistics than 
+the ones the model was actually trained against, silently breaking the model’s assumptions 
+about its input distribution. 
+--- Page 36 ---
+PART XIV — Feature Count Design and Detection Philosophy 
+40. Why 33 Features, Not Hundreds 
+Deliberately standardizing the runtime schema at 33 features gives: lower runtime 
+computational overhead (cheaper to extract in real time), simpler/faster real-time 
+extraction, easier debugging (a human can actually reason about 33 named features), lower 
+dimensionality (less risk of the “curse of dimensionality” and overfitting on a modest 359-
+sample dataset), simpler deployment, and easier schema consistency between training and 
+inference (Section 11). But fewer features is not automatically better — the selected 33 
+must actually preserve the predictive information that matters; feature selection has to be 
+deliberate, not just “pick a small number.” 
+41. Early Detection vs. Post-Infection Detection 
+Traditional detection often recognizes a known binary/hash/signature after a sample has 
+already been identified elsewhere. Behavioral early detection instead continuously asks 
+“what is this process/system doing right now?” — allowing the system, in principle, to flag 
+suspicious activity mid-attack: 
+file modifications begin → event rate rises → many files affected → 
+entropy rises → renames/extension changes occur → process/VSS 
+signals appear → behavioral vector becomes suspicious → ML 
+probability increases → threshold crossed → alert 
+Why detecting before every file is encrypted matters: every additional file encrypted 
+before detection is additional real, potentially unrecoverable damage — an alert raised 
+partway through an attack (rather than only after a signature is published, which can be 
+days or weeks later) preserves more of the user’s data and gives more time to intervene. 
+PART XV — Limitations and Future Improvements 
+42. Limitations (State These Honestly and Confidently) 
+1. Small development dataset — 359 total samples is not enough to claim universal 
+production-grade performance. 
+2. Dataset representativeness — real-world ransomware families in the wild may 
+behave differently than the internal/simulated sources used here 
+(internal_controlled, cashcat_inspired, ransomsim3_inspired). 
+3. False negatives exist — 2 in the final test set; in the real world, missed detections 
+mean real damage. 
+4. Concept drift — future ransomware families may evolve behavior patterns not 
+represented in training data, degrading the model over time without retraining. 
+5. Benign high-activity software — backup tools, compilers, installers, sync clients, 
+and compression utilities can all produce bursts of file activity that superficially 
+--- Page 37 ---
+resemble the behavioral signature the model looks for, risking false positives 
+outside the tested dataset. 
+6. Entropy ambiguity — high entropy is not inherently malicious (Section 10). 
+7. Windows-focused scope — the current implementation targets Windows 
+filesystem/process APIs and VSS specifically; it is not cross-platform as-is. 
+8. Observation window tradeoff — longer windows add context but delay detection; 
+shorter windows detect faster but are noisier (Section 9). 
+9. Local, single-machine, non-hardened monitoring — a production endpoint 
+detection system would need stronger privilege isolation, a proper OS service 
+architecture, tamper resistance (so malware can’t just kill the monitoring process), 
+and serious performance engineering. 
+10. Non-destructive response only — currently alerts/logs rather than automatically 
+containing threats (a deliberate choice, see Section 2, but still a real scope limitation 
+relative to a full EDR product). 
+43. Future Improvements 
+Larger, more diverse real-world dataset · broader ransomware family coverage · formal 
+cross-validation during development · probability calibration · feature importance / SHAP-
+based explainability · process-tree analysis · Windows ETW telemetry · registry monitoring 
+· network telemetry · threat-intelligence integration · digital-signature verification of 
+executables · sandbox integration for suspicious binaries · online/streaming anomaly 
+detection · model drift monitoring in production · signed and versioned model artifacts · 
+deployment as a proper Windows Service · secure remote dashboard access · role-based 
+access control · a more production-grade database architecture · integrations with external 
+alerting systems (email/Slack/SIEM) · automated containment — only after rigorous safety 
+validation and human-in-the-loop controls · a guided restore/recovery workflow for 
+affected files. 
+PART XVI — Core ML Theory Reference (Definition → Mechanics → 
+Project Link → Interview Answer) 
+For each topic below: (1) simple definition, (2) how it works, (3) how it relates to this 
+project, (4) a ready interview answer. 
+Supervised learning. (1) Learning a mapping from inputs to known correct outputs. (2) 
+The algorithm is shown many (input, correct label) pairs and adjusts itself to predict the 
+label from the input. (3) The project’s 359 labeled behavioral samples (ransomware-like 
+vs. benign) are exactly this kind of supervised training data. (4) “My model learns from 
+labeled examples of ransomware-like and benign behavior to predict the label for new, unseen 
+behavior.” 
+Classification / Binary classification. (1) Predicting which of a fixed set of categories an 
+input belongs to; binary = exactly two categories. (2) The model outputs a probability or 
+score per class and a decision rule picks one. (3) BENIGN vs. RANSOMWARE_LIKE is a 
+--- Page 38 ---
+binary classification task. (4) “It’s binary classification — every 30-second behavioral 
+window gets labeled benign or ransomware-like.” 
+Features / Labels. (1) Features are the measured inputs; labels are the correct answers 
+used during training. (2) Feature = one column of the training table; label = the target 
+column. (3) The 33 behavioral measurements are features; “ransomware-like” or “benign” 
+is the label. (4) “Features are what I measure — file/process behavior; the label is what I’m 
+trying to predict — ransomware-like or not.” 
+Training / Inference. (1) Training = fitting the model to data; inference = using the 
+already-trained model to predict on new data. (2) Training adjusts internal parameters 
+(tree splits); inference just runs new input through the fixed, already-learned structure. (3) 
+Training happened once offline (joblib.dump); inference happens every 30-second 
+window at runtime (joblib.load + predict_proba). (4) “We train once, offline, and do fast 
+inference continuously at runtime on the locked model.” 
+Generalization / Overfitting / Underfitting. (1) Generalization = performing well on 
+new, unseen data, not just training data. Overfitting = memorizing training data’s noise, 
+hurting generalization. Underfitting = the model is too simple to capture real patterns even 
+in training data. (2) Overfitting shows as very high training accuracy but much lower 
+validation/test accuracy; underfitting shows as poor accuracy everywhere. (3) Random 
+Forest’s bagging + random feature subsets are specifically a defense against overfitting 
+relative to one deep decision tree. (4) “Bagging and random feature subsets in Random 
+Forest reduce overfitting risk compared to a single deep tree, but with only 359 samples, I 
+have to be cautious about how well this generalizes beyond the dataset.” 
+Bias / Variance. (1) Bias = error from overly simplistic assumptions (underfitting); 
+variance = error from being overly sensitive to the specific training sample (overfitting). 
+(2) There’s a classic tradeoff — reducing one often raises the other. (3) A single decision 
+tree is low-bias/high-variance; Random Forest’s averaging lowers variance while keeping 
+bias low. (4) “Random Forest specifically targets the variance side of the bias-variance 
+tradeoff by averaging many decorrelated trees.” 
+Train/validation/test split & Cross-validation. (1) Splitting data into separate subsets 
+for learning, tuning, and final honest evaluation. Cross-validation repeatedly re-splits 
+training data into folds to get a more robust estimate of a model’s quality without touching 
+the test set. (2) See Section 15. (3) This project used a fixed 160/70/129 split; formal k-fold 
+cross-validation is not confirmed as part of the training protocol — verify in source before 
+claiming it was used. (4) “I used a fixed three-way split rather than confirmed formal cross-
+validation — with only 359 samples, cross-validation would be a natural future improvement 
+to get a more robust estimate of model variance.” 
+Feature engineering / Feature selection. (1) Feature engineering = designing 
+informative input variables from raw data; feature selection = choosing which features to 
+actually keep. (2) Turning a raw event stream into 33 named counts/rates/ratios/statistics 
+is feature engineering. (3) The 33-feature schema (Section 40) is the project’s feature 
+selection outcome. (4) “I engineered 33 behavioral features — counts, rates, ratios, entropy 
+and size statistics, process/VSS indicators — from raw filesystem and process events.” 
+--- Page 39 ---
+Categorical encoding / Normalization / Standardization / Imputation. See Section 13 
+in full. 
+Class imbalance. (1) When one class has many more samples than the other. (2) Can bias a 
+model toward the majority class and make plain accuracy misleading. (3) The final test set 
+(30 benign vs. 99 ransomware-like) is imbalanced toward the positive class — this is part 
+of why balanced accuracy and F1, not just accuracy, are reported. (4) “My test set isn’t 
+perfectly balanced, which is exactly why I report balanced accuracy, precision, recall, and F1 
+alongside plain accuracy.” 
+Decision trees / Gini or entropy split criterion. (1) See Section 17. Trees typically 
+choose splits that most reduce impurity — measured by Gini impurity or information-
+theoretic entropy (a different but related concept to Shannon entropy on file bytes) at each 
+node. (2) Lower impurity after a split = a better split. (3) Each of the forest’s trees uses 
+such a criterion internally. (4) “Each tree greedily picks the split that most reduces class 
+impurity, typically using Gini impurity in scikit-learn’s default configuration — I’d confirm the 
+exact criterion configured in my training script before stating it as fact.” 
+Random Forest / Bagging / Bootstrapping / Feature randomness. See Section 17. 
+Logistic Regression / Sigmoid. See Section 18. 
+XGBoost / Boosting. See Section 19. 
+Hyperparameters. (1) Configuration values chosen before training (not learned from 
+data) that control model behavior/capacity. (2) See Section 56 for the Random Forest 
+specifics. (3) Exact configured values for this project’s locked model are not given here — 
+verify in source. (4) “I’d want to confirm the exact hyperparameters from the training script 
+rather than guess, but conceptually [explain the relevant one asked about].” 
+Threshold tuning. See Section 21. 
+Confusion matrix / Accuracy / Precision / Recall / Specificity / F1 / FPR / FNR / 
+Balanced accuracy / ROC / AUC. See Section 22 in full. 
+Data leakage. See Section 14. 
+Concept drift. (1) When the real-world data distribution a deployed model sees shifts 
+away from what it was trained on, degrading performance over time. (2) Needs monitoring 
+and periodic retraining to detect/address. (3) Future/evolved ransomware families are a 
+concrete concept-drift risk for this project (Section 42, item 4). (4) “If ransomware behavior 
+evolves away from what’s in my 359-sample training set, the model’s accuracy would degrade 
+— that’s concept drift, and it’s why production deployment would need ongoing monitoring 
+and retraining.” 
+Model serialization / Inference latency. (1) Serialization = saving a trained model to disk 
+in a loadable format (joblib here); inference latency = how long a single prediction takes. 
+(2) See Section 39. (3) The project serializes with joblib and re-loads at startup so inference 
+stays fast (no retraining cost per request). (4) “joblib serialization means we pay the 
+--- Page 40 ---
+training cost once, offline, and every runtime prediction is a cheap forward pass through an 
+already-built forest.” 
+PART XVII — “Why?” Rapid-Fire Reference 
+For each: short answer, detailed answer, likely follow-up. 
+Why behavioral detection (not just signatures)? Short: Signatures only catch known 
+malware; behavior generalizes to unseen variants. Detailed: Ransomware authors 
+constantly repackage/obfuscate to change file hashes, but the underlying actions — mass 
+file modification, renaming, entropy increase — are intrinsic to what ransomware must do, 
+making behavior a harder-to-evade signal. Follow-up: “Doesn’t behavior also change across 
+families?” → Yes, which is exactly the concept-drift limitation (Section 42). 
+Why a ~30-second window? Short: Balance between enough context and fast detection. 
+Detailed: Too short and single windows carry too little statistical signal (noisy); too long 
+and detection is delayed, allowing more damage. 30 seconds is this project’s chosen middle 
+ground. Follow-up: “Was this window length formally tuned?” → Be honest: state whether 
+you’ve confirmed a formal tuning process in your dev history; if unconfirmed, say so. 
+Why 33 features? Short: Enough behavioral coverage without excess dimensionality on a 
+small dataset. Detailed: See Section 40. Follow-up: “How were these 33 chosen?” → Verify 
+the exact selection methodology in source before claiming a specific formal method (e.g., 
+don’t claim recursive feature elimination unless confirmed). 
+Why Random Forest? Short: Strong nonlinear tabular performance, robust to overfitting 
+via bagging, ties or beats alternatives on validation. Detailed: See Section 17. Follow-up: “It 
+tied Logistic Regression on validation — why not the simpler model?” → See Section 16’s 
+honest answer. 
+Why threshold 0.69, not 0.5? Short: 0.69 was the operating point chosen on validation 
+data for this project’s precision/recall tradeoff. Detailed: See Section 21. Follow-up: “How 
+exactly was 0.69 chosen?” → If the exact selection procedure (e.g., maximizing F1 on 
+validation) isn’t confirmed in your notes, say you’d verify before claiming a specific 
+method. 
+Why not deep learning (CNN/LSTM)? Short: Tabular, small, structured behavioral data 
+suits classical ML better than deep learning. Detailed: CNNs/LSTMs shine with large 
+datasets and spatial/sequential raw signals (images, raw sequences); with 359 labeled 
+tabular samples, a deep network would be far more prone to overfitting and offers no clear 
+architectural advantage over tree ensembles for engineered tabular features. Follow-up: 
+“Would an LSTM better model the sequential nature of the event stream?” → Fair point — 
+sequence models are a legitimate future direction if raw event sequences (rather than 
+aggregated window statistics) were used as input; that’s a reasonable “future 
+improvement” to mention. 
+--- Page 41 ---
+Why not just antivirus signatures? Short: Signatures can’t catch novel/unseen 
+ransomware variants. Detailed: See “behavioral detection” above. Follow-up: “So does this 
+replace antivirus?” → No — see Section 44, trick questions. 
+Why Flask / React / MySQL / Watchdog / psutil / entropy / SHA-256 / VSS 
+monitoring? — See Part III, Part X, and Sections 10/29/10 for each rationale already 
+covered above. 
+Why separate risk score from probability? See Section 24/25. 
+Why use the final test set only once? See Sections 14 and 20 (data leakage / model 
+locking). 
+Why lock the model? See Section 20. 
+Why store model metadata separately (not hardcode in frontend)? See Section 38. 
+Why joblib (not raw pickle, not re-training every time)? joblib is optimized for objects 
+containing large NumPy arrays (like a fitted Random Forest’s tree structures), making 
+save/load faster and more space-efficient than plain pickle for this kind of object; re-
+training every startup would be slow and would reintroduce any training nondeterminism 
+into what should be a stable, evaluated artifact. 
+Why Socket.IO (not just polling)? See Section 31. 
+Why not scan the entire disk repeatedly? See Section 5 — Watchdog’s event-driven 
+model avoids the cost and latency of repeated full scans. 
+PART XVIII — Trick Questions (Do Not Overclaim) 
+1. “Does 98.45% accuracy mean it’ll detect 98.45% of all real-world 
+ransomware?” — No. It describes performance on 129 held-out development 
+samples, not a universal real-world guarantee. 
+2. “Does 100% precision mean it will never false-positive in the real world?” — 
+No. It means zero false positives on this specific 129-sample test set. 
+3. “Does high entropy prove encryption/ransomware?” — No. Compression, 
+images, video, and legitimate encryption also produce high entropy (Section 10). 
+4. “Does SHA-256 tell you if a file is malicious?” — No. It’s an identifier, not a 
+judgment, without a threat-intel database to compare against (Section 29). 
+5. “Can this replace antivirus/EDR?” — No. It’s a complementary behavioral layer, 
+not a full endpoint protection product. 
+6. “Can your static file inspection run the 33-feature Random Forest?” — Not 
+meaningfully, since the behavioral features require observed activity over time, 
+which a single static file doesn’t have (Section 8). 
+7. “Is your model production-ready?” — No — describe it as a strong 
+academic/development prototype needing a larger, more diverse, real-world 
+validated dataset and production hardening (Section 42). 
+--- Page 42 ---
+8. “Does ROC AUC = 1.0 mean the model is perfect?” — It means perfect separation 
+on this test set; not a claim about all possible real-world data. 
+9. “Does zero false positives in testing mean zero alert fatigue in production?” — 
+No — production traffic includes activity patterns (e.g., backup software) not 
+represented in the 359-sample dataset. 
+10. “Is a 0.69 threshold universally correct?” — No — it’s this deployment’s chosen 
+operating point on this validation data; a different context might justify a different 
+tradeoff. 
+11. “Does the risk score equal the model’s raw probability?” — Not necessarily — 
+the risk engine may incorporate additional logic (Section 24). 
+12. “Does Watchdog scan the disk?” — No — it subscribes to OS-level change 
+notifications; it does not repeatedly scan. 
+13. “Is VSS activity always malicious?” — No — legitimate admin/backup tools use 
+VSS too (Section 10). 
+14. “Does one high-entropy file trigger an alert by itself?” — Not by itself in a well-
+designed system — entropy is one of 33 features feeding a probability, not a 
+standalone rule. 
+15. “Is Random Forest interpretable like a single decision tree?” — Less so — it’s 
+more interpretable than deep learning, but a single tree’s decision path is easier to 
+fully trace than a 100+ tree ensemble’s averaged vote. 
+16. “Does the model retrain itself automatically over time?” — Not as described — 
+it’s a locked, versioned artifact; any update requires a new version and evaluation, 
+not silent auto-retraining. 
+17. “Is precision more important than recall here?” — Neither is universally “more 
+important” — it’s a deliberate tradeoff, and for a detection system, recall (catching 
+real threats) is arguably weighted heavily, which is part of why the threshold and 
+model were chosen the way they were. 
+18. “Does ‘LOCKED’ mean the model can never be updated?” — No — it means it’s 
+not silently tweaked; updates require a new version and fresh evaluation protocol. 
+19. “Does static SHA-256/entropy inspection replace the need for behavioral 
+monitoring?” — No — they answer different questions (what a file is vs. what a 
+system is doing); the project explicitly keeps them separate for this reason. 
+20. “Does this project claim to be cross-platform?” — No — it’s currently Windows-
+focused (VSS, Windows filesystem specifics). 
+21. “Would this catch a ransomware that encrypts files very slowly, one file every 
+few minutes?” — Likely not well — the behavioral signal relies on a burst of 
+activity within the ~30-second window; a slow-drip attack could evade this specific 
+detection strategy, which is worth acknowledging as a limitation if asked. 
+--- Page 43 ---
+PART XIX — Backend, Database, Frontend, and ML Coding Warm-Ups 
+44. Python 
+# dictionary 
+event = {"type": "modified", "path": "C:/test/a.txt", "timestamp": 
+1723200000} 
+ 
+# list 
+recent_events = [] 
+recent_events.append(event) 
+ 
+# class 
+class BehavioralWindow: 
+    def __init__(self, duration_seconds=30): 
+        self.duration_seconds = duration_seconds 
+        self.events = [] 
+ 
+    def add_event(self, event): 
+        self.events.append(event) 
+ 
+# function 
+def modification_rate(events, window_seconds): 
+    modified = [e for e in events if e["type"] == "modified"] 
+    return len(modified) / window_seconds 
+ 
+# threading 
+import threading 
+observer_thread = threading.Thread(target=start_observer, daemon=True) 
+observer_thread.start() 
+ 
+# reading a file (as bytes, for hashing/entropy) 
+with open("sample.txt", "rb") as f: 
+    data = f.read() 
+ 
+# SHA-256 
+import hashlib 
+digest = hashlib.sha256(data).hexdigest() 
+ 
+# exception handling 
+try: 
+    result = model.predict_proba(features) 
+except ValueError as e: 
+    print(f"Feature shape mismatch: {e}") 
+45. ML (scikit-learn) 
+proba = model.predict_proba(X)[:, 1]       # P(ransomware-like) per sample 
+label = model.predict(X)                    # hard label using default 0.5 
+cutoff 
+--- Page 44 ---
+# for the project's own 0.69 cutoff, apply it manually to predict_proba 
+output: 
+classification = "RANSOMWARE_LIKE" if proba[0] >= 0.69 else "BENIGN" 
+ 
+from sklearn.model_selection import train_test_split 
+X_train, X_temp, y_train, y_temp = train_test_split(X, y, test_size=0.4, 
+random_state=42) 
+ 
+from sklearn.metrics import confusion_matrix, accuracy_score, 
+precision_score, recall_score 
+cm = confusion_matrix(y_test, y_pred) 
+acc = accuracy_score(y_test, y_pred) 
+prec = precision_score(y_test, y_pred) 
+rec = recall_score(y_test, y_pred) 
+ 
+import joblib 
+model = joblib.load("layer3_model.joblib") 
+46. Flask 
+from flask import Flask, jsonify, request 
+app = Flask(__name__) 
+ 
+@app.route("/api/monitoring/state", methods=["GET"]) 
+def get_state(): 
+    return jsonify({"monitoring": True, "directory": 
+"C:/Users/User/Downloads"}) 
+ 
+@app.route("/api/monitoring/directory", methods=["POST"]) 
+def set_directory(): 
+    data = request.get_json() 
+    new_dir = data.get("path") 
+    # stop old observer, start new one on new_dir... 
+    return jsonify({"status": "ok", "directory": new_dir}), 200 
+47. React 
+import { useState, useEffect } from "react"; 
+ 
+function RiskPanel() { 
+  const [risk, setRisk] = useState<number | null>(null); 
+ 
+  useEffect(() => { 
+    fetch("/api/monitoring/state") 
+      .then((res) => res.json()) 
+      .then((data) => setRisk(data.riskScore)); 
+  }, []); 
+ 
+  return <div>{risk === null ? "Loading..." : `Risk: ${risk}`}</div>; 
+} 
+--- Page 45 ---
+48. SQL 
+SELECT * FROM predictions ORDER BY created_at DESC LIMIT 1; 
+SELECT COUNT(*) AS total_events FROM events WHERE session_id = ?; 
+SELECT * FROM alerts ORDER BY created_at DESC; 
+PART XX — Project Defense: 50 Evaluator Questions 
+EASY 
+1. What does this project do? → Behaviorally monitors filesystem/process activity 
+and classifies whether it looks like ransomware, using a trained Random Forest. 
+2. What language is the backend written in? → Python (Flask). 
+3. What library detects filesystem changes? → Watchdog. 
+4. How many features feed the model? → 33. 
+5. What model was ultimately deployed? → RandomForestClassifier (locked, 
+v1.0.0). 
+6. What’s the decision threshold? → 0.69. 
+7. What database is used? → MySQL. 
+8. What frontend framework is used? → React with TypeScript, built with Vite. 
+9. What does SHA-256 do? → Produces a fixed-length cryptographic fingerprint of a 
+file’s bytes. 
+10. What’s the difference between continuous monitoring and on-demand 
+detection? → See Section 6. 
+MEDIUM 
+11. Why not just use antivirus signatures? → See Part XVII. 
+12. What is Shannon entropy and why do you use it? → See Section 10. 
+13. What does the preprocessing pipeline do? → Imputes missing values, removes 
+zero-variance features, scales numeric features, and one-hot encodes categorical 
+features (Section 13). 
+14. What’s the difference between precision and recall in your context? → See 
+Section 22. 
+15. Why is the final test set only used once? → To avoid leakage/inflated 
+performance estimates (Section 14/20). 
+16. What happens if there’s no filesystem activity during a folder check? → System 
+reports “NO ACTIVITY OBSERVED” rather than a fabricated result (Section 7). 
+17. Why does the static file inspection say “Behavioral ML: NOT PERFORMED”? → 
+A single static file can’t produce the behavioral features the model needs (Section 8). 
+18. How does the frontend get real-time updates? → Socket.IO push, complementing 
+REST pull endpoints (Section 31). 
+19. What’s stored in MySQL vs. kept in memory? → Persisted history vs. live “right 
+now” state (Section 32/33). 
+--- Page 46 ---
+20. Why is feature ordering critical? → Position drift between training and inference 
+silently corrupts predictions (Section 11). 
+HARD 
+21. Why did you choose Random Forest over Logistic Regression when they tied 
+on validation? → See Section 16’s honest answer. 
+22. How does Random Forest actually reduce overfitting compared to one 
+decision tree? → Bagging + random feature subsets decorrelate trees so averaging 
+cancels individual trees’ noise (Section 17). 
+23. What would happen if you fit your scaler on the whole dataset instead of just 
+training data? → Data leakage — inflated, unreliable evaluation metrics (Section 
+14). 
+24. Walk me through exactly what “locked” prevents you from doing. → Adjusting 
+the model or threshold based on test-set results after the fact (Section 20). 
+25. How would you detect concept drift in production? → Monitor live prediction 
+distributions and outcomes over time against a baseline, and periodically re-validate 
+on newly collected labeled data, retraining/versioning when performance degrades 
+(a natural extension of the “future improvements” list, Section 43). 
+26. Why might XGBoost have underperformed here — is it a bad algorithm? → No, 
+likely under-tuned for this specific small dataset/configuration at this operating 
+point (Section 19). 
+27. What’s the practical difference between model accuracy and the live inference 
+probability shown on the dashboard? → See Section 23 — a historical evaluation 
+statistic vs. a fresh per-window output. 
+28. If you had to pick one metric to optimize given ransomware’s cost asymmetry, 
+which would you pick and why? → Likely recall/false-negative rate, since a missed 
+detection risks real, ongoing data loss — while acknowledging this raises false-
+positive risk, which is why threshold and F1 are also considered together. 
+29. How do you know your preprocessing pipeline at inference time matches 
+training exactly? → The fitted pipeline (imputers, scaler, encoder) is persisted as 
+an artifact and reloaded, never refit at runtime (Section 39). 
+30. What’s a realistic benign scenario that could trigger a false positive? → Backup 
+software, bulk file compression/decompression, large file syncs, or software 
+installers rapidly creating/modifying/renaming many files (Section 42, item 5). 
+VERY HARD 
+31. Given only 359 samples, how confident are you the 100% precision figure will 
+hold on a completely new ransomware family the model has never seen? → 
+Not very — precision here reflects strong separability within this dataset’s 
+distribution; a genuinely novel family could behave differently, which is exactly why 
+the project frames this as a strong academic prototype, not a production claim 
+(Section 42). 
+32. Explain, mathematically, why standard scaling matters more for Logistic 
+Regression than for Random Forest. → Logistic Regression’s learned weights are 
+directly influenced by each feature’s raw magnitude/scale (larger-magnitude 
+--- Page 47 ---
+features can dominate the weighted sum unless scaled); Random Forest splits on 
+threshold comparisons within a single feature at a time, so monotonic rescaling 
+doesn’t change which splits are achievable (Section 13). 
+33. If an attacker knew your feature schema, how might they try to evade 
+detection? → By deliberately pacing activity below the rate/threshold signatures 
+the model was trained on (e.g., slow, low-rate encryption spread over a much longer 
+window than 30 seconds), or by avoiding behaviors the schema weights heavily 
+(e.g., minimizing renames/extension changes) — a legitimate adversarial-
+robustness concern worth naming honestly as a limitation. 
+34. Why is balanced accuracy a better summary statistic than raw accuracy 
+specifically for your final test set’s class distribution (30 vs. 99)? → Because 
+raw accuracy would let performance on the larger class (positives, 99) dominate the 
+number even if the smaller class (30 negatives) were classified poorly; balanced 
+accuracy explicitly averages recall and specificity so both classes count equally 
+(Section 22). 
+35. What is the theoretical maximum recall you can achieve without any false 
+positives, given a dataset with irreducible class overlap? → In principle, if the 
+positive and negative class distributions genuinely overlap in feature space, some 
+threshold-based classifier will always have to trade off recall against precision at the 
+overlap region — you cannot guarantee both 100% recall and 0% false positives 
+except in the degenerate case of perfectly separable classes, which is what 1.0 ROC 
+AUC suggests happened to be true on this test set specifically. 
+36. Why can’t you just retrain the model automatically every time you observe 
+new labeled activity in production? → Continuous automatic retraining without a 
+fixed evaluation protocol reintroduces exactly the leakage/locking problems 
+Sections 14/20 guard against — you’d lose a stable, honestly-evaluated artifact and 
+need a proper MLOps pipeline (versioning, held-out re-evaluation, rollback) to do 
+this safely. 
+37. How would you formally validate whether your 30-second window is the right 
+choice, rather than just asserting it as a reasonable middle ground? → Run a 
+controlled experiment sweeping window length as a hyperparameter, evaluating 
+detection latency vs. false-positive/negative rate at each length on validation data — 
+not confirmed as done in this project; a strong, honest “future work” answer. 
+38. Explain why one-hot encoding with handle_unknown="ignore" doesn’t silently 
+degrade the model’s decision quality when a brand-new extension appears. → 
+It doesn’t crash, but it does mean the model receives no positive signal from that 
+categorical feature for that sample (all-zero indicator columns) — it degrades 
+gracefully to “no information from this feature” rather than failing, which is the right 
+tradeoff, though it’s still technically a loss of potential signal for genuinely novel 
+categories. 
+39. What’s a defensible argument for why ROC AUC = 1.0 is not actually a red flag 
+for overfitting here, and what would make it one? → It’s not automatically a red 
+flag if computed properly on a truly held-out final test set that was never used for 
+training or tuning; it would be a red flag if the test set were small, non-diverse, or if 
+there were any leakage — which is exactly why documenting 
+--- Page 48 ---
+used_for_training=false/used_for_threshold_tuning=false (Section 15) 
+matters as evidence against that concern. 
+40. If your risk engine adds logic beyond the raw model probability, how would 
+you explain a case where risk score and model probability seem to disagree, 
+to a skeptical evaluator? → Explain that the risk engine is intentionally a separate 
+operational layer that can incorporate additional context (e.g., recency, trend across 
+windows) on top of the raw probability, and that any apparent “disagreement” 
+reflects the risk engine doing its job, not the ML model being wrong — but this 
+requires being able to point to the actual risk-engine logic in source when pressed 
+for specifics. 
+(Items 41–50 for your own drafting: prepare 10 more using the same 
+EASY/MEDIUM/HARD/VERY HARD pattern by picking any unused sub-topic above — e.g., 
+CORS, HTTP 202 for async folder checks, index usage in MySQL, TypeScript interface 
+mismatches, Socket.IO reconnection handling — and writing question + honest answer for 
+each, so you have practice generating answers live, not just reciting prepared ones.) 
+PART XXI — End-to-End Walkthrough (Whiteboard-Ready) 
+Scenario: Protected directory is C:\Users\User\Documents. A suspicious program begins 
+rapidly modifying many documents. 
+1. Windows filesystem changes — the OS records create/modify/rename operations 
+as they happen. 
+2. Layer 1 (Watchdog) receives events — the Observer’s OS-level subscription fires 
+on_modified/on_created/on_moved callbacks in near real time. 
+3. Layer 2 (Behavioral Window) aggregates events — events accumulate in the 
+current 30-second tumbling window buffer. 
+4. Layer 2’s Feature Extractor calculates the 33 features — 23 file-system features 
+(counts, rates, ratios, entropy/size statistics, extension) + entering the 
+process/system group. 
+5. In parallel, Layer 6A (System Activity) contributes 10 process/system features 
+— CPU%, memory%, process counts — and independently scans for VSS/VSSAdmin 
+activity (vssadmin_detected, vss_activity_detected), which does not enter the 
+33-feature vector but is passed onward as separate evidence. 
+6. Layer 6B (Honeypot) independently checks whether any decoy files were touched 
+during the same window. 
+7. Layer 6C (Unified Telemetry) coordinates Layer 2 + 6A + 6B output and hands 
+the 33-feature vector to Layer 3. 
+8. Preprocessing pipeline transforms the vector — the fitted 
+imputers/scaler/encoder from training are applied (33 raw → 37 processed 
+features) — never refit at runtime. 
+9. Layer 3’s Random Forest (500 trees) receives the transformed vector. 
+--- Page 49 ---
+10. Trees vote / probabilities are averaged — each tree contributes a probability 
+estimate; scikit-learn averages them. 
+11. A ransomware probability is produced — e.g., 0.83. 
+12. Probability is compared to the locked threshold, 0.69 — 0.83 ≥ 0.69 → 
+RANSOMWARE_LIKE. 
+13. Layer 4 (Risk Engine) computes the weighted score — 50% × (0.83×100=83 ML 
+score) + 20% × filesystem score + 15% × system/VSS score + 15% × honeypot score 
+→ a final 0–100 risk score and LOW/GUARDED/HIGH/CRITICAL level, with human-
+readable reasons attached (e.g., “Layer 3 ML probability crossed the locked 
+ransomware threshold”). 
+14. Layer 5 (Alert Engine) creates a structured alert — severity and recommended 
+action mapped from the risk level (e.g., HIGH → ALERT / 
+CONTAINMENT_RECOMMENDED), never an automatic destructive action. 
+15. State/database updated — in-memory live state changes immediately; the 
+prediction and alert are persisted to the predictions and alerts MySQL tables. 
+16. Flask API exposes the new state — via REST endpoints like 
+/api/monitoring/state and /api/predictions/latest. 
+17. Socket.IO pushes the update — broadcast_prediction_event and 
+broadcast_threat_alert push to connected frontend clients without polling. 
+18. React receives the data — via the Socket.IO event handler / useEffect. 
+19. Dashboard updates — component state changes, React re-renders the relevant 
+panels. 
+20. User sees the risk level, alert, and underlying events on the 
+Overview/Monitor/Detection pages. 
+PART XXII — Polished Interview Answers 
+30-Second Answer 
+“RansomGuard AI is a behavioral ransomware detection system built as six cooperating 
+layers. A Watchdog-based observer monitors filesystem activity in real time, aggregates it into 
+a 30-second behavioral window, and extracts a 33-feature vector. That feeds a locked 
+Random Forest classifier that estimates a ransomware probability, which combines with 
+independent process, VSS, and honeypot evidence in a weighted risk engine — 50% ML, 50% 
+other signals — to produce a final risk score and alert. Everything is exposed through a Flask 
+API, Socket.IO for live updates, and a React dashboard, backed by MySQL. On my final held-out 
+test set it reached about 98.45% accuracy with zero false positives, though I’m upfront that’s 
+on a fairly small, 359-sample academic dataset.” 
+1-Minute Answer 
+“The core idea is that ransomware is hard to disguise behaviorally, even when its file 
+signature changes — it has to modify a lot of files quickly, often rename them, and push their 
+entropy up through encryption. So instead of signature matching, I built a layered behavioral 
+--- Page 50 ---
+detection pipeline. Layer 1 is a Watchdog observer on a protected directory; Layer 2 
+aggregates filesystem activity into 30-second windows and extracts 33 features — 
+modification rates, unique files affected, entropy statistics, and process counts. In parallel, 
+Layer 6A watches system/CPU/memory telemetry and specifically scans for VSS-tampering, 
+and Layer 6B monitors decoy honeypot files — both coordinated by Layer 6C. The 33-feature 
+vector goes through a fitted preprocessing pipeline into Layer 3, a locked 
+RandomForestClassifier I chose after comparing it against Logistic Regression and XGBoost 
+on a validation set. It outputs a ransomware probability, compared against a threshold of 
+0.69 that I selected via a grid search under a minimum-recall constraint. That classification, 
+plus the independent VSS and honeypot evidence, feeds Layer 4 — a risk engine that computes 
+a weighted 0 to 100 score, 50% from the ML model and 50% from the other signals — which 
+Layer 5 turns into a severity-graded alert. Everything is exposed through a Flask REST API 
+plus Socket.IO for live push updates, consumed by a React/TypeScript dashboard with JWT-
+based auth, and MySQL persisting history across five tables. On my held-out final test set — 
+129 samples never used in training or threshold tuning — I got about 98.45% accuracy, 100% 
+precision, and about 98% recall. I frame that as strong performance on a small development 
+dataset, not a production-scale claim, and the system is deliberately non-destructive: even a 
+CRITICAL alert only recommends containment, it never acts automatically.” 
+3-Minute Answer 
+“Let me walk through the whole thing end to end. The motivation was that signature-based 
+antivirus struggles against novel or repacked ransomware because it relies on having seen 
+that exact malicious file before. Ransomware’s actual behavior, though — encrypting many 
+files fast, renaming them, deleting shadow copies — is much harder to hide, because it’s 
+intrinsic to what the malware has to do. So I built a behavioral detection system, organized 
+into six explicit layers. 
+Layer 1 is a Python Watchdog observer, which subscribes to OS-level filesystem change 
+notifications rather than repeatedly scanning the directory — that keeps detection latency 
+low and overhead proportional to actual activity, not folder size. Layer 2 aggregates those 
+events into a rolling 30-second behavioral window and extracts exactly 33 features, defined in 
+one shared schema file so training and inference can never silently drift apart — 23 file-
+system features covering counts, per-second rates, ratios like modification-to-creation, size 
+and Shannon entropy statistics, and one categorical feature, the most common file extension; 
+plus 10 process-level features from psutil, like CPU and memory usage and process churn. 
+Running in parallel, not feeding the same 33-feature vector, are two more evidence sources: 
+Layer 6A, which independently scans running processes for Volume Shadow Copy tampering 
+— because some ransomware families try to delete shadow copies to block recovery — and 
+Layer 6B, a honeypot layer that watches decoy files nobody legitimate should ever touch. 
+Layer 6C coordinates all of it. 
+The 33-feature vector goes through a preprocessing pipeline — median imputation and 
+standard scaling for numeric features, one-hot encoding with unknown-category handling for 
+the categorical extension feature — fitted once during training and reused, never refit at 
+runtime, expanding to 37 processed features. That goes into Layer 3: a locked, 500-tree 
+--- Page 51 ---
+Random Forest I chose after comparing it against Logistic Regression and XGBoost on a 
+validation split, where Random Forest and Logistic Regression tied almost exactly and 
+XGBoost underperformed on recall. I locked that model, along with a threshold of 0.69 — 
+selected through a documented grid search on validation data with a hard constraint that 
+recall stay at or above 95%, then locked before I ever touched the final test set. 
+The model’s probability, plus the independent Layer 6A and 6B evidence, feeds Layer 4 — a 
+risk engine that computes a weighted score: 50% from the ML probability, 20% from raw 
+filesystem evidence, 15% from system and VSS evidence, and 15% from honeypot evidence, 
+producing a 0 to 100 score and a LOW, GUARDED, HIGH, or CRITICAL level. That’s a 
+deliberate design choice — it means VSS tampering or a honeypot hit can raise operational 
+risk even in a case where the ML model alone hasn’t crossed its threshold, without ever 
+touching the locked model itself. Layer 5 then converts that risk level into a structured alert 
+with a severity and a recommended action — but even at CRITICAL, the action is 
+‘recommended emergency containment,’ never automatic; the system detects, alerts, logs, and 
+reports, and deliberately never kills processes or deletes files on its own. 
+On the final, completely held-out 129-sample test set — confirmed never used for training or 
+threshold tuning — the locked model got about 98.45% accuracy, 100% precision, and about 
+98% recall, with zero false positives and two false negatives. I’m careful in how I talk about 
+that: it’s a real, leakage-free evaluation, but on only 359 total development samples, so I 
+present it as strong evidence the approach works, not proof of production-grade real-world 
+generalization. All of this is exposed through a Flask REST API with JWT-based 
+authentication, plus Socket.IO for live push updates, consumed by a React and TypeScript 
+dashboard, with MySQL persisting history across five tables — users, monitoring logs, 
+predictions, reports, and alerts — so it survives backend restarts, separate from in-memory 
+live state.” 
+PART XXIII — Whiteboard Architecture 
+Draw the six-layer diagram — this is your actual codebase’s own architecture, not a 
+simplification: 
+Layer 1 (Watchdog) → Layer 2 (33-Feature Behavioral Window, 30s) 
+        ↓                                    ↓ 
+        └──────────────→ Layer 6C (Unified Telemetry) ←──────┐ 
+                                  ↓                            │ 
+                         ┌────────┴────────┐          Layer 6A (System/VSS) 
+                         ↓                  │          Layer 6B (Honeypot) 
+                    Layer 3 (ML)            │                  │ 
+              Preprocess → RF → P(x)        │                  │ 
+                         ↓                  │                  │ 
+              Threshold (0.69) → Class.     │                  │ 
+                         └──────────────────┴──────────────────┘ 
+                                  ↓ 
+                    Layer 4 (Risk Engine — weighted) 
+              50% ML + 20% FS + 15% System + 15% Honeypot 
+--- Page 52 ---
+                                  ↓ 
+                    Layer 5 (Alert Engine) 
+              LOW/GUARDED/HIGH/CRITICAL → severity + action 
+                                  ↓ 
+                MySQL (5 tables) + Flask API + Socket.IO 
+                                  ↓ 
+                         React Dashboard 
+What to say while drawing each part: 
+• Layer 1 — Watchdog: “An event-driven observer — the OS tells it about changes, it 
+doesn’t poll.” 
+• Layer 2 — Behavioral Window: “Events get aggregated over a 30-second tumbling 
+window into a 33-feature vector, defined by one shared schema file so training and 
+inference can never drift apart.” 
+• Layer 6A / 6B — System & Honeypot: “Running in parallel to Layer 2 — 
+process/CPU/memory telemetry plus VSS-tampering detection, and decoy-file 
+monitoring. Neither feeds the ML model directly.” 
+• Layer 6C — Unified Telemetry: “Coordinates Layers 2, 6A, and 6B, and persists the 
+combined result.” 
+• Layer 3 — ML: “Preprocessing — the exact fitted training artifact — then a locked, 
+500-tree Random Forest chosen after comparing against Logistic Regression and 
+XGBoost on validation data. Outputs one probability.” 
+• Threshold 0.69: “Selected by grid search on validation data with a hard 95% recall 
+constraint, then locked before the test set was ever touched.” 
+• Layer 4 — Risk Engine: “A weighted combination — 50% ML, 20% filesystem, 15% 
+system/VSS, 15% honeypot — producing a 0–100 score and a 
+LOW/GUARDED/HIGH/CRITICAL level. This is why VSS or honeypot evidence can 
+raise risk even without the ML threshold being crossed.” 
+• Layer 5 — Alert Engine: “Maps risk level to severity and a recommended action — 
+never an automatic one. It explicitly does not delete files or kill processes.” 
+• MySQL / Flask / Socket.IO: “Five tables — users, monitoring_logs, predictions, 
+reports, alerts. REST for on-demand state, Socket.IO for live push, JWT-based auth 
+on protected routes.” 
+• React Dashboard: “Renders live state, pushed via Socket.IO or pulled via REST.” 
+PART XXIV — Rapid Revision Sheet 
+Model: RandomForestClassifier (n_estimators=500, class_weight=“balanced”, 
+max_features=“sqrt”, random_state=42)  |  Version: 1.0.0  |  Status: LOCKED  |  Raw 
+features: 33 → 37 processed  |  Threshold: 0.69 (grid search, recall≥0.95 constraint) 
+Dataset: 359 total  →  160 train / 70 validation / 129 final test Sources: 
+internal_controlled, cashcat_inspired, ransomsim3_inspired 
+Final test confusion matrix: TN 30 · FP 0 · FN 2 · TP 97 
+--- Page 53 ---
+Accuracy Precision Recall F1 Specificity FPR FNR 
+Balanced 
+Acc. 
+ROC 
+AUC 
+98.45% 100% 97.98% 98.98% 100% 0% 2.02% ≈98.99% 1.0 
+Six-layer architecture (say it in one breath): Layer 1 (Watchdog) → Layer 2 (33 features, 
+30s window) → [Layer 6A system/VSS + Layer 6B honeypot, coordinated by Layer 6C] → 
+Layer 3 (locked Random Forest, threshold 0.69) → Layer 4 (risk engine: 50% ML / 20% 
+filesystem / 15% system / 15% honeypot) → Layer 5 (alert engine: LOW→INFO/RECORD, 
+GUARDED→WARNING/MONITOR, HIGH→ALERT/CONTAINMENT_RECOMMENDED, 
+CRITICAL→CRITICAL/EMERGENCY_CONTAINMENT_RECOMMENDED) → MySQL + 
+Flask/Socket.IO → React 
+Response philosophy: DETECT → ALERT → LOG → REPORT (non-destructive by design; 
+even CRITICAL only recommends containment) 
+Three things to never overclaim: 1. 98.45% accuracy ≠ 98.45% of all real-world 
+ransomware caught. 2. High entropy / VSS activity ≠ proof of ransomware — each is one 
+weighted signal, not a verdict. 3. This is a strong academic prototype, not a production-
+ready security product. 
+Three things to say with full confidence: 1. The train/validation/final-test protocol, 
+documented threshold grid search, and model locking prevent data leakage — the final 
+numbers are honestly earned and reproducible from your own metadata files. 2. The 
+architecture is a genuine six-layer, event-driven system (not polling-based) with VSS and 
+honeypot evidence deliberately kept separate from the locked ML model, combining only at 
+the risk-engine layer. 3. The design deliberately separates detection from destructive 
+action for safety reasons — this was a choice, not a limitation to apologize for. 
+Good luck Saturday. 
+PART XXV — HOW RANSOMGUARD ACTUALLY WORKS: FROM USER 
+TO DETECTION 
+This part is for someone who did not write the code. If you’re a final-year 
+student who inherited this project, start here. Everything below is written 
+assuming zero prior familiarity with the codebase, and every claim is re-verified 
+against the actual source files (not restated from memory of earlier sections). 
+Where this section adds detail not present earlier in the document, or corrects 
+something, it’s marked [NEW] or [CORRECTION]. 
+25.0 The Whole Journey, One Arrow at a Time 
+User 
+ ↓ 
+React Frontend  (Dashboard / Live Monitoring / Detection / ML Engine / 
+History / Settings) 
+ ↓ 
+Flask Backend   (REST API, six blueprints) 
+--- Page 54 ---
+ ↓ 
+Monitoring Service  (backend/monitor.py — owns the Watchdog Observer 
+lifecycle) 
+ ↓ 
+Watchdog        (Layer 1 — OS filesystem notifications) 
+ ↓ 
+Behavioral Window   (Layer 2 — 30-second tumbling aggregation) 
+ ↓ 
+Feature Extraction  (Layer 2 — 33-number vector) 
+ ↓ 
+Preprocessing   (Layer 3 — fitted training artifact, 33 → 37) 
+ ↓ 
+Random Forest   (Layer 3 — 500 trees, locked, threshold 0.69) 
+ ↓ 
+Risk Engine     (Layer 4 — 50% ML + 20% filesystem + 15% system/VSS + 15% 
+honeypot) 
+ ↓ 
+Alert Engine    (Layer 5 — severity + recommended action) 
+ ↓ 
+Database        (MySQL — predictions, alerts, monitoring_logs persisted) 
+ ↓ 
+Socket.IO       (push to every connected browser tab) 
+ ↓ 
+Dashboard / Notification / Report  (what the user actually sees) 
+Every arrow, explained: 
+• User → Frontend: the student opens the React app in a browser (typically 
+localhost during a demo) and interacts with buttons/forms — nothing happens on 
+the machine yet until a request is sent. 
+• Frontend → Backend: the frontend calls Flask REST endpoints (via the 
+services/*Api.ts files — monitoringApi.ts, predictionApi.ts, 
+detectionApi.ts, reportApi.ts, authApi.ts) using fetch/axios-style HTTP calls, 
+and separately opens a persistent Socket.IO connection (socketService.ts) for live 
+push. 
+• Backend → Monitoring Service: REST calls that touch monitoring 
+(start/stop/directory/settings) are handled by backend/monitor.py’s singleton 
+monitor_service object, which owns the actual Watchdog Observer and in-memory 
+state. 
+• Monitoring Service → Watchdog: monitor_service creates and starts/stops the 
+watchdog.observers.Observer bound to the protected directory. 
+• Watchdog → Behavioral Window: every OS filesystem callback the Observer fires 
+gets appended into the currently-open BehavioralWindow buffer. 
+• Behavioral Window → Feature Extraction: every WINDOW_SECONDS = 30.0 
+(confirmed constant, backend/monitor.py), the window closes and its contents are 
+reduced to the 33-feature vector. 
+--- Page 55 ---
+• Feature Extraction → Preprocessing → Random Forest: the vector is 
+transformed by the fitted preprocessing pipeline (33→37) and passed to the locked 
+Random Forest, producing a probability. 
+• Random Forest → Risk Engine: the probability (plus independent Layer 6A/6B 
+evidence) is combined into a weighted 0–100 risk score. 
+• Risk Engine → Alert Engine: the risk level maps to a severity and recommended 
+action. 
+• Alert Engine → Database: the prediction and alert are written to MySQL 
+(predictions, alerts, monitoring_logs tables). 
+• Database → Socket.IO → Dashboard: the backend broadcasts the new 
+event/prediction/alert over Socket.IO, and every connected browser tab updates 
+live without needing to refresh or re-request anything. 
+25.1 Starting RansomGuard 
+What happens when the backend starts (backend/app.py’s create_app()): 1. A Flask 
+app object is created and CORS is enabled. 2. Six blueprints are registered under their 
+prefixes (/api/monitoring, /api/predictions, /api/reports, /api/auth, /api/demo, 
+/api/detection) plus a few root-level alias routes (/api/health, /api/predict, 
+/api/settings, /api/directory, /api/browse-directory). 3. Importing 
+backend/predict.py triggers an import of ml_model/predict.py, which — [NEW, 
+confirmed from source] — loads the trained Random Forest and the fitted preprocessing 
+pipeline once, as module-level globals (MODEL = _load_model(), PREPROCESSOR = 
+_load_preprocessor()), at import time. This means the ML artifacts are loaded into 
+memory a single time when the backend process starts, not on every prediction request. If 
+either the model .joblib file or the preprocessor .joblib file is missing, this raises 
+FileNotFoundError immediately at startup — the backend will fail loudly rather than 
+silently serving broken predictions, which is worth knowing if a demo ever fails to start. 4. 
+The monitoring service (monitor_service singleton in backend/monitor.py) is 
+instantiated but monitoring does not start automatically — it stays idle until someone 
+calls POST /api/monitoring/start. 
+What happens when the frontend starts: the React app (Vite dev server or built static 
+files) loads in the browser, and its pages begin calling the backend’s REST endpoints and 
+opening a Socket.IO connection to fetch initial state. 
+What happens when the database connection initializes: each backend request that 
+touches MySQL opens a connection via backend/database.py’s get_db_connection() 
+(confirmed pattern used throughout predict.py), rather than the app holding one long-
+lived connection — a simple, request-scoped connection pattern appropriate for this 
+project’s scale. 
+What must remain running for protection to work: the Flask backend process. That’s 
+it. The Watchdog Observer, the behavioral window, feature extraction, and the ML pipeline 
+all live inside the backend process, not the browser. 
+--- Page 56 ---
+IMPORTANT — closing the browser is NOT the same as stopping protection. Closing 
+or minimizing the browser tab only disconnects the frontend’s Socket.IO connection and 
+stops the dashboard from displaying live updates. The backend process — and the 
+Watchdog Observer running inside it — keeps running and keeps detecting, exactly as 
+before. Stopping protection requires either calling POST /api/monitoring/stop (from 
+a reconnected frontend) or terminating the backend process itself. This is an 
+important point to say confidently in a viva: “The browser is just a window into the 
+backend’s state — it’s not where the protection logic lives.” 
+25.2 Settings → Protected Directory 
+Example: the student selects C:\Users\Student\Documents\RansomGuardTest in Settings 
+and clicks Start Monitoring (or changes the directory while already monitoring). 
+Step by step, confirmed from backend/monitor.py and 
+frontend/src/services/detectionApi.ts/monitoringApi.ts: 
+1. Frontend sends a POST request — either to /api/monitoring/directory 
+(dedicated directory-update endpoint) or the root alias /api/directory — with the 
+chosen path as JSON ({"directory": "..."} or {"path": "..."}). The Settings 
+page also offers a native OS folder picker via POST /api/browse-directory, which 
+opens a tkinter file dialog on the machine running the backend and returns the 
+chosen path — a convenient detail worth mentioning in a demo (“the folder picker 
+is actually a native Windows dialog opened by the backend, not a browser file 
+input”). 
+2. Flask receives the request and calls 
+monitor_service.set_monitored_directory(new_directory). 
+3. Validation happens first, via validate_monitored_directory() — confirmed 
+exact rules: the path must be non-empty, must resolve to a real, existing, readable 
+directory, and must not be a forbidden system root — the code explicitly blocks 
+C:\, C:\Windows, C:\Windows\System32, and C:\Program Files (and any path 
+under C:\Windows\). If validation fails, the backend returns an error and the 
+directory is not changed — this is a real safeguard against accidentally telling 
+Watchdog to monitor the entire OS. 
+4. If monitoring is currently active, the directory-switch logic (confirmed, 
+set_monitored_directory) does, in order: (a) safely stop the current Watchdog 
+Observer, (b) finalize/close the currently-open behavioral window, (c) update 
+monitored_directory to the new path, (d) create a brand-new BehavioralWindow 
+(so no stale events from the old directory bleed into the new one), (e) start a new 
+Watchdog Observer on the new path, (f) resume normal prediction/risk/alert 
+behavior. 
+5. The new setting is persisted so it survives across the session (via the monitoring 
+service’s settings store). 
+6. The frontend then reflects the backend-confirmed path — not just whatever the 
+user typed — because the API response echoes back monitored_directory from 
+monitor_service’s actual internal state, not merely the string the user submitted. 
+--- Page 57 ---
+Is monitoring recursive? [NEW, confirmed] Yes — every Observer.schedule(...) call 
+in this codebase (backend/monitor.py, ml_model/monitoring/watchdog_monitor.py, and 
+even the honeypot module) explicitly passes recursive=True. This means selecting 
+C:\Users\Student\Documents\RansomGuardTest automatically covers every subfolder 
+underneath it too, with no need to register subfolders individually. 
+Directory switching diagram: 
+OLD DIRECTORY 
+      ↓ 
+Stop old Observer  (Watchdog.stop() + join) 
+      ↓ 
+Finalize old Behavioral Window 
+      ↓ 
+Select NEW DIRECTORY  (validated: exists, readable, not a system root) 
+      ↓ 
+Create brand-new Behavioral Window 
+      ↓ 
+Create new Observer, start monitoring (recursive=True) 
+      ↓ 
+Persist setting 
+      ↓ 
+Frontend reflects backend-confirmed path (from the API response, not the 
+input box) 
+Why two observers must never monitor simultaneously: if the old Observer isn’t fully 
+stopped before the new one starts, both would independently report filesystem events — 
+potentially even for the same files, if the directories overlap — silently doubling every 
+count-based and rate-based feature (files_modified, events_per_second, etc.) in a way 
+the ML model has no way to detect. This is a correctness bug, not a performance nuisance 
+— a duplicated event stream literally changes what the feature vector claims happened. 
+25.3 What “Real-Time Monitoring” Actually Means 
+Watchdog does not repeatedly scan every file in the directory. It subscribes to the 
+operating system’s own filesystem-change notification mechanism, so the OS itself tells the 
+Observer the instant something changes — there is no loop re-listing files and comparing 
+snapshots. 
+The four event types, with a concrete example: 
+• CREATED — a new file appears (e.g., a program writes output.tmp). 
+• MODIFIED — an existing file’s contents or metadata changed (e.g., report.txt is 
+edited and saved). 
+• DELETED — a file is removed. 
+• MOVED / RENAMED — a file’s path changes. Watchdog reports this as a single 
+event carrying both a source_path and a destination_path. 
+Worked example — the rename case: 
+--- Page 58 ---
+report.txt 
+    ↓  (a process renames the file, adding an extension) 
+report.locked 
+Watchdog fires a moved event where source_path = ".../report.txt" and 
+destination_path = ".../report.locked". RansomGuard’s event handler interprets this 
+specific shape — a moved event with a changed extension — as a RENAMED event for 
+feature-extraction purposes, and this is exactly the kind of activity that feeds 
+files_renamed, renames_per_second, rename_to_creation_ratio, and (since the 
+extension changed) unique_extensions/most_common_extension. 
+25.4 Event vs. Behavioral Window — The Distinction That Matters Most 
+One event does not mean ransomware. Consider: 
+file1.txt → file1.locked 
+This single rename does not, by itself, mean anything. A user could have manually 
+renamed a file. A backup tool could be tagging a file. An installer could be doing exactly this 
+as part of normal operation. Classifying based on one event would produce constant false 
+alarms on completely ordinary computer use. 
+Instead, RansomGuard aggregates activity over a continuous 30-second behavioral 
+window before making any decision. Here’s a concrete example timeline: 
+00 sec  →  Window begins 
+02 sec  →  file1 renamed         (file1.txt → file1.locked) 
+03 sec  →  file2 modified 
+05 sec  →  file3 renamed 
+... 
+18 sec  →  70 files affected so far (rapid modifications + renames 
+continuing) 
+... 
+30 sec  →  Window closes → aggregation begins 
+At the 30-second mark, everything that happened in that window is reduced: 
+RAW EVENTS  (every individual created/modified/deleted/moved callback) 
+      ↓ 
+Aggregate behavior  (counts, rates, ratios, entropy, size stats, 
+process/system stats) 
+      ↓ 
+33 raw features  (feature_schema.py order) 
+      ↓ 
+ML inference  (preprocessing → Random Forest → probability) 
+Why aggregate behavior instead of classifying every event: ransomware is identified 
+by a pattern — many files affected quickly, a high modification/rename rate, extension 
+churn, rising entropy, all occurring together — not by any single action. A pattern only 
+exists across many events observed together; a single event carries no pattern at all. This is 
+--- Page 59 ---
+precisely why the unit the ML model operates on is “30 seconds of activity,” not “one 
+filesystem event.” 
+IMPORTANT — exact window length: the continuous Layer 2 behavioral 
+window is confirmed as 30 seconds (WINDOW_SECONDS = 30.0 in 
+backend/monitor.py). Do not say 35 seconds — that number does not appear 
+anywhere in the current source. 
+On-demand folder detection is a separate, configurable mechanism (Section 
+7 earlier in this guide): its observation duration defaults to 30 seconds too, but 
+can be requested anywhere from 5 to 300 seconds via the API. Continuous 
+monitoring’s window, by contrast, is a fixed constant, not user-configurable 
+through the current UI. 
+25.5 The 33 Features — A Simpler Mental Model 
+The detailed, verified list is in Section 10 earlier in this guide — keep that. Here is a simpler 
+grouping for first-time understanding: 
+Group What it captures Example features 
+File Activity Raw counts of what 
+happened 
+files_created, files_modified, files_deleted, 
+files_renamed 
+Rate / 
+Speed 
+How fast it happened events_per_second, modifications_per_second, 
+renames_per_second 
+Diversity How broadly it spread unique_files_affected, unique_extensions, 
+event_type_count 
+Ratios The shape of activity, 
+independent of 
+volume 
+modification_to_creation_ratio, 
+destructive_activity_ratio 
+File Size What kind of files were 
+touched 
+total_observed_size, average_file_size, 
+maximum_file_size 
+Entropy How “encrypted-
+looking” the touched 
+data is 
+average_entropy, maximum_entropy 
+Extension Which file type 
+dominated 
+most_common_extension, 
+most_common_extension_count 
+Process / 
+System 
+What the machine 
+itself was doing 
+cpu_usage_percent, memory_usage_percent, 
+new_process_count, process_count 
+A practical before/after comparison: 
+ Normal user Ransomware-like behavior 
+Files modified 2 100 
+Files renamed 0 100 
+Event rate Low, sporadic High, sustained 
+--- Page 60 ---
+ Normal user Ransomware-like behavior 
+Unique files 
+touched 
+Few Many 
+Extension pattern Stable Rapidly changing 
+Entropy Normal for file 
+type 
+Rising toward 8 bits/byte 
+System behavior Unremarkable Possibly elevated CPU, unusual process 
+activity 
+The key idea to explain in a viva: none of this is judged by a human-written rule like “if 
+renames > 50, flag it.” Every one of these observations becomes a number, all 33 numbers 
+together become one vector, and the trained Random Forest — having learned from 359 
+labeled examples what combinations of these numbers tend to look like ransomware 
+versus normal activity — outputs a probability. The system doesn’t hardcode a threshold 
+on any single feature; it lets the model learn the relationships between all 33 at once. 
+25.6 Preprocessing, Simply 
+33 raw values                      (mixed numeric + one categorical: 
+most_common_extension) 
+      ↓ 
+Missing-value handling             (median for numeric, most-frequent for 
+categorical) 
+      ↓ 
+Categorical extension encoding     (one-hot: 6 known categories from 
+training, unknowns → all zeros) 
+      ↓ 
+Scaling                            (standardization: mean 0, std 1) 
+      ↓ 
+37 processed model inputs          (33 raw − 1 categorical − 1 zero-variance 
++ 6 one-hot columns) 
+Why the SAME fitted preprocessing artifact used during training must be used at 
+runtime: the scaler’s mean/std, the imputer’s median/most-frequent values, and the one-
+hot encoder’s known categories were all learned from the 160 training samples. If a brand-
+new scaler/encoder were fit at runtime — even using the identical code — it would 
+compute different numbers (because it would be looking at whatever data happens to be 
+flowing through the system that day, not the original training distribution), and the 
+Random Forest, which was trained expecting inputs transformed by the original fitted 
+statistics, would silently receive inputs on a different numeric scale than it learned from. 
+The fix is simple: the fitted pipeline is saved to disk once (as a .joblib file) during training, 
+and every runtime prediction loads and reuses that exact same saved object. 
+Why preprocessing is not retrained every time RansomGuard runs: retraining on 
+every startup would be slow, would reintroduce nondeterminism (slightly different 
+statistics each run), and would break the entire “locked model” evaluation guarantee — see 
+--- Page 61 ---
+Section 20 earlier in this guide. The whole point of “locking” is that the artifact loaded today 
+behaves identically to the artifact that was evaluated during development. 
+25.7 Random Forest — Simple and Mathematical 
+Beginner-friendly version: imagine 500 different decision-makers (“trees”), each of 
+whom looks at the same 37 processed numbers describing 30 seconds of activity, and each 
+independently asks a sequence of yes/no questions to reach a verdict. Because each tree 
+was trained on a slightly different random sample of the training data and is only allowed 
+to consider a random subset of features at each question, no two trees reason in exactly the 
+same way. Averaging all 500 verdicts smooths out any one tree’s individual mistakes or 
+quirks, producing a more reliable combined estimate than any single tree alone. 
+Conceptual example of what one tree’s questions might look like (illustrative only): 
+renames_per_second high? 
+      ↓ yes 
+average_entropy high? 
+      ↓ yes 
+unique_files_affected high? 
+      ↓ yes 
+→ leaf: "ransomware-like" 
+This is conceptual, not the literal path of any specific trained tree. The actual 
+splits chosen by each of the 500 trees depend on the training data and are not 
+something this document (or the student) can read off without directly inspecting 
+the saved model object — do not present this exact sequence as if it were 
+extracted from the real model. 
+Bootstrap sampling: each of the 500 trees is trained on a random sample of the 160 
+training rows, drawn with replacement — meaning some rows may appear multiple times 
+in one tree’s sample and not at all in another’s. This is what makes the trees see different 
+“versions” of the training data. 
+max_features="sqrt": at every single yes/no question a tree asks, it’s only allowed to 
+consider a random subset of about √33 ≈ 5–6 features (out of the 37 processed inputs), not 
+all of them. This forces different trees to rely on different features, so the forest as a whole 
+doesn’t just become 500 copies of “whichever one feature is strongest.” 
+Probability averaging: each tree, having reached a leaf, contributes an estimate of how 
+likely that leaf’s training samples were ransomware-like. The forest’s final probability is 
+the average of all 500 trees’ estimates: 
+P(ransomware) = average probability across the 500 trees 
+Then, using the terminology actually present in the current code 
+(ml_model/predict.py, backend/predict.py): 
+if P >= 0.69: 
+    ML classification = RANSOMWARE_LIKE 
+--- Page 62 ---
+else: 
+    ML classification = BENIGN / SAFE 
+(The exact label strings used in the codebase for the benign case appear as SAFE in some 
+places, e.g. the predictions table’s default value 'SAFE', and BENIGN/RANSOMWARE_LIKE 
+elsewhere depending on the module — both refer to the same underlying below/at-or-
+above-threshold decision.) 
+25.8 VERY IMPORTANT: ML Classification ≠ Final Incident Status 
+This is one of the single most important things to understand and be able to explain in a 
+viva, and it is not a contradiction in the system — it’s the entire point of having a Layer 4 
+risk engine at all. 
+Worked example: 
+ML probability = 49.8% 
+Threshold       = 69% 
+ 
+→ 49.8% < 69% → ML Classification = SAFE / BENIGN 
+But separately, in the same 30-second window: - Filesystem activity may still be 
+statistically elevated (lots of renames, even if not “ransomware-shaped” enough to cross 
+the ML threshold). - The honeypot decoy may have been touched. - Layer 6A system 
+telemetry may show VSS-related process activity. 
+Because the risk engine independently weighs all four evidence sources (Section 
+25/9 below), the overall system can still report: 
+Incident Status = SUSPICIOUS ACTIVITY / GUARDED 
+Why this is not a contradiction: the ML model’s job is narrowly scoped — it answers one 
+question: “does this specific 33-feature behavioral vector, on its own, look ransomware-
+like?” The risk engine’s job is broader — it answers: “given everything I currently know 
+(ML output, raw filesystem evidence, system/VSS evidence, honeypot evidence), how 
+concerning is the overall situation?” A “SAFE” ML classification paired with a “SUSPICIOUS 
+ACTIVITY” overall status simply means: the behavioral pattern wasn’t ransomware-shaped 
+enough on its own to cross the locked ML threshold, but other independent evidence still 
+warrants caution. This is a feature, not a bug — it’s exactly why the architecture separates 
+Layer 3 (ML) from Layer 4 (risk) in the first place. 
+25.9 Risk Engine — Worked Example 
+Using the current, unchanged, verified formula (Section 25 earlier in this guide): 
+Risk Score = 50% × ML_score + 20% × filesystem_score + 15% × system/VSS_score 
++ 15% × honeypot_score 
+--- Page 63 ---
+Each component score is itself on a 0–100 scale (ML_score = probability × 100; 
+filesystem/system/honeypot scores come from their own dedicated scoring functions in 
+risk_engine.py). 
+Worked example matching Section 25.8’s scenario: 
+Evidence source 
+Component score (0–
+100) Weight 
+Weighted 
+contribution 
+ML probability (49.8%) 49.8 50% 24.9 
+Filesystem evidence (elevated 
+renames) 
+60 20% 12.0 
+System/VSS evidence (weak) 10 15% 1.5 
+Honeypot evidence (touched) 65 15% 9.75 
+Total   48.15 
+48.15 falls in the 25–49 band → Risk Level = GUARDED, even though the ML 
+Classification alone was SAFE/BENIGN. This is exactly the “suspicious activity” outcome 
+described above, now shown with real numbers. 
+Clearly distinguishing every related term, all in one place: 
+Term What it actually is In this example 
+ML Probability Raw Random Forest output, 0–1 0.498 
+ML Classification Probability vs. 0.69 threshold SAFE / BENIGN 
+Risk Score Layer 4 weighted combination, 0–
+100 
+48.15 
+Risk Level Band derived from risk score GUARDED 
+Incident Status The overall situation the system is 
+reporting 
+SUSPICIOUS 
+ACTIVITY 
+Alert Severity Layer 5 mapping from risk level WARNING 
+Decision / Recommended 
+Action 
+What Layer 5 suggests doing MONITOR 
+25.10 Why 100 Renames May Be “Suspicious” and NOT “Ransomware” 
+A concrete, safe demo scenario: suppose the student rapidly renames 100 harmless .txt 
+files during a live demonstration: 
+RG_TEST_1.txt  →  RG_TEST_1.log.infected 
+RG_TEST_2.txt  →  RG_TEST_2.log.infected 
+... 
+What actually happens, step by step: 
+--- Page 64 ---
+1. Watchdog correctly detects the mass renaming — files_renamed, 
+renames_per_second, unique_files_affected, and unique_extensions all spike. 
+2. Filesystem behavioral evidence becomes elevated — the Layer 2/filesystem-
+derived score in the risk engine rises accordingly. 
+3. But renaming alone is not encryption. The bytes inside each file were never 
+touched — file contents are unchanged, so average_entropy/maximum_entropy stay 
+at whatever they normally are for plain .txt content, nowhere near the 7.6+ range 
+associated with encrypted/compressed data. 
+4. If, in addition: the ML probability stays below 0.69 (because the full behavioral 
+pattern — including unchanged entropy — doesn’t match what the model learned 
+“ransomware-like” looks like), no VSS/VSSAdmin activity is detected, and the 
+honeypot decoy wasn’t touched, then the system correctly reports: 
+Incident Status = SUSPICIOUS ACTIVITY 
+rather than: 
+Incident Status = RANSOMWARE DETECTED 
+Why this demonstrates layered detection rather than a hardcoded rule: if the system 
+simply hardcoded “100+ renamed files = ransomware,” this exact harmless demo would 
+trigger a false “ransomware detected” verdict. Instead, because the decision genuinely 
+depends on the combination of entropy, rate, extension behavior, process telemetry, and 
+honeypot evidence — not any single number crossing an arbitrary count — a mass rename 
+of unencrypted files is correctly recognized as unusual-but-not-conclusive. This is one of 
+the strongest, most concrete points a student can make in a viva to demonstrate the system 
+is doing genuine behavioral analysis rather than pattern-matching a magic number. 
+25.11 System Telemetry (Recap + What’s Currently Implemented) 
+psutil (Layer 6A, system_activity_monitor.py) provides: total process count, how many 
+of those processes were actually queryable (accessible_process_count), new/terminated 
+process counts, running/sleeping process state counts, CPU usage percent, memory usage 
+percent, and both used and available memory in bytes — all of these are part of the 33 ML 
+features (Section 10, features 24–33). 
+VSS is handled separately. system_activity_monitor.py also scans running processes 
+for VSS/VSSAdmin-related activity (matching process names/command lines like 
+vssadmin.exe, diskshadow.exe, and keywords like shadowcopy), producing 
+vssadmin_detected and vss_activity_detected. [CORRECTION reaffirmed] — these 
+two signals are confirmed to sit outside the 33-feature ML vector; they reach a final 
+decision only through the Layer 4 risk engine’s independently-weighted “system evidence” 
+score (15%), never as direct input to the Random Forest. 
+Why ransomware sometimes targets Volume Shadow Copies: Windows VSS can retain 
+point-in-time snapshots usable for file recovery (“Restore previous versions”). Some 
+ransomware families delete or disable these shadow copies specifically to remove a 
+--- Page 65 ---
+victim’s ability to recover files without paying — so detecting VSS tampering is a genuinely 
+useful (if not conclusive on its own) signal. 
+25.12 Honeypot (Recap + What Current Code Actually Claims) 
+First principles: a honeypot in this context is a small number of harmless decoy files, 
+deliberately placed inside the protected directory, that no legitimate user or program has 
+any reason to ever touch. 
+Protected Folder 
+├── normal files 
+├── documents 
+└── hidden / decoy RansomGuard files   ← the honeypot 
+Why touching a decoy is suspicious: there is essentially no legitimate reason for any 
+process to modify, rename, or delete a file specifically placed as a trap — so any activity 
+against it is unusually informative compared to the mostly-statistical behavioral features. 
+Confirmed from honeypot.py’s own docstring: the honeypot module is telemetry-only — 
+it does not execute suspicious files, decrypt files, terminate processes, make ransomware 
+predictions, or block activity. It simply records filesystem events against the decoy files and 
+passes that telemetry to Layer 6C. 
+Do NOT claim a honeypot hit alone automatically proves ransomware, or 
+automatically triggers a maximum-severity alert. The honeypot’s evidence 
+score is weighted at 15% in the Layer 4 risk engine, exactly like the system/VSS 
+evidence — it contributes independently to the overall risk score, but it is not 
+treated as an automatic, standalone verdict. Current code combines it with the 
+other three evidence sources rather than short-circuiting the decision on a 
+honeypot hit alone. 
+25.13 Alert Engine (Recap) 
+Risk Level Alert Severity Recommended Action 
+LOW (0–24) INFO RECORD 
+GUARDED (25–49) WARNING MONITOR 
+HIGH (50–74) ALERT CONTAINMENT_RECOMMENDED 
+CRITICAL (75–100) CRITICAL EMERGENCY_CONTAINMENT_RECOMMENDED 
+DETECT → ALERT → LOG → REPORT. Even at CRITICAL, the system only recommends 
+containment — it never automatically deletes files or kills processes. This is a deliberate 
+safety decision for an academic-scale project: a false positive triggering automatic, 
+destructive action on a model validated on 359 samples would risk doing real damage to a 
+student’s (or evaluator’s) files faster and more certainly than the ransomware scenario 
+being demonstrated. 
+--- Page 66 ---
+25.14 Windows Desktop Notifications 
+[HONEST STATUS CHECK — confirmed by inspecting current source]: RansomGuard’s 
+backend currently stores a notification_preference setting (default "ALL") as part of the 
+monitoring service’s settings (backend/monitor.py), which the frontend can read and 
+update. However, there is no actual OS-level Windows desktop notification (toast) 
+being sent — no win10toast, plyer, winotify, or equivalent library call was found 
+anywhere in the current codebase. The notification_preference field currently only 
+controls what the in-app dashboard/Socket.IO experience shows; it does not yet trigger a 
+real Windows system tray notification. 
+Do not claim a Windows Notification Service exists in the current implementation. If 
+asked in a viva “does it notify you even if the browser is minimized?”, the honest answer is: 
+“The backend keeps monitoring and alerting regardless of the browser state — that part is 
+real. A native Windows desktop toast notification specifically is not yet implemented; today 
+the alert is only visible once you have the dashboard open and connected via Socket.IO. Adding 
+a real OS-level notification (e.g., via plyer or win10toast) reading the existing 
+notification_preference setting would be a natural, well-scoped future addition — the 
+setting is already there, the notification call itself just isn’t wired up yet.” This is a strong, 
+honest answer that shows you understand exactly what’s built versus what’s stubbed out 
+for later. 
+(If your team has since implemented an actual notification service, re-verify this section 
+against the current code before your viva — this status was accurate as of the source you 
+provided.) 
+25.15 Database (Recap, Simply) 
+Monitoring event   (a file changed — recorded in monitoring_logs) 
+      ↓ 
+Prediction         (ML output for the window — recorded in predictions) 
+      ↓ 
+Risk / Alert       (Layer 4 + Layer 5 output — recorded in alerts) 
+      ↓ 
+MySQL              (all three tables persist this permanently) 
+      ↓ 
+History             (the History page reads this back later, even after a 
+restart) 
+Why database persistence matters: without it, every prediction, alert, and event would 
+vanish the instant the backend process restarts — there would be no way to review what 
+happened five minutes ago, let alone build a History page or generate a PDF report of a past 
+incident. 
+Live in-memory state vs. persistent historical records: the monitoring service’s in-
+memory attributes (e.g., “is monitoring currently active,” “what’s the currently open 
+behavioral window’s contents so far”) answer “what is happening right now” and are lost on 
+restart. The MySQL tables answer “what has happened over time” and survive restarts — 
+--- Page 67 ---
+both are necessary, for different questions, and confusing the two is a common mistake to 
+avoid in a viva answer. 
+25.16 Flask (Recap) 
+Flask is the backend web framework connecting the frontend to everything else. GET 
+requests retrieve data with no side effects (e.g., GET /api/monitoring/state); POST 
+requests submit data or trigger an action (e.g., POST /api/monitoring/start). Requests 
+and responses are formatted as JSON. RansomGuard’s REST API is organized into six 
+blueprints — see Section 30 earlier in this guide for the full confirmed endpoint list. A 
+student demoing the project can open the browser’s Network tab during a live demo and 
+literally show the evaluator these exact REST calls firing in real time — a good, concrete 
+way to prove the frontend and backend are really talking to each other, not just displaying 
+canned data. 
+25.17 Socket.IO (Recap) 
+REST = the frontend asks the backend. Socket.IO = the backend immediately pushes 
+new information, without the frontend needing to ask again. 
+File renamed 
+    ↓ 
+Backend Watchdog handler processes the event 
+    ↓ 
+Socket.IO broadcast  (broadcast_filesystem_event / broadcast_prediction_event 
+/ broadcast_threat_alert) 
+    ↓ 
+React receives the event  (socketService.subscribe(...) in the frontend) 
+    ↓ 
+Live Monitoring page updates instantly — no manual refresh, no polling delay 
+Why this makes the dashboard feel real-time: without Socket.IO, the frontend would 
+have to repeatedly ask “anything new?” on a timer (polling), which either wastes requests 
+when nothing has happened or introduces a delay up to the polling interval when 
+something has happened. Socket.IO removes that delay entirely — the backend tells the 
+frontend the instant something worth showing occurs. 
+25.18 React Frontend — Every Current Page, Confirmed 
+[CORRECTION] Earlier parts of this guide referred to page names like “Overview” 
+and “Monitor.” The actual current page components, confirmed directly from 
+frontend/src/pages/, are: Home, Dashboard, LiveMonitoring, Detection, 
+MLEngine, History, Settings, plus Login (auth) and a NotFound fallback. There 
+is no separate “Run Detection” page — on-demand folder/file detection lives 
+inside the Detection page itself. 
+Page 
+What the user 
+sees Where data comes from 
+Live / 
+Historical / 
+Derived 
+--- Page 68 ---
+Page 
+What the user 
+sees Where data comes from 
+Live / 
+Historical / 
+Derived 
+Dashboard Overall security 
+state, a signal 
+rail, live event 
+stream, behavior 
+profile, ML 
+inference 
+summary, 
+monitored-
+location activity, 
+a detection 
+timeline, and 
+threat state — 
+assembled from 
+eight distinct 
+components 
+monitoringApi 
+(getMonitoringState, 
+getLiveEvents, 
+getMonitoringMetrics, 
+getMonitoredLocations) + 
+predictionApi 
+(getLatestPrediction, 
+getModelMetadata) + a 
+socketService.subscribe live feed 
+Live 
+(Socket.IO) 
+blended with 
+on-load REST 
+fetches 
+LiveMonitorin
+g 
+The raw live 
+filesystem event 
+stream and 
+signal rail 
+predictionApi.getLatestPredicti
+on + socketService.subscribe 
+Live 
+Detection On-demand 
+folder/file check 
+results, plus a 
+detection 
+timeline and 
+signal rail 
+predictionApi 
+(getLatestPrediction, 
+getPredictionDetail) + 
+reportApi.downloadReportPdf 
+Derived (a 
+specific on-
+demand run’s 
+result) 
+MLEngine Model metrics, 
+threshold, 
+feature/model-
+comparison info, 
+and the current 
+ML inference 
+reading 
+predictionApi 
+(getLatestPrediction, 
+getModelInfo, getModelMetadata) 
+Mostly 
+derived/stati
+c (model 
+metadata) 
+plus one live 
+reading 
+History Past 
+reports/incident
+s, with a signal 
+rail 
+reportApi (getReports, 
+getIncidentReport, 
+downloadReportPdf) 
+Historical 
+(from MySQL, 
+via the reports 
+table) 
+Settings Protected 
+directory, 
+monitoring 
+start/stop 
+controls, 
+monitoringApi (getSettings, 
+updateSettings, startMonitoring, 
+stopMonitoring, 
+getMonitoringState) + 
+detectionApi 
+Mostly on-
+demand 
+actions, 
+reflecting 
+backend-
+--- Page 69 ---
+Page 
+What the user 
+sees Where data comes from 
+Live / 
+Historical / 
+Derived 
+notification 
+preference 
+(updateProtectedDirectory, 
+browseLocalDirectory) 
+confirmed 
+state 
+Home Landing/entry 
+page 
+(no confirmed direct API calls in this 
+component) 
+Static 
+Login Authentication 
+form 
+authApi (JWT register/login) Action-
+triggered 
+Core React concepts, recap: components, props, state (useState), side effects 
+(useEffect), conditional rendering, and TypeScript interfaces describing expected API 
+response shapes — all used consistently across the pages above to keep the frontend in 
+sync with backend state rather than guessing at it. 
+25.19 PDF Report — How an Incident Report Is Actually Generated 
+Confirmed trace, from backend/report_generator.py (uses the reportlab library): 
+Incident (a specific prediction row in the database) 
+      ↓ 
+build_report_data(prediction_row, logs) 
+      ↓ 
+Structured report JSON  (id, title, timestamp, classification, confidence, 
+                          risk_score, risk_level, status, tone, model info, 
+                          directory, event_count, evidence, timeline) 
+      ↓ 
+generate_pdf(report_data)  (ReportLab SimpleDocTemplate, styled sections) 
+      ↓ 
+PDF byte stream returned to the user (via GET /api/reports/<id>/pdf) 
+Major PDF fields, explained: - id — formatted as RG-{prediction_id} (e.g., RG-142). - 
+title — e.g., “Ransomware Behavioral Analysis Report - RANSOMWARE_LIKE”. - when — the 
+prediction’s timestamp, formatted as UTC. - classification / confidence — the ML 
+classification and its probability. - risk_score — the Layer 4 weighted score for that 
+incident. - risk_level — a human-readable band. - status — a report-specific summary 
+label ("CRITICAL THREAT", "SUSPICIOUS", or "PASSED"). - tone — "threat", "suspicious", 
+or "low", used to style the PDF (colors/headers). - model_name / model_version — which 
+locked model produced this result. - directory — the affected/monitored directory for this 
+incident. - event_count — how many filesystem events were associated with the incident. - 
+evidence — the full JSON evidence blob (Layer 4’s breakdown), or a placeholder note if 
+none was attached. - timeline — up to the first 10 associated log entries, each with a time, 
+event type, file name, and risk score. 
+[MATERIAL CORRECTION — worth knowing] The report generator computes 
+its own risk_level independently, using different cutoffs than the Layer 4 risk 
+engine described elsewhere in this guide: build_report_data uses CRITICAL ≥ 
+--- Page 70 ---
+80, HIGH ≥ 60, MEDIUM ≥ 40, LOW < 40 — note this uses the label “MEDIUM”, 
+whereas the Layer 4 risk engine (Section 25 earlier in this guide) uses CRITICAL 
+≥ 75, HIGH ≥ 50, GUARDED ≥ 25, LOW < 25 with the label “GUARDED” instead 
+of “MEDIUM.” These are two independently-defined bucketings of the same 
+underlying risk_score number, living in two different files 
+(report_generator.py vs. risk_engine.py), and they do not currently share one 
+canonical set of band cutoffs or labels. If a viva evaluator ever cross-references a 
+PDF report’s risk label against the live dashboard’s risk label for the exact same 
+incident, they could see a mismatch at score values between 40–49 (report says 
+“MEDIUM,” live risk engine says “GUARDED”) or 60–74 (report says “HIGH,” 
+which happens to agree) or 75–79 (report says “HIGH,” risk engine says 
+“CRITICAL”). This is worth acknowledging proactively rather than being 
+caught off guard by it — a good, honest answer is: “The PDF report generator 
+currently defines its own risk-level bands independently of the live risk engine, so the 
+exact label boundaries can differ slightly between the dashboard and a generated 
+report for scores in the 40–49 or 75–79 range — unifying these into one shared 
+bucketing function would be a quick, worthwhile fix.” 
+25.20 Three Different Ways to Use RansomGuard 
+A. Continuous Protection Settings → set protected folder → Start Monitoring. 
+Runs indefinitely; Watchdog watches recursively; every 30 seconds a behavioral window 
+closes and is evaluated. 
+B. On-Demand Folder Check Detection → choose a folder → observe for a 
+configured period (default 30s, 5–300s range) → result. A single, one-shot 
+classification of whatever activity occurred during that specific observation window. 
+C. Static Single-File Inspection Detection → select a single file → hash / entropy 
+/ static indicators only. Static file inspection does NOT run the 33-feature 
+behavioral ML model — a single, motionless file cannot produce events_per_second, 
+unique_files_affected, or any of the other behavior-over-time features the Random 
+Forest was trained on. The static path instead runs the independent rule-based classifier 
+described in Section 8 earlier in this guide (SHA-256, entropy thresholds, known-extension 
+checks), and the API response explicitly includes behavioral_ml_performed: False to 
+make this distinction unambiguous rather than implied. 
+25.21 Complete Real-Life Walkthrough 
+Setup: the student protects C:\RansomGuardDemo, initially containing 20 normal .txt files, 
+then starts a script that begins renaming and modifying many of them in quick succession. 
+Second-by-second: 
+1. A file is renamed (demo_1.txt → demo_1.txt.locked) — a real OS-level filesystem 
+event occurs. 
+2. Watchdog (Layer 1) receives this instantly via the OS’s notification mechanism and 
+dispatches it to the registered event handler. 
+--- Page 71 ---
+3. The behavioral buffer (Layer 2’s currently-open BehavioralWindow) appends this 
+event, along with every other create/modify/delete/rename event that follows over 
+the next 30 seconds. 
+4. As more files are renamed/modified, feature calculation tracks counts, rates, 
+ratios, and (as file contents actually change) entropy statistics in real time within the 
+window. 
+5. At the 30-second mark, the window closes and the 33-feature vector is finalized. 
+6. Preprocessing transforms the raw 33 values into 37 processed inputs using the 
+exact fitted training artifact. 
+7. Random Forest (Layer 3, 500 trees) receives the transformed vector and outputs a 
+probability, e.g., 0.83. 
+8. Threshold comparison: 0.83 ≥ 0.69 → ML Classification = RANSOMWARE_LIKE. 
+9. Risk Engine (Layer 4) combines this with filesystem, system/VSS, and honeypot 
+evidence into a weighted 0–100 score — say 82, landing in the CRITICAL band. 
+10. Alert Engine (Layer 5) maps CRITICAL → severity CRITICAL, recommended action 
+EMERGENCY_CONTAINMENT_RECOMMENDED (recommended, never automatic). 
+11. MySQL persists the new row in predictions and a corresponding row in alerts, 
+referencing it. 
+12. Socket.IO immediately broadcasts broadcast_prediction_event and 
+broadcast_threat_alert to every connected browser tab. 
+13. The frontend (Dashboard/LiveMonitoring/Detection pages, all subscribed via 
+socketService) updates instantly — no refresh needed. 
+14. Windows notification: [per Section 25.14, honestly] not currently 
+implemented — the alert is visible on the dashboard, but no native OS toast fires, 
+even though the backend keeps working regardless of whether the browser is open. 
+15. Report: the student can later open the History page and generate a PDF for this 
+specific incident via GET /api/reports/<id>/pdf, producing the structured report 
+described in Section 25.19. 
+25.22 Presentation Script: “How to Present RansomGuard in 7 Minutes” 
+Time Section What to say 
+0:00–
+1:00 
+Problem “Signature-based antivirus can’t catch ransomware it hasn’t seen 
+before, because attackers constantly repackage malware to change 
+its file hash. RansomGuard instead watches what a system is 
+actually doing — mass file modification, renaming, rising entropy 
+— because that behavior is much harder to disguise.” 
+1:00–
+2:00 
+Architecture “The system is organized into six layers: a Watchdog observer that 
+detects filesystem changes, a behavioral window that aggregates 30 
+seconds of activity into 33 features, a locked Random Forest that 
+scores that behavior, a risk engine that combines the ML score with 
+independent system and honeypot evidence, an alert engine, and a 
+React dashboard backed by MySQL and Socket.IO.” 
+2:00– Monitoring “When I select a folder and start monitoring, Watchdog subscribes 
+--- Page 72 ---
+Time Section What to say 
+3:00 to OS-level filesystem notifications recursively across that folder — 
+it doesn’t repeatedly scan the disk. Every event gets buffered into a 
+30-second window before any decision is made.” 
+3:00–
+4:00 
+ML “After comparing Random Forest, Logistic Regression, and XGBoost 
+on a held-out validation set, I locked a 500-tree Random Forest with 
+a threshold of 0.69 — chosen via a grid search requiring at least 
+95% recall, because missing real ransomware is the costlier 
+mistake.” 
+4:00–
+5:00 
+Live Demo (Follow Section 25.23’s demo script here.) 
+5:00–
+6:00 
+Risk Engine “The ML probability is only 50% of the final risk score — the other 
+50% comes independently from raw filesystem evidence, 
+system/VSS telemetry, and honeypot activity. That’s why the system 
+can flag ‘suspicious activity’ even when the ML classification alone 
+says safe — for example, mass file renaming without actual 
+encryption.” 
+6:00–
+7:00 
+Results + 
+limitations 
+“On a genuinely held-out final test set, the locked model reached 
+about 98.45% accuracy, 100% precision, and 98% recall. But this is 
+a 359-sample academic dataset — I’m careful to present this as 
+strong evidence the approach works, not a production-scale 
+guarantee. Real limitations include a small dataset, Windows-only 
+scope, and the fact that the system currently only recommends 
+action, never acts automatically — which was a deliberate safety 
+choice.” 
+25.23 Demo Explanation — What to Say While Demonstrating 
+1. Open Dashboard — “This shows the current overall security state, pulled live from 
+the backend.” 
+2. Go to Settings — “Here I select the folder to protect.” 
+3. Select test folder — “I’ll choose a dedicated demo folder, not a real system directory 
+— the backend actually blocks monitoring of protected system roots like C:.” 
+4. Start monitoring — “This sends a POST request to the backend, which starts a real 
+Watchdog Observer.” 
+5. Show backend-confirmed monitored path — “Notice the dashboard reflects what 
+the backend confirms it’s watching, not just what I typed.” 
+6. Create/modify/rename harmless files — “I’ll simulate activity using a script that 
+only touches files in this demo folder.” 
+7. Show Live Monitoring — “You can see events arriving in real time, pushed via 
+Socket.IO — no refresh needed.” 
+8. Wait for the behavioral window — “Every 30 seconds, the system aggregates 
+whatever happened into one decision.” 
+--- Page 73 ---
+9. Show the Activity Signature — “Here are the 33 features calculated from that 
+window — counts, rates, entropy, and so on.” 
+10. Show the ML probability — “This is the Random Forest’s live output for this specific 
+window — not to be confused with the model’s overall historical accuracy.” 
+11. Explain the risk score — “This combines the ML output with independent system 
+and honeypot evidence — it’s not the same number as the raw ML probability.” 
+12. Show History — “Past incidents are persisted in MySQL and remain here even after a 
+backend restart.” 
+13. Generate a PDF — “This produces a structured incident report using ReportLab, 
+including the evidence and a timeline of events.” 
+14. Explain the results — “I’ll walk through what the risk level, alert severity, and 
+recommended action mean, and be upfront about the dataset size and current 
+limitations.” 
+25.24 Viva Cheat Sheet — Quick Revision 
+What is Watchdog? A Python library that subscribes to OS-level filesystem change 
+notifications instead of repeatedly scanning a directory — Layer 1 of the architecture. 
+What is a behavioral window? A fixed 30-second period over which raw 
+filesystem/process events are aggregated before any classification decision is made. 
+Why 30 seconds? A deliberate middle ground: long enough to give the model meaningful 
+statistical context, short enough to detect quickly; not confirmed as the output of a formal 
+tuning sweep in current project history. 
+Why 33 features? Enough behavioral coverage (file activity, rates, diversity, ratios, size, 
+entropy, extension, process/system) without excessive dimensionality on a 359-sample 
+dataset. 
+Why Random Forest? Ties Logistic Regression on validation but better captures nonlinear 
+feature interactions (e.g., entropy + modification rate together); robust to overfitting via 
+bagging and random feature subsets. 
+Why 500 trees? A large ensemble (n_estimators=500) that stabilizes the averaged 
+probability estimate on a relatively small (160-sample) training set. 
+What is entropy? A measure (0–8 bits/byte) of how random/unpredictable a file’s byte 
+distribution is; encryption pushes entropy toward 8, but so does ordinary compression — 
+entropy alone is never proof of ransomware. 
+Why threshold 0.69? Selected via a grid search on validation data, constrained to recall ≥ 
+95%, then choosing the threshold with the lowest false-positive rate among those — locked 
+before the final test set was ever touched. 
+What is a honeypot? Harmless decoy files placed in the monitored directory; any activity 
+against them is a low-noise, independently-weighted (15%) signal in the risk engine — not 
+an automatic verdict on its own. 
+--- Page 74 ---
+What is VSS? Windows Volume Shadow Copy Service — used for file recovery snapshots; 
+some ransomware tries to delete shadow copies to block recovery. VSS evidence lives 
+outside the 33 ML features, feeding only the Layer 4 risk engine. 
+What is the risk engine? Layer 4 — a weighted combination (50% ML + 20% filesystem + 
+15% system/VSS + 15% honeypot) producing a 0–100 score and a 
+LOW/GUARDED/HIGH/CRITICAL level, independent of but influenced by the raw ML 
+probability. 
+Why MySQL? A relational database well suited to structured, queryable historical records 
+(predictions, alerts, monitoring logs) that must survive backend restarts. 
+Why Socket.IO? Lets the backend push updates to the frontend instantly, instead of the 
+frontend having to repeatedly poll and either waste requests or introduce delay. 
+Why React? Component-based UI whose state model naturally fits a dashboard that must 
+re-render as live data (events, risk levels) changes. 
+Why Flask? A lightweight, unopinionated Python web framework that shares a language 
+with the ML stack, avoiding a network hop between “web server” and “ML server.” 
+What is a false positive? Benign activity incorrectly flagged as ransomware-like — costly 
+because it causes alert fatigue and erodes trust in the system. 
+What is a false negative? Ransomware-like activity that was missed — the costlier error 
+type for a detection system, since it means real, ongoing potential data loss. 
+What are the limitations? Small (359-sample) academic dataset; Windows-only scope; 
+non-destructive response only (by design); possible false positives from legitimate high-
+activity software (backups, installers, sync tools); no formal validation of the 30-second 
+window length; concept drift risk as ransomware behavior evolves. 
+Why does mass renaming not automatically mean ransomware? Because renaming 
+alone doesn’t change file contents or entropy — the ML model and risk engine both look at 
+the full behavioral picture (including entropy), not any single count, so a mass rename of 
+unencrypted files is correctly recognized as merely “suspicious,” not conclusively 
+“ransomware,” demonstrating genuine layered, multi-signal detection rather than a single 
+hardcoded threshold rule. 

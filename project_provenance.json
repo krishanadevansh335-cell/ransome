@@ -1,0 +1,11 @@
+{
+  "project": "RansomGuard AI",
+  "original_creator": "Aharnish Jha",
+  "original_architecture_and_implementation": "Aharnish Jha",
+  "origin": "Independent original project",
+  "created_for": "Academic cybersecurity / ransomware early-detection research and demonstration",
+  "future_product_development_reserved_by_original_creator": true,
+  "project_origin_id": "8e9f2a41-6c3b-4890-a517-e816d7a42cf9",
+  "provenance_version": "1.0",
+  "notice": "This metadata records the original origin and authorship of the project codebase. It is not runtime application configuration."
+}

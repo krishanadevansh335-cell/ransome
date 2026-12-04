@@ -1,0 +1,370 @@
+{
+  "files": [
+    "ml_model\\dataset\\MLRan\\README.md",
+    "ml_model\\dataset\\MLRan\\1_sample_collection_scripts\\avclass_marauder.csv",
+    "ml_model\\dataset\\MLRan\\1_sample_collection_scripts\\avclass_ransomware_family_labelling.ipynb",
+    "ml_model\\dataset\\MLRan\\1_sample_collection_scripts\\file_hash_calculator.py",
+    "ml_model\\dataset\\MLRan\\1_sample_collection_scripts\\README.md",
+    "ml_model\\dataset\\MLRan\\1_sample_collection_scripts\\software_informer_scraper.py",
+    "ml_model\\dataset\\MLRan\\1_sample_collection_scripts\\virusshare_scraper.ipynb",
+    "ml_model\\dataset\\MLRan\\1_sample_collection_scripts\\virustotal_report_download.ipynb",
+    "ml_model\\dataset\\MLRan\\2_collected_samples_metadata\\goodware_samples_description.csv",
+    "ml_model\\dataset\\MLRan\\2_collected_samples_metadata\\mlran_dataset_metadata.csv",
+    "ml_model\\dataset\\MLRan\\2_collected_samples_metadata\\ransomware_samples_families_description.csv",
+    "ml_model\\dataset\\MLRan\\2_collected_samples_metadata\\README.md",
+    "ml_model\\dataset\\MLRan\\3_cuckoo_submission_automation\\README.md",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\1_api_parser.py",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\2_registry_keys_parser.py",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\3_file_operations_parser.py",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\4_directory_operations_parser.py",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\5_strings_parser.py",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\6_network_parser.py",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\7_system_resources_parser.py",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\8_dropped_file_parser.py",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\9_signature_parser.py",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\combined_parser.ipynb",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\README.md",
+    "ml_model\\dataset\\MLRan\\5_mlran_dataset\\README.md",
+    "ml_model\\dataset\\MLRan\\6_experiments\\0_1_EDA.ipynb",
+    "ml_model\\dataset\\MLRan\\6_experiments\\0_2_Train_Test_Split_by_Type.ipynb",
+    "ml_model\\dataset\\MLRan\\6_experiments\\1a_FS_MI.ipynb",
+    "ml_model\\dataset\\MLRan\\6_experiments\\1b_FS_ChiSquare.ipynb",
+    "ml_model\\dataset\\MLRan\\6_experiments\\1c_baseline_ML.ipynb",
+    "ml_model\\dataset\\MLRan\\6_experiments\\2_Impact_FS.ipynb",
+    "ml_model\\dataset\\MLRan\\6_experiments\\3_Features_XAI.ipynb",
+    "ml_model\\dataset\\MLRan\\6_experiments\\README.md",
+    "ml_model\\dataset\\MLRan\\3_cuckoo_submission_automation\\extraction\\README.md",
+    "ml_model\\dataset\\MLRan\\3_cuckoo_submission_automation\\submit\\README.md",
+    "ml_model\\dataset\\MLRan\\3_cuckoo_submission_automation\\submit\\submit_samples_cuckoo.py",
+    "ml_model\\dataset\\MLRan\\3_cuckoo_submission_automation\\extraction\\custom\\resultextraction.py",
+    "ml_model\\dataset\\MLRan\\3_cuckoo_submission_automation\\extraction\\custom\\__init__.py",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10002.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10003.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10005.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10007.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10008.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10011.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10012.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10013.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10014.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10015.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10016.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10017.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10021.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10022.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10025.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10026.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10027.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10028.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10029.json",
+    "ml_model\\dataset\\MLRan\\4_cuckoo_parser_scripts\\json_reports\\10030.json",
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\mlran_dataset_metadata.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\MLRan_labels.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\MLRan_X_test_RFE.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\MLRan_X_train_RFE.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\RFE_selected_feature_names_dic.json",
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\type_test_sampleids.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\type_train_sampleids.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\1_baseline\\bin_class_stage1_MI_001.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\1_baseline\\bin_class_stage1_MI_01.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\2_Impact_FS\\binary_rfe_results.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\2_Impact_FS\\family_rfe_results.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\2_Impact_FS\\family_rfe_results2.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\2_Impact_FS\\rfe_balance_accuracy.pdf",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\2_Impact_FS\\rfe_balance_accuracy_new.pdf",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\2_Impact_FS\\types_rfe_results.csv",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\first_submission_date.pdf",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\first_submission_date.png",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\goodware_category.pdf",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\goodware_category.png",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\ransomware_family.pdf",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\ransomware_family.png",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\ransomware_source.pdf",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\ransomware_source.png",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\ransomware_type.pdf",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\ransomware_type.png",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\software_type.pdf",
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\EDA\\software_type.png"
+  ],
+  "csv_shapes": {
+    "ml_model\\dataset\\MLRan\\1_sample_collection_scripts\\avclass_marauder.csv": {
+      "shape": [
+        7723,
+        4
+      ],
+      "columns": [
+        "Unnamed: 0",
+        "sha256",
+        "md5",
+        "ransomware_family"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\2_collected_samples_metadata\\goodware_samples_description.csv": {
+      "shape": [
+        2550,
+        10
+      ],
+      "columns": [
+        "sample_id",
+        "filename",
+        "md5",
+        "title",
+        "description",
+        "type",
+        "href",
+        "size",
+        "download_link",
+        "last_checked"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\2_collected_samples_metadata\\mlran_dataset_metadata.csv": {
+      "shape": [
+        4880,
+        19
+      ],
+      "columns": [
+        "sample_id",
+        "sha256",
+        "sample_type",
+        "ransomware_family",
+        "family_label",
+        "ransomware_type",
+        "type_label",
+        "sha1",
+        "md5",
+        "extension"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\2_collected_samples_metadata\\ransomware_samples_families_description.csv": {
+      "shape": [
+        64,
+        7
+      ],
+      "columns": [
+        "family",
+        "type",
+        "year",
+        "description",
+        "family_label",
+        "type_label",
+        "links"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\mlran_dataset_metadata.csv": {
+      "shape": [
+        4880,
+        19
+      ],
+      "columns": [
+        "sample_id",
+        "sha256",
+        "sample_type",
+        "ransomware_family",
+        "family_label",
+        "ransomware_type",
+        "type_label",
+        "sha1",
+        "md5",
+        "extension"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\MLRan_labels.csv": {
+      "shape": [
+        4880,
+        4
+      ],
+      "columns": [
+        "sample_id",
+        "sample_type",
+        "family_label",
+        "type_label"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\MLRan_X_test_RFE.csv": {
+      "shape": [
+        975,
+        487
+      ],
+      "columns": [
+        "sample_id",
+        "sample_type",
+        "family_label",
+        "type_label",
+        "5",
+        "8",
+        "18",
+        "32",
+        "33",
+        "34"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\MLRan_X_train_RFE.csv": {
+      "shape": [
+        3905,
+        487
+      ],
+      "columns": [
+        "sample_id",
+        "sample_type",
+        "family_label",
+        "type_label",
+        "5",
+        "8",
+        "18",
+        "32",
+        "33",
+        "34"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\type_test_sampleids.csv": {
+      "shape": [
+        975,
+        1
+      ],
+      "columns": [
+        "sample_id"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\FS_MLRan_Datasets\\type_train_sampleids.csv": {
+      "shape": [
+        3905,
+        1
+      ],
+      "columns": [
+        "sample_id"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\1_baseline\\bin_class_stage1_MI_001.csv": {
+      "shape": [
+        5,
+        9
+      ],
+      "columns": [
+        "Model",
+        "Accuracy",
+        "Balanced Accuracy",
+        "Precision",
+        "Recall",
+        "F1-Score",
+        "ROC-AUC",
+        "Training Time (s)",
+        "Best Hyperparameters"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\1_baseline\\bin_class_stage1_MI_01.csv": {
+      "shape": [
+        5,
+        9
+      ],
+      "columns": [
+        "Model",
+        "Accuracy",
+        "Balanced Accuracy",
+        "Precision",
+        "Recall",
+        "F1-Score",
+        "ROC-AUC",
+        "Training Time (s)",
+        "Best Hyperparameters"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\2_Impact_FS\\binary_rfe_results.csv": {
+      "shape": [
+        5,
+        9
+      ],
+      "columns": [
+        "Model",
+        "Accuracy",
+        "Balanced Accuracy",
+        "Precision",
+        "Recall",
+        "F1-Score",
+        "ROC-AUC",
+        "Training Time (s)",
+        "Best Hyperparameters"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\2_Impact_FS\\family_rfe_results.csv": {
+      "shape": [
+        4,
+        10
+      ],
+      "columns": [
+        "Model",
+        "Accuracy",
+        "Balanced Accuracy",
+        "Precision",
+        "Recall",
+        "F1-Score",
+        "ROC-AUC",
+        "Training Time (s)",
+        "Best Hyperparameters",
+        "Label Mapping"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\2_Impact_FS\\family_rfe_results2.csv": {
+      "shape": [
+        1,
+        10
+      ],
+      "columns": [
+        "Model",
+        "Accuracy",
+        "Balanced Accuracy",
+        "Precision",
+        "Recall",
+        "F1-Score",
+        "ROC-AUC",
+        "Training Time (s)",
+        "Best Hyperparameters",
+        "Label Mapping"
+      ]
+    },
+    "ml_model\\dataset\\MLRan\\6_experiments\\outputs\\2_Impact_FS\\types_rfe_results.csv": {
+      "shape": [
+        5,
+        10
+      ],
+      "columns": [
+        "Model",
+        "Accuracy",
+        "Balanced Accuracy",
+        "Precision",
+        "Recall",
+        "F1-Score",
+        "ROC-AUC",
+        "Training Time (s)",
+        "Best Hyperparameters",
+        "Label Mapping"
+      ]
+    }
+  },
+  "scripts": {
+    "ml_model/train_model.py": {
+      "length": 13185,
+      "mentions_mlran": true,
+      "mentions_3897": false,
+      "mentions_483": true,
+      "mentions_9682": false
+    },
+    "ml_model/evaluate_model.py": {
+      "length": 19544,
+      "mentions_mlran": true,
+      "mentions_3897": false,
+      "mentions_483": true,
+      "mentions_9682": false
+    },
+    "ml_model/preprocess.py": {
+      "length": 7794,
+      "mentions_mlran": true,
+      "mentions_3897": false,
+      "mentions_483": false,
+      "mentions_9682": false
+    },
+    "ml_model/models/mlran_random_forest.joblib": {
+      "exists": true,
+      "size": 11941001
+    }
+  }
+}

@@ -1,0 +1,119 @@
+RANSOMGUARD CLEANUP SNAPSHOT (BEFORE)
+Total Workspace Size: 1641.53 MB (124813 files)
+
+PLANNED CLEANUP ITEMS:
+STATUS           | PATH                                                                   | REASON
+------------------------------------------------------------------------------------------------------------------------
+SAFE_TO_DELETE   | backend\__pycache__                                                    | Python bytecode cache directory
+SAFE_TO_DELETE   | backend\routes\__pycache__                                             | Python bytecode cache directory
+SAFE_TO_DELETE   | backend\routes\__pycache__\auth_routes.cpython-312.pyc                 | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\routes\__pycache__\demo_routes.cpython-312.pyc                 | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\routes\__pycache__\detection_routes.cpython-312.pyc            | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\routes\__pycache__\monitor_routes.cpython-312.pyc              | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\routes\__pycache__\prediction_routes.cpython-312.pyc           | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\routes\__pycache__\report_routes.cpython-312.pyc               | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\routes\__pycache__\__init__.cpython-312.pyc                    | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\app.cpython-312.pyc                                | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\database.cpython-312.pyc                           | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\demo_data.cpython-312.pyc                          | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\detection_service.cpython-312.pyc                  | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\feature_extraction.cpython-312.pyc                 | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\model_metadata.cpython-312.pyc                     | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\monitor.cpython-312.pyc                            | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\predict.cpython-312.pyc                            | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\report_generator.cpython-312.pyc                   | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\socket_events.cpython-312.pyc                      | Python compiled bytecode file
+SAFE_TO_DELETE   | backend\__pycache__\__init__.cpython-312.pyc                           | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__                                                   | Python bytecode cache directory
+SAFE_TO_DELETE   | ml_model\dataset\MLRan\3_cuckoo_submission_automation\extraction\custom\resultextraction.pyc | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\dataset\MLRan\3_cuckoo_submission_automation\extraction\custom\__init__.pyc | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\feature_extraction\__pycache__                                | Python bytecode cache directory
+SAFE_TO_DELETE   | ml_model\feature_extraction\__pycache__\entropy.cpython-312.pyc        | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\feature_extraction\__pycache__\feature_extractor.cpython-312.pyc | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\feature_extraction\__pycache__\feature_schema.cpython-312.pyc | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\feature_extraction\__pycache__\file_features.cpython-312.pyc  | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\feature_extraction\__pycache__\process_features.cpython-312.pyc | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\feature_extraction\__pycache__\__init__.cpython-312.pyc       | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\monitoring\__pycache__                                        | Python bytecode cache directory
+SAFE_TO_DELETE   | ml_model\monitoring\__pycache__\behavioral_window.cpython-312.pyc      | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\monitoring\__pycache__\feature_storage.cpython-312.pyc        | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\monitoring\__pycache__\honeypot.cpython-312.pyc               | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\monitoring\__pycache__\layer2_storage.cpython-312.pyc         | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\monitoring\__pycache__\system_activity_monitor.cpython-312.pyc | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\monitoring\__pycache__\telemetry_storage.cpython-312.pyc      | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\monitoring\__pycache__\unified_telemetry.cpython-312.pyc      | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\monitoring\__pycache__\watchdog_monitor.cpython-312.pyc       | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\monitoring\__pycache__\__init__.cpython-312.pyc               | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\tests\__pycache__                                             | Python bytecode cache directory
+SAFE_TO_DELETE   | ml_model\tests\__pycache__\test_6c_live.cpython-312-pytest-8.3.3.pyc   | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\tests\__pycache__\test_6c_live.cpython-312.pyc                | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\tests\__pycache__\test_layer2.cpython-312-pytest-8.3.3.pyc    | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\tests\__pycache__\test_layer2.cpython-312.pyc                 | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\tests\__pycache__\test_layer2_live.cpython-312-pytest-8.3.3.pyc | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\tests\__pycache__\test_layer2_live.cpython-312.pyc            | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\tests\__pycache__\__init__.cpython-312.pyc                    | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\alert_engine.cpython-312.pyc                      | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\compare_layer3_thresholds.cpython-312.pyc         | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\evaluate_layer3_final.cpython-312.pyc             | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\generate_layer2_dataset.cpython-312.pyc           | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\lock_layer3_model.cpython-312.pyc                 | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\optimize_layer3_threshold.cpython-312.pyc         | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\predict.cpython-312.pyc                           | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\predict_test.cpython-312-pytest-8.3.3.pyc         | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\prepare_layer2_dataset.cpython-312.pyc            | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\preprocess_layer3.cpython-312.pyc                 | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\risk_engine.cpython-312.pyc                       | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\test_predict_real_vectors.cpython-312-pytest-8.3.3.pyc | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\test_predict_real_vectors.cpython-312.pyc         | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\train_layer3.cpython-312.pyc                      | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\validate_layer2_dataset.cpython-312.pyc           | Python compiled bytecode file
+SAFE_TO_DELETE   | ml_model\__pycache__\__init__.cpython-312.pyc                          | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__                                                      | Python bytecode cache directory
+SAFE_TO_DELETE   | tests\__pycache__\audit_ml_compatibility.cpython-312.pyc               | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_api.cpython-312-pytest-8.3.3.pyc                | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_auth.cpython-312-pytest-8.3.3.pyc               | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_crud_regressions.cpython-312-pytest-8.3.3.pyc   | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_database.cpython-312-pytest-8.3.3.pyc           | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_demo_api.cpython-312-pytest-8.3.3.pyc           | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_demo_routes.cpython-312-pytest-8.3.3.pyc        | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_features.cpython-312-pytest-8.3.3.pyc           | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_full_integration.cpython-312-pytest-8.3.3.pyc   | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_micro_probe.cpython-312-pytest-8.3.3.pyc        | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_monitor.cpython-312-pytest-8.3.3.pyc            | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_monitor.cpython-312.pyc                         | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_prediction.cpython-312-pytest-8.3.3.pyc         | Python compiled bytecode file
+SAFE_TO_DELETE   | tests\__pycache__\test_rename_e2e_verification.cpython-312-pytest-8.3.3.pyc | Python compiled bytecode file
+SAFE_TO_DELETE   | monitoring\audit_folder_a                                              | Disposable audit runtime folder
+SAFE_TO_DELETE   | monitoring\test_folder\aharnish_test.txt                               | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\batch3_1.txt                                    | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\batch3_2.txt                                    | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\batch3_3.txt                                    | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\batch3_4.txt                                    | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\batch3_5.txt                                    | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\batch3_6.txt                                    | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\bilbo.txt                                       | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\frodo.txt                                       | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\nunni_test.txt                                  | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\OLD_FOLDER_PROBE_999.txt                        | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\renamed_1.txt                                   | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\renamed_2.txt                                   | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\test_10.txt                                     | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\test_3.txt                                      | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\test_4.txt                                      | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\test_5.txt                                      | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\test_6.txt                                      | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\test_7.txt                                      | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\test_8.txt                                      | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\test_folder\test_9.txt                                      | Disposable test file in monitoring/test_folder/
+SAFE_TO_DELETE   | monitoring\logs\feature_vectors\layer2_features.csv                    | Old runtime monitoring telemetry log file
+SAFE_TO_DELETE   | monitoring\logs\feature_vectors\layer2_features.jsonl                  | Old runtime monitoring telemetry log file
+SAFE_TO_DELETE   | monitoring\logs\unified_telemetry\unified_telemetry.jsonl              | Old runtime monitoring telemetry log file
+SAFE_TO_DELETE   | .pytest_cache                                                          | Build/test cache directory
+SAFE_TO_DELETE   | frontend\dist                                                          | Frontend build/test cache directory
+SAFE_TO_DELETE   | ml_model\dataset\MLRan\6_experiments\.DS_Store                         | OS metadata junk file
+SAFE_TO_DELETE   | tests\audit_ml_compatibility.py                                        | One-off audit/provenance generator script created for diagnostic audit
+SAFE_TO_DELETE   | tests\collect_audit_details.py                                         | One-off audit/provenance generator script created for diagnostic audit
+SAFE_TO_DELETE   | tests\test_model_behavior_audit.py                                     | One-off audit/provenance generator script created for diagnostic audit
+SAFE_TO_DELETE   | tests\run_behavior_audit.py                                            | One-off audit/provenance generator script created for diagnostic audit
+SAFE_TO_DELETE   | tests\generate_provenance.py                                           | One-off audit/provenance generator script created for diagnostic audit
+SAFE_TO_DELETE   | tests\test_incident_107_report.pdf                                     | Temporary test PDF artifact generated in tests/

@@ -1,0 +1,19 @@
+=================================================================
+RANSOMGUARD AI - CLIENT ENVIRONMENT SETUP REPORT
+Date: 2026-08-25 17:12:26
+Project Root: C:\Users\aharnish\Downloads\ransomware-detection
+=================================================================
+
+Python: py -3.12
+Virtual Environment: C:\Users\aharnish\Downloads\ransomware-detection\.venv\Scripts\python.exe
+Node.js: v22.12.0
+pnpm: 10.33.0
+MySQL Service: MySQL80 (Running)
+ML Model: RandomForestClassifier (1.0.0)
+Threshold: 0.69
+Feature Count: 33
+Frontend Dependencies: Verified (0 TypeScript errors)
+Default Demo Watch Folder: C:\Users\aharnish\Documents\RansomGuard_Test
+
+SETUP STATUS: SUCCESS / READY
+=================================================================

@@ -1,0 +1,74 @@
+{
+  "joblib_model_sklearn_version": "attribute _sklearn_version not present",
+  "layer3_metadata_content": {
+    "artifact_name": "Layer 3 Ransomware Detector",
+    "artifact_version": "1.0.0",
+    "status": "LOCKED",
+    "locked_at": "2026-08-16T20:42:28.556499+00:00",
+    "model": {
+      "type": "RandomForestClassifier",
+      "artifact": "C:\\Users\\aharnish\\Downloads\\ransomware-detection\\ml_model\\models\\layer3_model.joblib",
+      "source_artifact": "C:\\Users\\aharnish\\Downloads\\ransomware-detection\\ml_model\\models\\layer3_baseline_model.joblib"
+    },
+    "decision": {
+      "threshold": 0.69,
+      "positive_class": 1,
+      "positive_class_name": "RANSOMWARE_LIKE",
+      "negative_class": 0,
+      "negative_class_name": "BENIGN"
+    },
+    "runtime_input": {
+      "feature_count": 33,
+      "schema": "ml_model.feature_extraction.feature_schema.FEATURE_NAMES",
+      "categorical_feature": "most_common_extension"
+    },
+    "preprocessing": {
+      "artifact": "C:\\Users\\aharnish\\Downloads\\ransomware-detection\\ml_model\\processed\\layer3_prepared\\preprocessing_pipeline.joblib",
+      "fitted_on": "training_data_only",
+      "numeric": [
+        "median_imputation",
+        "zero_variance_removal",
+        "standard_scaling"
+      ],
+      "categorical": [
+        "most_frequent_imputation",
+        "one_hot_encoding",
+        "handle_unknown_ignore"
+      ]
+    },
+    "development_dataset": {
+      "total_samples": 359,
+      "training_samples": 160,
+      "validation_samples": 70,
+      "final_test_samples": 129,
+      "sources": [
+        "internal_controlled",
+        "cashcat_inspired",
+        "ransomsim3_inspired"
+      ]
+    },
+    "final_test_performance": {
+      "accuracy": 0.9844961240310077,
+      "balanced_accuracy": 0.9898989898989898,
+      "precision": 1.0,
+      "recall": 0.9797979797979798,
+      "f1": 0.9897959183673469,
+      "specificity": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.020202020202020204,
+      "roc_auc": 1.0
+    },
+    "final_confusion_matrix": {
+      "true_negatives": 30,
+      "false_positives": 0,
+      "false_negatives": 2,
+      "true_positives": 97
+    },
+    "test_integrity": {
+      "used_for_training": false,
+      "used_for_threshold_tuning": false
+    },
+    "deployment_note": "This model is the locked Layer 3 development artifact. Do not retrain, retune the threshold, or modify the preprocessing pipeline without creating a new model version and repeating the validation/test protocol."
+  },
+  "mysql_version": "8.0.42"
+}

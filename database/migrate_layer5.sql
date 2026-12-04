@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS alerts (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    alert_id VARCHAR(64) NOT NULL UNIQUE,
+    prediction_id BIGINT NULL,
+    severity VARCHAR(32) NOT NULL DEFAULT 'INFO',
+    risk_level VARCHAR(32) NOT NULL DEFAULT 'LOW',
+    risk_score INT NOT NULL DEFAULT 0,
+    decision VARCHAR(64) NOT NULL DEFAULT 'NO_RANSOMWARE_DECISION',
+    title VARCHAR(255) NOT NULL,
+    message TEXT NOT NULL,
+    recommended_action VARCHAR(100) NOT NULL DEFAULT 'RECORD',
+    response_json JSON NULL,
+    reasons_json JSON NULL,
+    acknowledged BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_alerts_prediction_id (prediction_id),
+    INDEX idx_alerts_severity (severity),
+    INDEX idx_alerts_risk_level (risk_level),
+    INDEX idx_alerts_created_at (created_at),
+    CONSTRAINT fk_alerts_prediction FOREIGN KEY (prediction_id) REFERENCES predictions(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

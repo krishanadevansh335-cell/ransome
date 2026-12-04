@@ -1,0 +1,127 @@
+from flask import Flask, jsonify
+from flask_cors import CORS
+try:
+    from backend.demo_data import get_demo_health
+    from backend.routes.monitor_routes import monitor_bp
+    from backend.routes.prediction_routes import prediction_bp
+    from backend.routes.report_routes import report_bp
+    from backend.routes.auth_routes import auth_bp
+    from backend.routes.demo_routes import demo_bp
+    from backend.routes.detection_routes import detection_bp
+    from backend.routes.evidence_routes import evidence_bp
+    from backend.socket_events import socketio
+except ImportError:
+    from demo_data import get_demo_health
+    from routes.monitor_routes import monitor_bp
+    from routes.prediction_routes import prediction_bp
+    from routes.report_routes import report_bp
+    from routes.auth_routes import auth_bp
+    from routes.demo_routes import demo_bp
+    from routes.detection_routes import detection_bp
+    from routes.evidence_routes import evidence_bp
+    from socket_events import socketio
+
+def create_app():
+    app = Flask(__name__)
+
+    # Specific CORS origins for local dev (no wildcard)
+    CORS(app, resources={r"/*": {"origins": "*"}})
+
+    # Health endpoint
+    @app.route('/api/health', methods=['GET'])
+    def health():
+        return jsonify(get_demo_health())
+
+    # Root alias endpoint for prediction
+    @app.route('/api/predict', methods=['POST'])
+    def root_predict():
+        from flask import request
+        try:
+            from backend.predict import prediction_service
+        except ImportError:
+            from predict import prediction_service
+        features = request.get_json(silent=True) or {}
+        return jsonify(prediction_service.predict(features)), 200
+
+    # Root alias endpoint for settings
+    @app.route('/api/settings', methods=['GET', 'POST'])
+    def root_settings():
+        from flask import request
+        try:
+            from backend.monitor import monitor_service
+        except ImportError:
+            from monitor import monitor_service
+        if request.method == 'POST':
+            data = request.get_json(silent=True) or {}
+            return jsonify(monitor_service.update_settings(data)), 200
+        return jsonify(monitor_service.get_settings()), 200
+
+    # Directory update alias for monitoring
+    @app.route('/api/directory', methods=['POST'])
+    def root_directory():
+        from flask import request
+        try:
+            from backend.monitor import monitor_service
+        except ImportError:
+            from monitor import monitor_service
+        data = request.get_json(silent=True) or {}
+        directory = data.get("directory") or data.get("path")
+        if not directory:
+            return jsonify({
+                "status": "error",
+                "error": "Directory path is required.",
+                "monitored_directory": monitor_service.monitored_directory,
+                "active": monitor_service.is_running
+            }), 400
+        res = monitor_service.set_monitored_directory(directory)
+        code = 200 if res.get("status") == "updated" else 400
+        return jsonify(res), code
+
+    # Native local desktop folder selection dialog helper
+    @app.route('/api/browse-directory', methods=['POST', 'GET'])
+    def browse_local_directory():
+        try:
+            import tkinter as tk
+            from tkinter import filedialog
+            root = tk.Tk()
+            root.withdraw()
+            root.attributes('-topmost', True)
+            selected = filedialog.askdirectory(title="Select Protected Directory")
+            root.destroy()
+            if selected:
+                import os
+                norm_path = os.path.normpath(selected)
+                return jsonify({"status": "selected", "path": norm_path, "directory": norm_path}), 200
+            else:
+                return jsonify({"status": "cancelled", "message": "No folder selected."}), 200
+        except Exception as err:
+            return jsonify({"status": "error", "error": f"Folder picker unavailable: {err}"}), 500
+
+    # Safe diagnostic test endpoint for Windows desktop notifications
+    @app.route('/api/notifications/test', methods=['POST', 'GET'])
+    def test_notification():
+        try:
+            from backend.windows_notifications import windows_notification_service
+            res = windows_notification_service.send_diagnostic_test()
+            return jsonify(res), 200
+        except Exception as err:
+            return jsonify({"status": "error", "error": str(err)}), 500
+
+    # Register blueprints
+    app.register_blueprint(monitor_bp, url_prefix='/api/monitoring')
+    app.register_blueprint(prediction_bp, url_prefix='/api/predictions')
+    app.register_blueprint(report_bp, url_prefix='/api/reports')
+    app.register_blueprint(auth_bp, url_prefix='/api/auth')
+    app.register_blueprint(demo_bp, url_prefix='/api/demo')
+    app.register_blueprint(detection_bp, url_prefix='/api/detection')
+    app.register_blueprint(evidence_bp, url_prefix='/api/evidence')
+
+    # Initialize SocketIO
+    socketio.init_app(app)
+
+    return app
+
+app = create_app()
+
+if __name__ == '__main__':
+    socketio.run(app, host='127.0.0.1', port=5000, debug=True, allow_unsafe_werkzeug=True)

@@ -1,0 +1,48 @@
+================================================================================
+RANSOMGUARD AI — CLIENT START GUIDE
+================================================================================
+
+FIRST TIME ON THIS LAPTOP:
+--------------------------------------------------------------------------------
+1. Copy the "ransomware-detection" folder to your local disk (e.g. C:\ or Documents).
+2. Right-click SETUP_RANSOMGUARD.bat and select "Run as administrator" (or double-click).
+3. The setup script will automatically:
+   - Configure Python 3.12 (.venv) and install all backend/ML dependencies.
+   - Configure Node.js, pnpm, and install frontend packages.
+   - Detect and start MySQL Server and create database tables.
+   - Create a safe client demonstration folder (Documents\RansomGuard_Test).
+   - Validate ML models and feature schema integrity.
+4. When you see "SETUP COMPLETED SUCCESSFULLY", proceed to daily usage below.
+
+
+EVERY DAY (ONE-CLICK LAUNCH):
+--------------------------------------------------------------------------------
+1. Double-click START_RANSOMGUARD.bat.
+2. The launcher will automatically start:
+   - Backend API & Socket.IO server on http://127.0.0.1:5000
+   - Frontend Dashboard on http://localhost:5173
+   - Your default web browser will open automatically.
+
+
+TO STOP THE APPLICATION:
+--------------------------------------------------------------------------------
+1. Double-click STOP_RANSOMGUARD.bat.
+2. This cleanly stops only the RansomGuard backend and frontend processes.
+
+
+IF SOMETHING FAILS / SYSTEM HEALTH CHECK:
+--------------------------------------------------------------------------------
+1. Double-click VERIFY_RANSOMGUARD.bat to run a complete diagnostic scan.
+2. Detailed startup logs are stored in: runtime_logs\
+
+
+DEMONSTRATION & USAGE:
+--------------------------------------------------------------------------------
+1. In the web dashboard, open Settings (folder icon in top navigation).
+2. Browse to or enter any folder you want to protect (e.g. Documents\RansomGuard_Test).
+3. Toggle "Enable Live Watchdog Monitoring" to ON.
+4. Go to Live Monitoring (02 / MONITOR) to see real-time filesystem telemetry.
+5. Go to Threat Investigation (04 / DETECTION) for multi-layer ML verdicts,
+   forensic risk breakdowns, and dynamic PDF security incident reports.
+
+================================================================================

@@ -1,0 +1,1911 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\aharnish> cd downloads
+PS C:\Users\aharnish\downloads> cd ransomware-detection
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.preprocess_layer3
+======================================================================
+LAYER 3 — PREPROCESSING
+======================================================================
+
+[1] Loading prepared Layer-2 datasets...
+✓ Train shape: (80, 33)
+✓ Validation shape: (40, 33)
+✓ Test shape: (60, 33)
+✓ All datasets contain exactly 33 canonical features.
+
+[2] Validating feature data types...
+✓ Numeric features are numeric.
+✓ Categorical feature detected: most_common_extension
+
+[3] Checking zero-variance features using TRAINING DATA ONLY...
+⚠ Constant numeric features found in training data:
+  - files_renamed
+  - renames_per_second
+  - rename_to_creation_ratio
+  - sleeping_process_count
+
+[4] Building preprocessing pipeline...
+✓ Numeric pipeline:
+    median imputation
+    zero-variance removal
+    standardization
+✓ Categorical pipeline:
+    most-frequent imputation
+    one-hot encoding
+    unknown categories ignored
+
+[5] Fitting preprocessing pipeline on TRAINING DATA ONLY...
+✓ Preprocessor fitted on X_train only.
+
+[6] Transforming train/validation/test...
+
+[7] Processed matrix dimensions...
+Train      : (80, 34)
+Validation : (40, 34)
+Test       : (60, 34)
+✓ All processed datasets have identical feature dimensions.
+
+[8] Checking processed values...
+✓ All processed values are finite.
+
+[9] Saving processed matrices...
+✓ Processed matrices saved.
+
+[10] Saving processed feature names...
+✓ Saved 34 processed feature names.
+
+[11] Saving fitted preprocessing pipeline...
+✓ Pipeline saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_prepared\preprocessing_pipeline.joblib
+
+[12] Saving preprocessing metadata...
+✓ Metadata saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_prepared\preprocessing_metadata.json
+
+======================================================================
+LAYER 3 PREPROCESSING COMPLETE
+======================================================================
+
+Raw features       : 33
+Processed features : 34
+Train rows         : 80
+Validation rows    : 40
+Test rows          : 60
+
+✓ Preprocessor fitted only on TRAIN.
+✓ Validation transformed with TRAIN-fitted preprocessor.
+✓ Test transformed with TRAIN-fitted preprocessor.
+✓ most_common_extension encoded.
+✓ Zero-variance numeric features handled.
+✓ Processed feature names saved.
+✓ Preprocessing pipeline saved.
+✓ Preprocessing metadata saved.
+
+Ready for Layer 3 model training.
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.train_layer3
+======================================================================
+LAYER 3 — MODEL TRAINING
+======================================================================
+
+[1] Loading preprocessed datasets...
+✓ X_train      : (80, 34)
+✓ X_validation : (40, 34)
+✓ X_test       : (60, 34)
+✓ Training labels: {0: 50, 1: 30}
+✓ Validation labels: {0: 10, 1: 30}
+✓ Test labels: {0: 20, 1: 40}
+
+[2] Checking training-data limitations...
+✓ No constant processed features.
+
+IMPORTANT:
+This is the BASELINE model-training run.
+The earlier preprocessing step removed rename-related raw features because they were constant in the current training split.
+Do not treat this run as the final production model.
+
+[3] Building candidate models...
+✓ random_forest
+✓ logistic_regression
+
+⚠ XGBoost is not installed.
+XGBoost will be skipped.
+
+[4] Training candidate models...
+
+Training: random_forest
+✓ Training complete (896.12 ms)
+
+Training: logistic_regression
+✓ Training complete (19.52 ms)
+
+[5] Evaluating models on VALIDATION SET...
+
+--- random_forest ---
+Threshold          : 0.50
+Accuracy           : 60.00%
+Balanced Accuracy  : 53.33%
+Precision          : 76.92%
+Recall             : 66.67%
+F1                 : 71.43%
+Specificity        : 40.00%
+False Positive Rate: 60.00%
+False Negative Rate: 33.33%
+ROC-AUC            : 0.7200
+
+Confusion Matrix:
+  TN=4 FP=6
+  FN=10 TP=20
+
+--- logistic_regression ---
+Threshold          : 0.50
+Accuracy           : 92.50%
+Balanced Accuracy  : 88.33%
+Precision          : 93.55%
+Recall             : 96.67%
+F1                 : 95.08%
+Specificity        : 80.00%
+False Positive Rate: 20.00%
+False Negative Rate: 3.33%
+ROC-AUC            : 0.9933
+
+Confusion Matrix:
+  TN=8 FP=2
+  FN=1 TP=29
+
+======================================================================
+VALIDATION MODEL COMPARISON
+======================================================================
+              model  accuracy  balanced_accuracy  precision  recall     f1  specificity  false_positive_rate  false_negative_rate  roc_auctraining_ms
+      random_forest    0.6000             0.5333     0.7692  0.6667 0.7143       0.4000               0.6000               0.3333   0.7200   896.1217
+logistic_regression    0.9250             0.8833     0.9355  0.9667 0.9508       0.8000               0.2000               0.0333   0.9933    19.5207
+
+✓ Saved comparison:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_training\validation_model_comparison.csv
+
+======================================================================
+BASELINE MODEL SELECTION
+======================================================================
+Selected baseline: logistic_regression
+Validation F1: 95.08%
+Validation FPR: 20.00%
+Validation Recall: 96.67%
+
+This is NOT the final model-selection decision.
+Probability-threshold optimization and the corrected training split are still required.
+
+✓ Baseline model saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\models\layer3_baseline_model.joblib
+✓ Training metadata saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_training\baseline_training_metadata.json
+
+======================================================================
+LAYER 3 BASELINE MODEL TRAINING COMPLETE
+======================================================================
+
+Next required work:
+1. Inspect validation comparison.
+2. Fix the training split so rename behavior is learnable.
+3. Re-run preprocessing.
+4. Retrain candidate models.
+5. Optimize ransomware probability threshold.
+6. Only then evaluate the final test set.
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.prepare_layer2_dataset
+======================================================================
+LAYER 2 SOURCE-AWARE DATASET PREPARATION
+======================================================================
+Input dataset: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\X_train_33.csv
+Input shape: (359, 37)
+✓ Raw dataset schema matches the 37-column source-aware schema.
+✓ Exactly 33 Layer-2 runtime features present.
+✓ Labels contain only 0 and 1.
+✓ Sample IDs are unique.
+✓ Source provenance is present.
+
+Source distribution:
+source
+internal_controlled    195
+ransomsim3_inspired     84
+cashcat_inspired        80
+✓ All scenarios are assigned to exactly one split.
+✓ No scenario appears in more than one split.
+✓ Scenario-aware split assigned.
+
+SOURCE × SPLIT
+  test | internal_controlled: 45
+  test | ransomsim3_inspired: 84
+  train | cashcat_inspired: 40
+  train | internal_controlled: 120
+  validation | cashcat_inspired: 40
+  validation | internal_controlled: 30
+
+========== TRAIN ==========
+Rows: 160
+
+Labels:
+label
+0    75
+1    85
+
+Sources:
+source
+internal_controlled    120
+cashcat_inspired        40
+
+Scenarios:
+scenario_name
+cashcat_rename_light           40
+normal_document_editing        15
+software_development           15
+routine_cleanup                15
+file_extraction                15
+archive_creation               15
+mass_entropy_transformation    15
+destructive_wipe               15
+burst_creation                 15
+
+========== VALIDATION ==========
+Rows: 70
+
+Labels:
+label
+0    15
+1    55
+
+Sources:
+source
+cashcat_inspired       40
+internal_controlled    30
+
+Scenarios:
+scenario_name
+cashcat_rename_heavy        40
+bulk_file_copy              15
+mixed_modification_burst    15
+
+========== TEST ==========
+Rows: 129
+
+Labels:
+label
+0    30
+1    99
+
+Sources:
+source
+ransomsim3_inspired    84
+internal_controlled    45
+
+Scenarios:
+scenario_name
+ransomsim_transform_delete     28
+ransomsim_file_transform       28
+ransomsim_ransom_note_burst    28
+idle_baseline                  15
+normal_file_organization       15
+mass_extension_rename          15
+
+TRAINING FEATURE VARIANCE CHECK
+This check is performed BEFORE Layer 3 preprocessing.
+  files_renamed: 31 unique training values
+  renames_per_second: 31 unique training values
+  rename_to_creation_ratio: 2 unique training values
+✓ Rename-related features have training variance.
+⚠ sleeping_process_count remains constant in training.
+
+✓ Train/validation/test feature order matches FEATURE_NAMES.
+
+======================================================================
+CORRECTED DATASET PREPARATION COMPLETE
+======================================================================
+
+Total rows       : 359
+Training rows    : 160
+Validation rows  : 70
+Test rows        : 129
+
+Train labels:
+label
+0    75
+1    85
+
+Validation labels:
+label
+0    15
+1    55
+
+Test labels:
+label
+0    30
+1    99
+
+Outputs:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer2_prepared\train_metadata.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer2_prepared\validation_metadata.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer2_prepared\test_metadata.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer2_prepared\X_train_33.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer2_prepared\y_train_33.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer2_prepared\X_validation_33.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer2_prepared\y_validation_33.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer2_prepared\X_test_33.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer2_prepared\y_test_33.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer2_prepared\split_manifest.json
+
+✓ Scenario leakage prevented.
+✓ Source provenance preserved.
+✓ Rename behavior is represented in training.
+✓ Exactly 33 runtime features retained.
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -c "import pandas as pd; from pathlib import Path; p=Path('ml_model/processed/layer2_prepared'); print('Train:', pd.read_csv(p/'X_train_33.csv').shape); print('Validation:', pd.read_csv(p/'X_validation_33.csv').shape); print('Test:', pd.read_csv(p/'X_test_33.csv').shape); print('\nTrain labels:'); print(pd.read_csv(p/'y_train_33.csv')['label'].value_counts().sort_index()); print('\nValidation labels:'); print(pd.read_csv(p/'y_validation_33.csv')['label'].value_counts().sort_index()); print('\nTest labels:'); print(pd.read_csv(p/'y_test_33.csv')['label'].value_counts().sort_index())"
+Train: (160, 33)
+Validation: (70, 33)
+Test: (129, 33)
+
+Train labels:
+label
+0    75
+1    85
+Name: count, dtype: int64
+
+Validation labels:
+label
+0    15
+1    55
+Name: count, dtype: int64
+
+Test labels:
+label
+0    30
+1    99
+Name: count, dtype: int64
+PS C:\Users\aharnish\downloads\ransomware-detection> python -c "import pandas as pd; p='ml_model/processed/layer2_prepared/X_train_33.csv';df=pd.read_csv(p); print(df[['files_renamed','renames_per_second','rename_to_creation_ratio']].describe().to_string()); print('\nUnique values:'); print(df[['files_renamed','renames_per_second','rename_to_creation_ratio']].nunique().to_string())"
+       files_renamed  renames_per_second  rename_to_creation_ratio
+count     160.000000          160.000000                160.000000
+mean       13.812500            0.460417                  0.250000
+std        25.283098            0.842770                  0.434372
+min         0.000000            0.000000                  0.000000
+25%         0.000000            0.000000                  0.000000
+50%         0.000000            0.000000                  0.000000
+75%         6.750000            0.225000                  0.250000
+max        79.000000            2.633333                  1.000000
+
+Unique values:
+files_renamed               31
+renames_per_second          31
+rename_to_creation_ratio     2
+PS C:\Users\aharnish\downloads\ransomware-detection> Remove-Item -Recurse -Force .\ml_model\processed\layer3_prepared
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.preprocess_layer3
+======================================================================
+LAYER 3 — PREPROCESSING
+======================================================================
+
+[1] Loading prepared Layer-2 datasets...
+✓ Train shape: (160, 33)
+✓ Validation shape: (70, 33)
+✓ Test shape: (129, 33)
+✓ All datasets contain exactly 33 canonical features.
+
+[2] Validating feature data types...
+✓ Numeric features are numeric.
+✓ Categorical feature detected: most_common_extension
+
+[3] Checking zero-variance features using TRAINING DATA ONLY...
+⚠ Constant numeric features found in training data:
+  - sleeping_process_count
+
+[4] Building preprocessing pipeline...
+✓ Numeric pipeline:
+    median imputation
+    zero-variance removal
+    standardization
+✓ Categorical pipeline:
+    most-frequent imputation
+    one-hot encoding
+    unknown categories ignored
+
+[5] Fitting preprocessing pipeline on TRAINING DATA ONLY...
+✓ Preprocessor fitted on X_train only.
+
+[6] Transforming train/validation/test...
+
+[7] Processed matrix dimensions...
+Train      : (160, 37)
+Validation : (70, 37)
+Test       : (129, 37)
+✓ All processed datasets have identical feature dimensions.
+
+[8] Checking processed values...
+✓ All processed values are finite.
+
+[9] Saving processed matrices...
+✓ Processed matrices saved.
+
+[10] Saving processed feature names...
+✓ Saved 37 processed feature names.
+
+[11] Saving fitted preprocessing pipeline...
+✓ Pipeline saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_prepared\preprocessing_pipeline.joblib
+
+[12] Saving preprocessing metadata...
+✓ Metadata saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_prepared\preprocessing_metadata.json
+
+======================================================================
+LAYER 3 PREPROCESSING COMPLETE
+======================================================================
+
+Raw features       : 33
+Processed features : 37
+Train rows         : 160
+Validation rows    : 70
+Test rows          : 129
+
+✓ Preprocessor fitted only on TRAIN.
+✓ Validation transformed with TRAIN-fitted preprocessor.
+✓ Test transformed with TRAIN-fitted preprocessor.
+✓ most_common_extension encoded.
+✓ Zero-variance numeric features handled.
+✓ Processed feature names saved.
+✓ Preprocessing pipeline saved.
+✓ Preprocessing metadata saved.
+
+Ready for Layer 3 model training.
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.train_layer3
+======================================================================
+LAYER 3 — MODEL TRAINING
+======================================================================
+
+[1] Loading preprocessed datasets...
+✓ X_train      : (160, 37)
+✓ X_validation : (70, 37)
+✓ X_test       : (129, 37)
+✓ Training labels: {0: 75, 1: 85}
+✓ Validation labels: {0: 15, 1: 55}
+✓ Test labels: {0: 30, 1: 99}
+
+[2] Checking training-data limitations...
+✓ No constant processed features.
+
+IMPORTANT:
+This is the BASELINE model-training run.
+The earlier preprocessing step removed rename-related raw features because they were constant in the current training split.
+Do not treat this run as the final production model.
+
+[3] Building candidate models...
+✓ random_forest
+✓ logistic_regression
+✓ xgboost
+
+[4] Training candidate models...
+
+Training: random_forest
+✓ Training complete (853.49 ms)
+
+Training: logistic_regression
+✓ Training complete (8.13 ms)
+
+Training: xgboost
+✓ Training complete (635.86 ms)
+
+[5] Evaluating models on VALIDATION SET...
+
+--- random_forest ---
+Threshold          : 0.50
+Accuracy           : 98.57%
+Balanced Accuracy  : 96.67%
+Precision          : 98.21%
+Recall             : 100.00%
+F1                 : 99.10%
+Specificity        : 93.33%
+False Positive Rate: 6.67%
+False Negative Rate: 0.00%
+ROC-AUC            : 1.0000
+
+Confusion Matrix:
+  TN=14 FP=1
+  FN=0 TP=55
+
+--- logistic_regression ---
+Threshold          : 0.50
+Accuracy           : 98.57%
+Balanced Accuracy  : 96.67%
+Precision          : 98.21%
+Recall             : 100.00%
+F1                 : 99.10%
+Specificity        : 93.33%
+False Positive Rate: 6.67%
+False Negative Rate: 0.00%
+ROC-AUC            : 1.0000
+
+Confusion Matrix:
+  TN=14 FP=1
+  FN=0 TP=55
+
+--- xgboost ---
+Threshold          : 0.50
+Accuracy           : 78.57%
+Balanced Accuracy  : 86.36%
+Precision          : 100.00%
+Recall             : 72.73%
+F1                 : 84.21%
+Specificity        : 100.00%
+False Positive Rate: 0.00%
+False Negative Rate: 27.27%
+ROC-AUC            : 0.9964
+
+Confusion Matrix:
+  TN=15 FP=0
+  FN=15 TP=40
+
+======================================================================
+VALIDATION MODEL COMPARISON
+======================================================================
+              model  accuracy  balanced_accuracy  precision  recall     f1  specificity  false_positive_rate  false_negative_rate  roc_auctraining_ms
+      random_forest    0.9857             0.9667     0.9821  1.0000 0.9910       0.9333               0.0667               0.0000   1.0000   853.4927
+logistic_regression    0.9857             0.9667     0.9821  1.0000 0.9910       0.9333               0.0667               0.0000   1.0000     8.1303
+            xgboost    0.7857             0.8636     1.0000  0.7273 0.8421       1.0000               0.0000               0.2727   0.9964   635.8577
+
+✓ Saved comparison:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_training\validation_model_comparison.csv
+
+======================================================================
+BASELINE MODEL SELECTION
+======================================================================
+Selected baseline: random_forest
+Validation F1: 99.10%
+Validation FPR: 6.67%
+Validation Recall: 100.00%
+
+This is NOT the final model-selection decision.
+Probability-threshold optimization and the corrected training split are still required.
+
+✓ Baseline model saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\models\layer3_baseline_model.joblib
+✓ Training metadata saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_training\baseline_training_metadata.json
+
+======================================================================
+LAYER 3 BASELINE MODEL TRAINING COMPLETE
+======================================================================
+
+Next required work:
+1. Inspect validation comparison.
+2. Fix the training split so rename behavior is learnable.
+3. Re-run preprocessing.
+4. Retrain candidate models.
+5. Optimize ransomware probability threshold.
+6. Only then evaluate the final test set.
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.optimize_layer3_threshold
+=========================================================================================================
+LAYER 3 — VALIDATION THRESHOLD OPTIMIZATION
+=========================================================================================================
+
+[1] Loading validation data...
+✓ Validation shape: (70, 37)
+✓ Validation labels: {0: 15, 1: 55}
+
+[2] Loading saved baseline model...
+✓ Loaded model: RandomForestClassifier
+✓ Validation ransomware probabilities generated.
+Probability range: 0.006000 to 0.998000
+
+[3] Evaluating thresholds...
+
+Threshold   Accuracy  Precision   Recall  Specificity     FPR      F1  TN  FP  FN  TP
+---------------------------------------------------------------------------------------------------------
+     0.30     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.31     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.32     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.33     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.34     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.35     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.36     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.37     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.38     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.39     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.40     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.41     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.42     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.43     95.71     94.83   100.00       80.00   20.00   97.35  12   3   0  55
+     0.44     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+     0.45     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+     0.46     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+     0.47     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+     0.48     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+     0.49     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+     0.50     98.57     98.21   100.00       93.33    6.67   99.10  14   1   0  55
+     0.51     98.57     98.21   100.00       93.33    6.67   99.10  14   1   0  55
+     0.52     98.57     98.21   100.00       93.33    6.67   99.10  14   1   0  55
+     0.53     98.57     98.21   100.00       93.33    6.67   99.10  14   1   0  55
+     0.54    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.55    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.56    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.57    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.58    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.59    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.60    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.61    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.62    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.63    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.64    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.65    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.66    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.67    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.68    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.69    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+     0.70     98.57    100.00    98.18      100.00    0.00   99.08  15   0   1  54
+     0.71     97.14    100.00    96.36      100.00    0.00   98.15  15   0   2  53
+     0.72     95.71    100.00    94.55      100.00    0.00   97.20  15   0   3  52
+     0.73     95.71    100.00    94.55      100.00    0.00   97.20  15   0   3  52
+     0.74     94.29    100.00    92.73      100.00    0.00   96.23  15   0   4  51
+     0.75     94.29    100.00    92.73      100.00    0.00   96.23  15   0   4  51
+     0.76     94.29    100.00    92.73      100.00    0.00   96.23  15   0   4  51
+     0.77     91.43    100.00    89.09      100.00    0.00   94.23  15   0   6  49
+     0.78     91.43    100.00    89.09      100.00    0.00   94.23  15   0   6  49
+     0.79     90.00    100.00    87.27      100.00    0.00   93.20  15   0   7  48
+     0.80     90.00    100.00    87.27      100.00    0.00   93.20  15   0   7  48
+     0.81     88.57    100.00    85.45      100.00    0.00   92.16  15   0   8  47
+     0.82     88.57    100.00    85.45      100.00    0.00   92.16  15   0   8  47
+     0.83     88.57    100.00    85.45      100.00    0.00   92.16  15   0   8  47
+     0.84     88.57    100.00    85.45      100.00    0.00   92.16  15   0   8  47
+     0.85     87.14    100.00    83.64      100.00    0.00   91.09  15   0   9  46
+     0.86     85.71    100.00    81.82      100.00    0.00   90.00  15   0  10  45
+     0.87     84.29    100.00    80.00      100.00    0.00   88.89  15   0  11  44
+     0.88     82.86    100.00    78.18      100.00    0.00   87.76  15   0  12  43
+     0.89     80.00    100.00    74.55      100.00    0.00   85.42  15   0  14  41
+     0.90     77.14    100.00    70.91      100.00    0.00   82.98  15   0  16  39
+     0.91     75.71    100.00    69.09      100.00    0.00   81.72  15   0  17  38
+     0.92     75.71    100.00    69.09      100.00    0.00   81.72  15   0  17  38
+     0.93     75.71    100.00    69.09      100.00    0.00   81.72  15   0  17  38
+     0.94     74.29    100.00    67.27      100.00    0.00   80.43  15   0  18  37
+     0.95     74.29    100.00    67.27      100.00    0.00   80.43  15   0  18  37
+
+=========================================================================================================
+BEST VALIDATION THRESHOLD
+=========================================================================================================
+Selected model          : RandomForestClassifier
+Minimum required recall : 95.00%
+Selected threshold      : 0.69
+Accuracy                : 100.00%
+Balanced accuracy       : 100.00%
+Precision               : 100.00%
+Recall                  : 100.00%
+F1                      : 100.00%
+Specificity             : 100.00%
+False Positive Rate     : 0.00%
+False Negative Rate     : 0.00%
+
+Confusion Matrix:
+  TN = 15
+  FP = 0
+  FN = 0
+  TP = 55
+
+✓ Full threshold table saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_training\threshold_results_randomforestclassifier.csv
+✓ Threshold summary saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_training\threshold_optimization_summary.json
+
+=========================================================================================================
+THRESHOLD OPTIMIZATION COMPLETE
+=========================================================================================================
+
+IMPORTANT:
+✓ Threshold selected using VALIDATION only.
+✓ FINAL TEST SET was not used.
+✓ Selected threshold is NOT yet a production threshold until the final test evaluation.
+=========================================================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.compare_layer3_thresholds
+================================================================================
+LAYER 3 — OPTIMIZED MODEL COMPARISON
+================================================================================
+
+[1] Loading TRAIN and VALIDATION data...
+✓ X_train: (160, 37)
+✓ X_validation: (70, 37)
+✓ Validation labels: {0: 15, 1: 55}
+
+[2] Loading Random Forest...
+✓ Loaded: RandomForestClassifier
+
+[3] Training Logistic Regression from the same TRAINING data...
+✓ Logistic Regression trained.
+✓ Saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\models\layer3_logistic_regression_baseline.joblib
+
+[4] Generating validation probabilities...
+
+[5] Optimizing thresholds...
+✓ RandomForestClassifier threshold results saved.
+✓ LogisticRegression threshold results saved.
+
+[6] BEST VALIDATION OPERATING POINTS
+
+----------------------------------------------------------------------
+RandomForestClassifier
+----------------------------------------------------------------------
+Best threshold       : 0.69
+Accuracy             : 100.00%
+Balanced Accuracy    : 100.00%
+Precision            : 100.00%
+Recall               : 100.00%
+F1                   : 100.00%
+Specificity          : 100.00%
+False Positive Rate  : 0.00%
+False Negative Rate  : 0.00%
+
+Confusion Matrix:
+  TN=15 FP=0
+  FN=0 TP=55
+
+----------------------------------------------------------------------
+LogisticRegression
+----------------------------------------------------------------------
+Best threshold       : 0.99
+Accuracy             : 100.00%
+Balanced Accuracy    : 100.00%
+Precision            : 100.00%
+Recall               : 100.00%
+F1                   : 100.00%
+Specificity          : 100.00%
+False Positive Rate  : 0.00%
+False Negative Rate  : 0.00%
+
+Confusion Matrix:
+  TN=15 FP=0
+  FN=0 TP=55
+
+================================================================================
+DIRECT OPTIMIZED MODEL COMPARISON
+================================================================================
+                 model  threshold  accuracy  balanced_accuracy  precision  recall     f1  specificity  false_positive_rate  false_negative_rate  true_negatives  false_positives  false_negatives  true_positives
+RandomForestClassifier     0.6900    1.0000             1.0000     1.0000  1.0000 1.0000       1.0000               0.0000               0.0000              15                0                0              55
+    LogisticRegression     0.9900    1.0000             1.0000     1.0000  1.0000 1.0000       1.0000               0.0000               0.0000              15                0                0              55
+
+✓ Comparison saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_training\optimized_model_comparison.csv
+
+================================================================================
+PRELIMINARY MODEL WINNER
+================================================================================
+Model     : RandomForestClassifier
+Threshold : 0.69
+Accuracy  : 100.00%
+Recall    : 100.00%
+FPR       : 0.00%
+F1        : 100.00%
+
+IMPORTANT:
+This winner is based on VALIDATION only.
+The 129-sample TEST SET has not been accessed.
+Do NOT change the model or threshold after looking at the final test results.
+
+✓ Summary saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_training\optimized_model_comparison.json
+
+================================================================================
+OPTIMIZED MODEL COMPARISON COMPLETE
+================================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.evaluate_layer3_final
+================================================================================
+LAYER 3 — FINAL TEST EVALUATION
+================================================================================
+
+LOCKED MODEL     : RandomForestClassifier
+LOCKED THRESHOLD : 0.69
+TEST SET         : 129 samples
+
+WARNING:
+The test set must not be used to tune or modify the model after this evaluation.
+
+[1] Loading FINAL TEST SET...
+✓ X_test shape: (129, 37)
+✓ y_test shape: (129,)
+✓ Test labels: {0: 30, 1: 99}
+
+[2] Loading LOCKED Random Forest...
+✓ Loaded model: RandomForestClassifier
+
+[3] Generating FINAL TEST predictions...
+
+================================================================================
+FINAL TEST RESULTS
+================================================================================
+Accuracy            : 98.45%
+Balanced Accuracy   : 98.99%
+Precision           : 100.00%
+Recall              : 97.98%
+F1 Score            : 98.98%
+Specificity         : 100.00%
+False Positive Rate : 0.00%
+False Negative Rate : 2.02%
+ROC-AUC             : 1.0000
+
+CONFUSION MATRIX
+  True Negatives  (TN): 30
+  False Positives (FP): 0
+  False Negatives (FN): 2
+  True Positives  (TP): 97
+
+✓ Final results saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_training\final_test_results.json
+
+================================================================================
+FINAL TEST EVALUATION COMPLETE
+================================================================================
+
+The test set was evaluated using:
+  Model     : RandomForestClassifier
+  Threshold : 0.69
+
+No test-set tuning was performed.
+================================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.lock_layer3_model
+======================================================================
+LOCKING FINAL LAYER 3 MODEL
+======================================================================
+
+✓ Source model exists.
+✓ Preprocessing pipeline exists.
+✓ Final test results exist.
+
+✓ Final test confirms RandomForestClassifier.
+✓ Final threshold confirmed: 0.69
+
+✓ Locked model created:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\models\layer3_model.joblib
+✓ Locked artifact verified.
+✓ Preprocessing pipeline verified.
+✓ Locked metadata created:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\models\layer3_metadata.json
+
+======================================================================
+LAYER 3 MODEL LOCKED
+======================================================================
+
+MODEL:
+  RandomForestClassifier
+  Threshold: 0.69
+
+FINAL TEST:
+  Accuracy           : 98.45%
+  Precision          : 100.00%
+  Recall             : 97.98%
+  F1                 : 98.98%
+  Specificity        : 100.00%
+  False Positive Rate: 0.00%
+
+STATUS: LOCKED
+
+Do not modify this model or threshold without creating a new model version.
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> ^C
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.predict
+======================================================================
+LAYER 3 — PREDICTION MODULE TEST
+======================================================================
+
+[1] Loading locked Layer 3 information...
+Model       : RandomForestClassifier
+Version     : 1.0.0
+Status      : LOCKED
+Threshold   : 0.69
+Features    : 33
+
+[2] Creating valid 33-feature test input...
+✓ Feature count: 33
+
+[3] Running Layer 3 prediction...
+C:\Users\aharnish\AppData\Roaming\Python\Python312\site-packages\sklearn\utils\validation.py:2739: UserWarning: X does not have valid feature names, but RandomForestClassifier was fitted with feature names
+  warnings.warn(
+✓ Prediction completed.
+
+PREDICTION RESULT
+{
+    "performed": true,
+    "classification": "SAFE",
+    "probability": 0.354,
+    "confidence": 64.6,
+    "risk_score": 35,
+    "model": "RandomForestClassifier",
+    "version": "1.0.0",
+    "threshold": 0.69,
+    "benign_probability": 0.646,
+    "ransomware_probability": 0.354,
+    "inference_ms": 1060.7125
+}
+
+VALIDATION
+✓ Prediction performed.
+✓ Classification is valid.
+✓ Probability is within 0-1.
+✓ Risk score is within 0-100.
+✓ Locked threshold is being used.
+✓ Model version is correct.
+
+======================================================================
+LAYER 3 PREDICTION MODULE TEST PASSED
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.predict
+======================================================================
+LAYER 3 — OPTIMIZED PREDICTION TEST
+======================================================================
+
+[1] Locked model information
+model                         : RandomForestClassifier
+version                       : 1.0.0
+status                        : LOCKED
+threshold                     : 0.69
+feature_count                 : 33
+positive_class                : RANSOMWARE_LIKE
+negative_class                : BENIGN
+artifacts_loaded_at_startup   : True
+
+[2] Running warm-up prediction...
+✓ Warm-up complete.
+{
+    "performed": true,
+    "classification": "SAFE",
+    "probability": 0.354,
+    "confidence": 64.6,
+    "risk_score": 35,
+    "model": "RandomForestClassifier",
+    "version": "1.0.0",
+    "threshold": 0.69,
+    "benign_probability": 0.646,
+    "ransomware_probability": 0.354,
+    "inference_ms": 92.1321
+}
+
+[3] Measuring repeated inference latency...
+Runs       : 10
+Average ms : 102.6115
+Minimum ms : 77.2395
+Maximum ms : 116.0795
+
+[4] Validation
+✓ Prediction performed.
+✓ Locked threshold is correct.
+✓ Model version is correct.
+✓ Inference timing recorded.
+
+======================================================================
+OPTIMIZED LAYER 3 PREDICTION TEST PASSED
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.test_predict_real_vectors
+================================================================================
+LAYER 3 — REAL 33-FEATURE PREDICTION TEST
+================================================================================
+
+[1] Locked model information
+Model       : RandomForestClassifier
+Version     : 1.0.0
+Status      : LOCKED
+Threshold   : 0.69
+Features    : 33
+
+[2] Loading real Layer-2 test vectors...
+✓ Test vectors: 129
+✓ Test shape: (129, 33)
+✓ Labels: {0: 30, 1: 99}
+✓ Test metadata loaded: (129, 38)
+
+[3] Running predict.py on every real test vector...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\test_predict_real_vectors.py", line 659, in <module>
+    main()
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\test_predict_real_vectors.py", line 262, in main
+    result = predict(
+             ^^^^^^^^
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\predict.py", line 388, in predict
+    _validate_feature_types(
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\predict.py", line 308, in _validate_feature_types
+    raise TypeError(
+TypeError: Feature 'files_created' must be numeric. Received: int64
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.test_predict_real_vectors
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\test_predict_real_vectors.py", line 47, in <module>
+    from ml_model.predict import (
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\predict.py", line 34
+    from __future__ import annotations
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: from __future__ imports must occur at the beginning of the file
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.test_predict_real_vectors
+================================================================================
+LAYER 3 — REAL 33-FEATURE PREDICTION TEST
+================================================================================
+
+[1] Locked model information
+Model       : RandomForestClassifier
+Version     : 1.0.0
+Status      : LOCKED
+Threshold   : 0.69
+Features    : 33
+
+[2] Loading real Layer-2 test vectors...
+✓ Test vectors: 129
+✓ Test shape: (129, 33)
+✓ Labels: {0: 30, 1: 99}
+✓ Test metadata loaded: (129, 38)
+
+[3] Running predict.py on every real test vector...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\test_predict_real_vectors.py", line 659, in <module>
+    main()
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\test_predict_real_vectors.py", line 262, in main
+    result = predict(
+             ^^^^^^^^
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\predict.py", line 424, in predict
+    validate_feature_vector(
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\feature_schema.py", line 343, in validate_feature_vector
+    raise ValueError(
+ValueError: Feature 1 (files_created) must be numeric. Received: int64
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m py_compile .\ml_model\predict.py
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.test_predict_real_vectors
+================================================================================
+LAYER 3 — REAL 33-FEATURE PREDICTION TEST
+================================================================================
+
+[1] Locked model information
+Model       : RandomForestClassifier
+Version     : 1.0.0
+Status      : LOCKED
+Threshold   : 0.69
+Features    : 33
+
+[2] Loading real Layer-2 test vectors...
+✓ Test vectors: 129
+✓ Test shape: (129, 33)
+✓ Labels: {0: 30, 1: 99}
+✓ Test metadata loaded: (129, 38)
+
+[3] Running predict.py on every real test vector...
+
+[4] Validating prediction outputs...
+✓ All predictions returned valid classifications.
+✓ All probabilities are between 0 and 1.
+✓ All risk scores are between 0 and 100.
+✓ All inference times are valid.
+
+================================================================================
+REAL VECTOR INFERENCE SUMMARY
+================================================================================
+Samples tested         : 129
+Correct predictions    : 127
+Predictions incorrect  : 2
+Prediction agreement   : 98.45%
+Ransomware predictions : 97
+SAFE predictions       : 32
+Average inference      : 105.3525 ms
+Total inference time   : 13643.11 ms
+
+================================================================================
+SCENARIO-LEVEL PREDICTION CHECK
+================================================================================
+internal_controlled    | idle_baseline                    |  15 samples | 100.00%
+internal_controlled    | mass_extension_rename            |  15 samples |  86.67%
+internal_controlled    | normal_file_organization         |  15 samples | 100.00%
+ransomsim3_inspired    | ransomsim_file_transform         |  28 samples | 100.00%
+ransomsim3_inspired    | ransomsim_ransom_note_burst      |  28 samples | 100.00%
+ransomsim3_inspired    | ransomsim_transform_delete       |  28 samples | 100.00%
+
+================================================================================
+MISMATCH ANALYSIS
+================================================================================
+⚠ Mismatches: 2
+
+Sample index: 30
+Actual     : 1
+Predicted  : 0
+Classification: SAFE
+Probability: 0.648000
+Risk score : 65
+
+Sample index: 31
+Actual     : 1
+Predicted  : 0
+Classification: SAFE
+Probability: 0.606000
+Risk score : 61
+
+✓ Prediction report saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\layer3_training\real_vector_prediction_test.csv
+
+================================================================================
+REAL VECTOR PREDICTION TEST COMPLETED
+Mismatches were detected and reported.
+================================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> ^C
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m py_compile .\ml_model\monitoring\unified_telemetry.py
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m py_compile .\ml_model\tests\test_6c_live.py
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.tests.test_6c_live
+================================================================================
+LAYER 6C LIVE → LAYER 3 INTEGRATION TEST
+================================================================================
+
+[1] Preparing isolated test environment...
+✓ Test directory: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog
+
+[2] Creating BehavioralWindow...
+✓ BehavioralWindow created.
+
+[3] Starting Watchdog observer...
+
+[4] Starting Layer-2 behavioral window...
+✓ BehavioralWindow started.
+✓ Watchdog observer started.
+
+[5] Executing controlled test workload...
+✓ Controlled test workload completed.
+
+[6] Waiting 6.38s for the behavioral window...
+
+[7] Stopping Watchdog...
+✓ Watchdog stopped.
+✓ Watchdog events captured: 43
+
+[8] Finalizing Layer-2 telemetry...
+✓ Layer-2 feature count: 33
+✓ Layer-2 vector contains exactly 33 features.
+
+[9] Layer 6A test telemetry prepared.
+✓ Process/VSS telemetry structure present.
+✓ Layer 6B honeypot telemetry structure present.
+
+[10] Building Layer-6C unified telemetry...
+✓ Unified record created.
+
+[11] Validating Layer-3 prediction...
+✓ Layer 3 prediction performed.
+✓ Classification: SAFE
+✓ Ransomware probability: 0.6600
+✓ Locked threshold: 0.69
+✓ Locked model: RandomForestClassifier
+✓ Locked model version: 1.0.0
+
+LAYER 3 PREDICTION
+{
+    "performed": true,
+    "classification": "SAFE",
+    "probability": 0.66,
+    "confidence": 34.0,
+    "risk_score": 66,
+    "model": "RandomForestClassifier",
+    "version": "1.0.0",
+    "threshold": 0.69,
+    "benign_probability": 0.34,
+    "ransomware_probability": 0.66,
+    "inference_ms": 140.6292,
+    "source": "layer6c_layer3",
+    "feature_count": 33
+}
+
+[12] Validating JSONL persistence...
+✓ Persisted Layer 3 prediction found.
+
+[13] Validating final unified structure...
+✓ Layer-2 section present.
+✓ Layer-6A section present.
+✓ Layer-6B section present.
+✓ Layer-3 prediction section present.
+
+================================================================================
+LAYER 6C → LAYER 3 INTEGRATION TEST PASSED
+================================================================================
+
+Verified pipeline:
+Filesystem
+    ↓
+Watchdog
+    ↓
+BehavioralWindow
+    ↓
+33 Layer-2 features
+    ↓
+Layer 6C UnifiedTelemetry
+    ↓
+Locked Layer 3 Random Forest
+    ↓
+Prediction + probability
+
+JSONL:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\unified_telemetry_test.jsonl
+
+================================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.risk_engine
+================================================================================
+LAYER 4 — RISK ENGINE TEST
+================================================================================
+
+SCENARIO 1 — BENIGN
+Risk score : 7.58
+Risk level : LOW
+
+SCENARIO 2 — RANSOMWARE-LIKE
+Risk score : 88.18
+Risk level : CRITICAL
+Decision   : RANSOMWARE_RISK
+
+SCENARIO 3 — HONEYPOT ESCALATION
+Risk score : 41.23
+Risk level : HIGH
+
+================================================================================
+LAYER 4 RISK ENGINE TEST PASSED
+================================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m py_compile .\ml_model\monitoring\unified_telemetry.py
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m py_compile .\ml_model\tests\test_6c_live.py
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.risk_engine
+================================================================================
+LAYER 4 — RISK ENGINE TEST
+================================================================================
+
+SCENARIO 1 — BENIGN
+Risk score : 7.58
+Risk level : LOW
+
+SCENARIO 2 — RANSOMWARE-LIKE
+Risk score : 88.18
+Risk level : CRITICAL
+Decision   : RANSOMWARE_RISK
+
+SCENARIO 3 — HONEYPOT ESCALATION
+Risk score : 41.23
+Risk level : HIGH
+
+================================================================================
+LAYER 4 RISK ENGINE TEST PASSED
+================================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.tests.test_6c_live
+================================================================================
+LAYER 6C LIVE → LAYER 3 → LAYER 4 INTEGRATION TEST
+================================================================================
+
+[1] Preparing isolated live test environment...
+Watchdog directory:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog
+
+[2] Creating Layer-2 behavioral window...
+✓ BehavioralWindow created.
+
+[3] Creating REAL Watchdog observer...
+✓ Watchdog observer configured.
+
+[4] Starting Layer-2 + Watchdog...
+✓ BehavioralWindow started.
+✓ Watchdog started.
+
+[5] Generating REAL filesystem activity...
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_0.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_0.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_1.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_1.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_2.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_2.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_3.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_3.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_4.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_4.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_5.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_5.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_6.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_6.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_7.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_7.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_8.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_8.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_9.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_9.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_10.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_10.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_10.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_11.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_11.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_0.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_1.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_2.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_3.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_4.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_5.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_6.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_7.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_8.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_9.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_10.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_11.txt
+WATCHDOG → MOVED    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_0.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_0.txt
+WATCHDOG → MOVED    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_1.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_1.txt
+WATCHDOG → MOVED    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_2.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_2.txt
+WATCHDOG → MOVED    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_3.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_3.txt
+WATCHDOG → DELETED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_10.txt
+WATCHDOG → DELETED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_11.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_entropy.bin
+✓ REAL filesystem activity generated.
+
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_entropy.bin
+Remaining: 0.13s | Watchdog events: 49
+
+[7] Stopping Watchdog...
+✓ Watchdog stopped.
+Watchdog events captured: 49
+
+[8] Finalizing Layer-2 telemetry...
+✓ Layer-2 vector length: 33
+✓ Layer-2 contains exactly 33 features.
+✓ Layer-2 feature names are valid.
+
+[9] Preparing Layer-6A telemetry...
+✓ Layer-6A telemetry prepared.
+
+[10] Preparing Layer-6B honeypot telemetry...
+✓ Layer-6B telemetry prepared.
+
+[11] Building Layer-6C unified telemetry...
+✓ Unified record created.
+
+[12] Validating Layer-3 prediction...
+
+LAYER 3 PREDICTION
+{
+    "performed": true,
+    "classification": "SAFE",
+    "probability": 0.364,
+    "confidence": 63.6,
+    "risk_score": 36,
+    "model": "RandomForestClassifier",
+    "version": "1.0.0",
+    "threshold": 0.69,
+    "benign_probability": 0.636,
+    "ransomware_probability": 0.364,
+    "inference_ms": 165.7831,
+    "source": "layer6c_layer3",
+    "feature_count": 33
+}
+✓ Layer 3 prediction performed.
+✓ Classification: SAFE
+✓ Ransomware probability: 0.3640
+✓ Locked threshold: 0.69
+✓ Locked model: RandomForestClassifier
+✓ Locked model version: 1.0.0
+
+[13] Validating Layer-4 risk decision...
+
+LAYER 4 RISK DECISION
+{
+    "performed": true,
+    "risk_score": 22.63,
+    "risk_level": "LOW",
+    "decision": "NO_RANSOMWARE_DECISION",
+    "evidence": {
+        "layer3_ml": {
+            "score": 36.4,
+            "probability": 0.364,
+            "classification": "SAFE"
+        },
+        "layer2_filesystem": {
+            "score": 22.13,
+            "signals": {
+                "files_created": 13,
+                "files_modified": 30,
+                "files_deleted": 2,
+                "files_renamed": 4,
+                "modifications_per_second": 3.75,
+                "deletions_per_second": 0.25,
+                "renames_per_second": 0.5,
+                "destructive_activity_ratio": 0.12244897959183673,
+                "average_entropy": 4.566004686226226,
+                "maximum_entropy": 7.953337759376993,
+                "unique_files_affected": 17
+            }
+        },
+        "layer6a_system": {
+            "score": 0.0,
+            "reasons": [],
+            "signals": {
+                "vssadmin_detected": false,
+                "vss_activity_detected": false,
+                "suspicious_process_activity": false,
+                "system_activity_detected": false
+            }
+        },
+        "layer6b_honeypot": {
+            "score": 0.0,
+            "reasons": [],
+            "signals": {
+                "suspicious_activity": false,
+                "honeypot_activity_detected": false,
+                "events_observed": 0,
+                "files_modified": 0,
+                "files_renamed": 0,
+                "files_deleted": 0
+            }
+        }
+    },
+    "weights": {
+        "layer3_ml": 0.5,
+        "layer2_filesystem": 0.2,
+        "layer6a_system": 0.15,
+        "layer6b_honeypot": 0.15
+    },
+    "ransomware_signal_count": 0,
+    "reasons": [],
+    "source": "layer6c_layer4"
+}
+✓ Layer 4 risk decision performed.
+✓ Risk score: 22.63
+✓ Risk level: LOW
+✓ Final decision: NO_RANSOMWARE_DECISION
+✓ Ransomware signals: 0
+✓ Decision reasons: 0
+
+[14] Validating persisted unified telemetry...
+✓ Unified JSONL exists.
+✓ Persisted 33-feature Layer-2 vector.
+✓ Persisted Layer-3 prediction found.
+✓ Persisted Layer-4 risk decision found.
+✓ Persisted Layer-4 risk level valid.
+
+[15] Validating complete unified structure...
+✓ timestamp section present.
+✓ telemetry_layer section present.
+✓ layer2 section present.
+✓ layer6a section present.
+✓ layer6b section present.
+✓ prediction section present.
+✓ risk_decision section present.
+
+================================================================================
+LAYER 6C → LAYER 3 → LAYER 4 INTEGRATION TEST PASSED
+================================================================================
+
+Verified pipeline:
+Filesystem
+    ↓
+REAL Watchdog
+    ↓
+Layer 2 BehavioralWindow
+    ↓
+33 Layer-2 features
+    ↓
+Layer 6C UnifiedTelemetry
+    ↓
+Layer 3 Random Forest
+    ↓
+ML probability
+    ↓
+Layer 4 Risk Engine
+    ↓
+Final risk score / level / decision
+
+JSONL: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\unified_telemetry.jsonl
+================================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.alert_engine
+================================================================================
+LAYER 5 — ALERT ENGINE TEST
+================================================================================
+
+[LOW] Building alert...
+{
+    "performed": true,
+    "alert_id": "ALERT-52A12F46F8A69FBB",
+    "timestamp": "2026-08-16T23:09:30.173376+00:00",
+    "severity": "INFO",
+    "risk_level": "LOW",
+    "risk_score": 10.0,
+    "decision": "NO_RANSOMWARE_DECISION",
+    "title": "No Immediate Ransomware Risk",
+    "message": "Current telemetry indicates low ransomware risk (risk score 10.00). No immediate containment action is required.",
+    "recommended_action": "RECORD",
+    "response": {
+        "mode": "observe",
+        "automatic_action": false,
+        "recommended_actions": [
+            "Continue monitoring",
+            "Record telemetry"
+        ]
+    },
+    "reasons": [
+        "Controlled Layer 5 integration test"
+    ],
+    "prediction": {
+        "classification": "SAFE",
+        "ransomware_probability": 0.4,
+        "confidence": 95.0,
+        "model": "RandomForestClassifier",
+        "version": "1.0.0"
+    },
+    "source": "layer5_alert_engine"
+}
+✓ LOW alert generated.
+
+[GUARDED] Building alert...
+{
+    "performed": true,
+    "alert_id": "ALERT-9CC9705090CEEA09",
+    "timestamp": "2026-08-16T23:09:30.177030+00:00",
+    "severity": "WARNING",
+    "risk_level": "GUARDED",
+    "risk_score": 40.0,
+    "decision": "NO_RANSOMWARE_DECISION",
+    "title": "Elevated Ransomware Risk Detected",
+    "message": "Elevated behavioral activity detected (risk score 40.00). Continue monitoring the system for escalation.",
+    "recommended_action": "MONITOR",
+    "response": {
+        "mode": "monitor",
+        "automatic_action": false,
+        "recommended_actions": [
+            "Continue enhanced monitoring",
+            "Review recent file activity",
+            "Watch for additional security indicators"
+        ]
+    },
+    "reasons": [
+        "Controlled Layer 5 integration test"
+    ],
+    "prediction": {
+        "classification": "SAFE",
+        "ransomware_probability": 0.4,
+        "confidence": 95.0,
+        "model": "RandomForestClassifier",
+        "version": "1.0.0"
+    },
+    "source": "layer5_alert_engine"
+}
+✓ GUARDED alert generated.
+
+[HIGH] Building alert...
+{
+    "performed": true,
+    "alert_id": "ALERT-8115B87878F5F165",
+    "timestamp": "2026-08-16T23:09:30.177030+00:00",
+    "severity": "ALERT",
+    "risk_level": "HIGH",
+    "risk_score": 70.0,
+    "decision": "RANSOMWARE_RISK",
+    "title": "High Ransomware Risk Detected",
+    "message": "High-confidence suspicious activity detected (risk score 70.00). Containment is recommended.",
+    "recommended_action": "CONTAINMENT_RECOMMENDED",
+    "response": {
+        "mode": "containment_recommended",
+        "automatic_action": false,
+        "recommended_actions": [
+            "Review active processes",
+            "Protect critical files",
+            "Consider isolating the affected host",
+            "Investigate recent file modifications"
+        ]
+    },
+    "reasons": [
+        "Controlled Layer 5 integration test"
+    ],
+    "prediction": {
+        "classification": "RANSOMWARE",
+        "ransomware_probability": 0.8,
+        "confidence": 95.0,
+        "model": "RandomForestClassifier",
+        "version": "1.0.0"
+    },
+    "source": "layer5_alert_engine"
+}
+✓ HIGH alert generated.
+
+[CRITICAL] Building alert...
+{
+    "performed": true,
+    "alert_id": "ALERT-261E577C8D373A5C",
+    "timestamp": "2026-08-16T23:09:30.183379+00:00",
+    "severity": "CRITICAL",
+    "risk_level": "CRITICAL",
+    "risk_score": 90.0,
+    "decision": "RANSOMWARE_RISK",
+    "title": "CRITICAL RANSOMWARE ACTIVITY DETECTED",
+    "message": "Critical ransomware-like activity detected (risk score 90.00). Emergency containment is recommended.",
+    "recommended_action": "EMERGENCY_CONTAINMENT_RECOMMENDED",
+    "response": {
+        "mode": "emergency_containment_recommended",
+        "automatic_action": false,
+        "recommended_actions": [
+            "Immediately investigate the host",
+            "Consider network isolation",
+            "Stop confirmed malicious activity",
+            "Protect or restore critical files",
+            "Preserve telemetry for forensic analysis"
+        ]
+    },
+    "reasons": [
+        "Controlled Layer 5 integration test"
+    ],
+    "prediction": {
+        "classification": "RANSOMWARE",
+        "ransomware_probability": 0.95,
+        "confidence": 95.0,
+        "model": "RandomForestClassifier",
+        "version": "1.0.0"
+    },
+    "source": "layer5_alert_engine"
+}
+✓ CRITICAL alert generated.
+
+✓ Latest alert persisted.
+JSONL: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\logs\alerts\layer5_test_alerts.jsonl
+
+================================================================================
+LAYER 5 ALERT ENGINE TEST PASSED
+================================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m py_compile .\ml_model\monitoring\unified_telemetry.py
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m py_compile .\ml_model\tests\test_6c_live.py
+PS C:\Users\aharnish\downloads\ransomware-detection> python -m ml_model.tests.test_6c_live
+================================================================================
+LAYER 6C LIVE → LAYER 3 → LAYER 4 → LAYER 5 INTEGRATION TEST
+================================================================================
+
+[1] Preparing isolated live test environment...
+Watchdog directory:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog
+
+[2] Creating Layer-2 behavioral window...
+✓ BehavioralWindow created.
+
+[3] Creating REAL Watchdog observer...
+✓ Watchdog observer configured.
+
+[4] Starting Layer-2 + Watchdog...
+✓ BehavioralWindow started.
+✓ Watchdog started.
+
+[5] Generating REAL filesystem activity...
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_0.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_0.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_1.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_1.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_2.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_2.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_3.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_3.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_4.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_4.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_5.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_5.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_6.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_6.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_7.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_7.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_8.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_8.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_9.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_9.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_10.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_10.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_11.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_11.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_0.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_1.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_2.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_3.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_4.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_5.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_6.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_7.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_8.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_9.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_10.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_11.txt
+WATCHDOG → MOVED    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_0.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_0.txt
+WATCHDOG → MOVED    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_1.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_1.txt
+WATCHDOG → MOVED    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_2.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_2.txt
+WATCHDOG → MOVED    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_3.txt
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\renamed_6c_3.txt
+WATCHDOG → DELETED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_10.txt
+WATCHDOG → DELETED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_11.txt
+WATCHDOG → CREATED  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_entropy.bin
+✓ REAL filesystem activity generated.
+WATCHDOG → MODIFIED C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\watchdog\live_6c_entropy.bin
+
+Remaining: 0.15s | Watchdog events: 48
+
+[7] Stopping Watchdog...
+✓ Watchdog stopped.
+Watchdog events captured: 48
+
+[8] Finalizing Layer-2 telemetry...
+✓ Layer-2 vector contains exactly 33 features.
+✓ Layer-2 feature names validated.
+
+[9] Preparing Layer-6A telemetry...
+✓ Layer-6A telemetry prepared.
+
+[10] Preparing Layer-6B telemetry...
+✓ Layer-6B telemetry prepared.
+
+[11] Building Layer-6C unified telemetry...
+✓ Unified record created.
+
+[12] Validating Layer-3 prediction...
+
+LAYER 3 PREDICTION
+{
+    "performed": true,
+    "classification": "SAFE",
+    "probability": 0.348,
+    "confidence": 65.2,
+    "risk_score": 35,
+    "model": "RandomForestClassifier",
+    "version": "1.0.0",
+    "threshold": 0.69,
+    "benign_probability": 0.652,
+    "ransomware_probability": 0.348,
+    "inference_ms": 126.4254,
+    "source": "layer6c_layer3",
+    "feature_count": 33
+}
+✓ Layer 3 prediction performed.
+✓ RandomForestClassifier confirmed.
+✓ Threshold 0.69 confirmed.
+✓ Layer 3 version 1.0.0 confirmed.
+
+[13] Validating Layer-4 risk decision...
+
+LAYER 4 RISK DECISION
+{
+    "performed": true,
+    "risk_score": 21.8,
+    "risk_level": "LOW",
+    "decision": "NO_RANSOMWARE_DECISION",
+    "evidence": {
+        "layer3_ml": {
+            "score": 34.8,
+            "probability": 0.348,
+            "classification": "SAFE"
+        },
+        "layer2_filesystem": {
+            "score": 21.99,
+            "signals": {
+                "files_created": 13,
+                "files_modified": 29,
+                "files_deleted": 2,
+                "files_renamed": 4,
+                "modifications_per_second": 3.625,
+                "deletions_per_second": 0.25,
+                "renames_per_second": 0.5,
+                "destructive_activity_ratio": 0.125,
+                "average_entropy": 4.512122055671426,
+                "maximum_entropy": 7.945345459592584,
+                "unique_files_affected": 17
+            }
+        },
+        "layer6a_system": {
+            "score": 0.0,
+            "reasons": [],
+            "signals": {
+                "vssadmin_detected": false,
+                "vss_activity_detected": false,
+                "suspicious_process_activity": false,
+                "system_activity_detected": false
+            }
+        },
+        "layer6b_honeypot": {
+            "score": 0.0,
+            "reasons": [],
+            "signals": {
+                "suspicious_activity": false,
+                "honeypot_activity_detected": false,
+                "events_observed": 0,
+                "files_modified": 0,
+                "files_renamed": 0,
+                "files_deleted": 0
+            }
+        }
+    },
+    "weights": {
+        "layer3_ml": 0.5,
+        "layer2_filesystem": 0.2,
+        "layer6a_system": 0.15,
+        "layer6b_honeypot": 0.15
+    },
+    "ransomware_signal_count": 0,
+    "reasons": [],
+    "source": "layer6c_layer4"
+}
+✓ Layer 4 risk decision performed.
+✓ Risk level: LOW
+✓ Final decision: NO_RANSOMWARE_DECISION
+
+[14] Validating Layer-5 alert...
+
+LAYER 5 ALERT
+{
+    "performed": true,
+    "alert_id": "ALERT-B480056A14573AEA",
+    "timestamp": "2026-08-16T23:19:43.653564+00:00",
+    "severity": "INFO",
+    "risk_level": "LOW",
+    "risk_score": 21.8,
+    "decision": "NO_RANSOMWARE_DECISION",
+    "title": "No Immediate Ransomware Risk",
+    "message": "Current telemetry indicates low ransomware risk (risk score 21.80). No immediate containment action is required.",
+    "recommended_action": "RECORD",
+    "response": {
+        "mode": "observe",
+        "automatic_action": false,
+        "recommended_actions": [
+            "Continue monitoring",
+            "Record telemetry"
+        ]
+    },
+    "reasons": [],
+    "prediction": {
+        "classification": "SAFE",
+        "ransomware_probability": 0.348,
+        "confidence": 65.2,
+        "model": "RandomForestClassifier",
+        "version": "1.0.0"
+    },
+    "source": "layer5_alert_engine"
+}
+✓ Layer 5 alert generated.
+✓ Alert ID: ALERT-B480056A14573AEA
+✓ Severity: INFO
+✓ Layer 5 risk level matches Layer 4.
+✓ Layer 5 risk score matches Layer 4.
+✓ Recommended action: RECORD
+
+[15] Validating persisted records...
+✓ Unified JSONL exists.
+✓ Persisted Layer 3 prediction.
+✓ Persisted Layer 4 risk decision.
+✓ Persisted Layer 5 alert.
+✓ Alert JSONL exists.
+✓ Latest persisted alert verified.
+
+[16] Validating complete unified record...
+✓ timestamp section present.
+✓ telemetry_layer section present.
+✓ layer2 section present.
+✓ layer6a section present.
+✓ layer6b section present.
+✓ prediction section present.
+✓ risk_decision section present.
+✓ alert section present.
+
+================================================================================
+LAYER 6C → LAYER 3 → LAYER 4 → LAYER 5 LIVE INTEGRATION TEST PASSED
+================================================================================
+
+Verified:
+✓ REAL Watchdog filesystem monitoring
+✓ Layer 2 behavioral telemetry
+✓ 33-feature Layer-2 vector
+✓ Layer 6A telemetry
+✓ Layer 6B telemetry
+✓ Layer 6C unified record
+✓ Layer 3 locked ML prediction
+✓ Layer 4 risk decision
+✓ Layer 5 alert generation
+✓ Alert persistence
+
+Unified JSONL:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\unified_telemetry.jsonl
+
+Alert JSONL:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_6c_live\alerts.jsonl
+================================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection>
+PS C:\Users\aharnish\downloads\ransomware-detection>

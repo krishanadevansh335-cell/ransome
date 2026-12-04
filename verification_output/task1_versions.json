@@ -1,0 +1,19 @@
+{
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "python_packages": {
+    "watchdog": "6.0.0",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "flask": "3.1.1",
+    "python-socketio": "5.16.4",
+    "Flask-SocketIO": "5.6.1",
+    "reportlab": "4.3.1",
+    "pymysql": "1.2.0"
+  },
+  "frontend_dependencies": {
+    "react": "^19.2.1",
+    "vite": "^7.1.7",
+    "socket.io-client": "^4.8.3"
+  },
+  "metadata_sklearn": "NOT FOUND"
+}

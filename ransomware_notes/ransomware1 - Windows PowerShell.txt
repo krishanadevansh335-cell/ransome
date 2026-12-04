@@ -1,0 +1,2872 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+
+PS C:\Users\aharnish> cd downloads
+PS C:\Users\aharnish\downloads> cd ransomware-detection
+PS C:\Users\aharnish\downloads\ransomware-detection> cd ml_model\dataset\MLRan
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> pwd
+
+Path
+----
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Remove-Item .gitkeep
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> git clone https://github.com/faithfulco/mlran.git .
+Cloning into '.'...
+remote: Enumerating objects: 363, done.
+remote: Counting objects: 100% (143/143), done.
+remote: Compressing objects: 100% (120/120), done.
+Receiving objects: 100% (363/363), 28.92 MiB | 451.00 KiB/s, done.0 (from 1)
+
+Resolving deltas: 100% (176/176), done.
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> dir
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        11-08-2026     19:15                1_sample_collection_scripts
+d-----        11-08-2026     19:15                2_collected_samples_metadata
+d-----        11-08-2026     19:15                3_cuckoo_submission_automation
+d-----        11-08-2026     19:15                4_cuckoo_parser_scripts
+d-----        11-08-2026     19:15                5_mlran_dataset
+d-----        11-08-2026     19:15                6_experiments
+-a----        11-08-2026     19:15           4237 README.md
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Get-ChildItem -Recurse -File | Select-Object FullName
+>>
+
+FullName
+--------
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\README.md
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\1_sample_collection_scripts\file_hash_calculator.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\1_sample_collection_scripts\README.md
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\1_sample_collection_scripts\software_informer_scraper.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\1_sample_collection_scripts\virusshare_scraper.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\1_sample_collection_scripts\virustotal_report_download.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\2_collected_samples_metadata\goodware_samples_description.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\2_collected_samples_metadata\ransomware_samples_families_description.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\2_collected_samples_metadata\README.md
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\3_cuckoo_submission_automation\README.md
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\3_cuckoo_submission_automation\extraction\README.md
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\3_cuckoo_submission_automation\extraction\custom\resultextraction.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\3_cuckoo_submission_automation\extraction\custom\resultextraction.pyc
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\3_cuckoo_submission_automation\extraction\custom\__init__.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\3_cuckoo_submission_automation\extraction\custom\__init__.pyc
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\3_cuckoo_submission_automation\submit\README.md
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\3_cuckoo_submission_automation\submit\submit_samples_cuckoo.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\1_api_parser.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\2_registry_keys_parser.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\3_file_operations_parser.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\4_directory_operations_parser.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\5_strings_parser.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\6_network_parser.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\7_system_resources_parser.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\8_dropped_file_parser.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\9_signature_parser.py
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\combined_parser.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\README.md
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10002.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10003.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10005.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10007.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10008.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10011.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10013.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10015.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10016.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10017.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10021.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10022.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10025.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10026.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10027.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10028.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10029.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10030.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\5_mlran_dataset\README.md
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\.DS_Store
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\0_1_EDA.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\0_2_Train_Test_Split_by_Type.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\1a_FS_MI.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\1b_FS_ChiSquare.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\1c_baseline_ML.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\README.md
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_test_RFE.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\RFE_selected_feature_names_dic.json
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_test_sampleids.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_train_sampleids.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\1_baseline\bin_class_stage1_MI_001.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\1_baseline\bin_class_stage1_MI_01.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\2_Impact_FS\binary_rfe_results.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\2_Impact_FS\family_rfe_results.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\2_Impact_FS\family_rfe_results2.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\2_Impact_FS\rfe_balance_accuracy.pdf
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\2_Impact_FS\rfe_balance_accuracy_new.pdf
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\2_Impact_FS\types_rfe_results.csv
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\first_submission_date.pdf
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\first_submission_date.png
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\goodware_category.pdf
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\goodware_category.png
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\ransomware_family.pdf
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\ransomware_family.png
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\ransomware_source.pdf
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\ransomware_source.png
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\ransomware_type.pdf
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\ransomware_type.png
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\software_type.pdf
+C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\outputs\EDA\software_type.png
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Get-Content ".\5_mlran_dataset\README.md"
+The dataset obtained after feature selection is available in the experiments folder: https://github.com/faithfulco/mlran/tree/main/6_experiments/FS_MLRan_Datasets
+
+The full MLRan dataset, containing all features, will be released after the paper is accepted for publication.
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Get-Content ".\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv" -TotalCount 10
+sample_id,sample_type,family_label,type_label
+10001,1,3,2
+10002,1,12,2
+10003,1,3,2
+10004,1,9,1
+10005,1,11,1
+10006,1,9,1
+10007,1,4,2
+10008,1,14,2
+10009,1,4,2
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Get-Content ".\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv" -TotalCount 10
+sample_id,sha256,sample_type,ransomware_family,family_label,ransomware_type,type_label,sha1,md5,extension,detections,source,timestamp,new_timestamp,old_timestamp,Year,first_submission_date,first_submission_date_converted,first_submission_date_year
+10001,0068712434bda717df0d783b560b312854cb7dd4cf07891fa388432717b79a45,1,cryptolocker,3,crypto,2,77d6871f350be911b2b5c3e16cc2c222c1887779,12be6e7241d2503f31fae01046e88d68,exe,30/56,elderan,2014:10:10,2014-10-10,2014:10:10,2014,1413149304,2014-10-12,2014
+10002,00735e4ad3e9a9a5b3551dce371248327e74ef3c25edca343b063c4914a8afb0,1,cryptowall,12,crypto,2,96fb7d2e3ad9fe434a66abb15b26dd4e40aa5d4b,aea8ab12edf294ddb2804d6618fdd247,exe,44/55,elderan,2015:04:02,2015-04-02,2015:04:02,2015,1428563179,2015-04-09,2015
+10003,007a81ed76ca6d6e10584d90dee399b4ab98e59707688c64a07ee550dadc6895,1,cryptolocker,3,crypto,2,8ecc04ce43c0c77978fa83169819e37a92110318,d5d010f8b2f145399a9638f457ff3990,exe,28/52,elderan,2014:01:29,2014-01-29,2014:01:29,2014,1401330145,2014-05-29,2014
+10004,00bf847c9a53922a2b36348456ee0f1afff0eec705f22162b9662a77f1440cd6,1,kovter,9,locker,1,0d9e3696c8516a89567ef712c612edacc3c3386b,d1510b299e8570afd352d20d516f6f48,exe,28/57,elderan,2015:08:09,2015-08-09,2015:08:09,2015,1439196631,2015-08-10,2015
+10005,00d786974e609adf93b29e6e86f7439074149e6cceabf36bdb56f708d47aee0e,1,matsnu,11,locker,1,b1e88afcd0ea38655005eb4a6247ce9355b518ba,bc5734bcc7e2d8e2e208ea483a09b158,zip,42/55,elderan,1992:06:19,1992-06-19,,1992,1416574498,2014-11-21,2014
+10006,0153949986a2ff771ef62670ded348023fbfae7bf0bb955878e97f25c1e877ca,1,kovter,9,locker,1,0278944425546630a6aa60fb5abf2b808b446431,ff189061d35cff903af5d25858d6c484,exe,35/54,elderan,2015:07:06,2015-07-06,2015:07:06,2015,1449027020,2015-12-02,2015
+10007,017428052ed5814eacf30cf6b4596468412805086e1afba0ec1b74effe38a988,1,locker,4,crypto,2,b20634b6904689db5136a339baecda7fc90c7078,886b02878836e8bc1e06ccfe73cf1d5b,exe,30/47,elderan,2013:05:07,2013-05-07,2013:05:07,2013,1367945475,2013-05-07,2013
+10008,0271d95f3d05175b71846709afa4194f99dfb886afc7883c61a27bc1f5555d3f,1,critroni,14,crypto,2,d2389c5d158d27713c84584a0230e91de29660df,f6fa4051156b35d3a8c9261cb0128d70,dll,47/54,elderan,2008:06:16,2008-06-16,2008:06:16,2008,1440332198,2015-08-23,2015
+10009,028df70f286c84d3bdd94ce817afee7bf23cab3a58a82d0080b7bc2d26de2a66,1,locker,4,crypto,2,f2dd4a0517d1d1c8824a2cc84c12a3f3ddac8cc2,4d36c89ec1915d018b47fc1ddd685234,dll,40/46,elderan,2012:12:22,2012-12-22,2012:12:22,2012,1368042704,2013-05-08,2013
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Get-Content ".\6_experiments\README.md"
+ML Experiments
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Get-Content ".\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv" -TotalCount 5
+sample_id,sample_type,family_label,type_label,5,8,18,32,33,34,35,37,41,43,46,47,49,50,59,60,63,64,65,66,69,71,75,87,90,92,94,98,108,109,111,113,114,116,118,119,120,122,124,130,131,133,134,135,136,148,150,155,157,158,159,163,171,178,180,186,193,195,198,203,208,225,227,31844,35566,39482,39484,40471,40473,40475,40479,40480,40481,40676,40714,40716,40753,100647,104290,104300,110219,110220,112411,113636,113637,119780,120873,120874,120875,124264,130140,131181,131375,131394,131400,131425,140099,140100,140101,147738,147744,147745,147746,147747,147748,147762,152555,153169,153296,153297,153298,153299,153300,153301,153302,153303,153304,153305,153306,153307,153308,153309,153310,153311,153312,153313,157202,157319,157348,157355,157368,157376,157381,214391,227164,227165,229503,229504,235995,237271,237272,237274,239745,248012,378629,401579,402712,402851,414018,417084,417548,418321,418350,1026936,1542461,1668009,1808559,1845849,1924020,1924061,1927580,2055798,2117027,2118086,2120431,2120452,2129256,2185628,2195841,2625467,2625469,2625487,2625820,2633869,2636843,2643480,2643483,2682340,2722838,2801568,2838308,2838699,2844099,2844552,2848321,2850581,2852128,2867661,2872709,2875351,2944930,3310099,3357783,3362174,3363719,3364661,3374141,3375604,3375652,3699511,3751305,3783330,3790169,3853929,3889369,3889568,3889646,3891164,3891252,3900195,3914518,3930900,4038443,4068744,4091021,4091145,4105504,4105505,4105775,4269561,4273145,4277946,4296534,4296599,4296605,4348636,4348644,4354710,4413990,4427117,4434794,4499918,4525101,4529676,4530610,4530744,4531820,4531998,4532114,4535595,4535738,4540427,4540432,4540446,4540854,4541826,4541838,4542077,4576552,4603844,4603979,4604965,4612344,4612611,4617674,4623073,4626980,4627079,4648709,4670103,4691338,4691748,4691810,4692708,4693015,4710093,4738467,4792955,4793660,4793661,4793662,4799048,4859513,4859670,4860736,4860773,4860789,4860871,4861076,4861106,4861139,4861159,4861226,4861500,4861602,4862138,4862183,4862251,4862293,4862294,4862303,4862639,4872738,4930365,5002395,5016235,5016236,5019674,5020620,5021727,5021898,5022951,5025746,5030108,5031780,5031896,5031897,5031901,5143602,5208338,5212101,5215182,5231733,5232109,5232303,5232357,5232615,5233839,5239844,5239849,5239853,5239860,5281136,5288318,5288405,5311043,5311452,5312373,5312439,5382756,5384718,5437210,5437259,5444854,5445105,5448852,5474224,5491559,5517021,5518150,5518292,5523325,5523423,5523673,5526377,5590655,5640158,5640348,5641679,5641703,5641710,5642246,5643673,5643844,5643846,5645701,5670833,5719174,5721444,5721668,5721727,5721755,5721816,5721824,5722220,5722271,5722372,5722641,5723146,5727350,5727381,5727511,5727799,5728263,5730890,5742347,5749902,5753474,5817603,5817651,5818815,5832017,5837666,5837953,5904345,5910487,5913755,5920401,5957765,5970218,5970268,5984385,6026544,6048565,6052560,6056459,6057974,6061534,6061759,6061831,6062160,6159327,6407551,6407552,6412202,6412331,6412433,6412440,6412496,6412497,6412506,6412541,6412694,6412705,6412719,6412736,6412800,6412885,6412960,6412971,6413045,6413071,6413093,6413127,6413138,6413231,6413237,6413238,6413285,6413307,6413337,6413338,6413344,6413348,6413363,6413491,6413657,6413830,6414360,6414405,6422071,6423452,6423768,6425224,6428606,6431041,6434638,6438330,6440376,6441505,6443490,6443496,6444748,6452112,6456061,6457209,6457217,6457233,6457239,6457244,6457252,6468009,6468013,6468069,6468070,6468080,6468089,6468099,6468124,6468132,6468147,6468152,6468163,6468165,6468166,6468169,6468170,6468193,6468195,6468200,6468202,6468204,6468211
+10001,1,3,2,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,0,0,0,0,1,0,0,1,0,1,1,0,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,0,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,1,1,0,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0,0,0,0,0,0,1,1,0,1,0,0,0,0,1,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,0,1,1,1,1,1,0,1,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+10002,1,12,2,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0
+10003,1,3,2,0,0,1,0,0,1,1,0,0,0,0,0,1,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,1,0,0,1,1,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,0,0,0,0,0,1,1,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1,1,0,1,1,1,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+10004,1,9,1,1,0,1,1,0,1,0,1,1,0,0,1,1,1,1,0,1,0,1,1,1,1,0,0,0,1,0,1,1,1,1,0,0,0,0,1,1,0,1,1,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,1,1,0,1,0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,1,1,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Get-Content ".\6_experiments\FS_MLRan_Datasets\RFE_selected_feature_names_dic.json"
+{
+    "5": "API:NtProtectVirtualMemory",
+    "8": "API:CreateProcessInternalW",
+    "18": "API:LdrGetProcedureAddress",
+    "32": "API:CreateActCtxW",
+    "33": "API:GetNativeSystemInfo",
+    "34": "API:NtAllocateVirtualMemory",
+    "35": "API:NtQueryInformationFile",
+    "37": "API:NtOpenProcess",
+    "41": "API:CoUninitialize",
+    "43": "API:Process32NextW",
+    "46": "API:CreateToolhelp32Snapshot",
+    "47": "API:RegSetValueExW",
+    "49": "API:GetSystemMetrics",
+    "50": "API:NtDelayExecution",
+    "59": "API:CoCreateInstance",
+    "60": "API:NtWriteFile",
+    "63": "API:NtQueryKey",
+    "64": "API:OpenServiceW",
+    "65": "API:GetComputerNameW",
+    "66": "API:RegCreateKeyExA",
+    "69": "API:SHGetFolderPathW",
+    "71": "API:RegCreateKeyExW",
+    "75": "API:NtSetInformationFile",
+    "87": "API:NtQueryDirectoryFile",
+    "90": "API:OpenSCManagerW",
+    "92": "API:RegSetValueExA",
+    "94": "API:Process32FirstW",
+    "98": "API:UuidCreate",
+    "108": "API:FindResourceExW",
+    "109": "API:RegEnumValueW",
+    "111": "API:GetFileAttributesExW",
+    "113": "API:DrawTextExW",
+    "114": "API:GetFileVersionInfoSizeW",
+    "116": "API:GetTempPathW",
+    "118": "API:GetFileVersionInfoW",
+    "119": "API:LoadResource",
+    "120": "API:DeviceIoControl",
+    "122": "API:FindWindowW",
+    "124": "API:CreateDirectoryW",
+    "130": "API:GetSystemDirectoryW",
+    "131": "API:RegEnumKeyExW",
+    "133": "API:GetDiskFreeSpaceExW",
+    "134": "API:SetWindowsHookExW",
+    "135": "API:GetFileInformationByHandle",
+    "136": "API:GetSystemWindowsDirectoryW",
+    "148": "API:WriteConsoleW",
+    "150": "API:GetComputerNameA",
+    "155": "API:WriteProcessMemory",
+    "157": "API:NtGetContextThread",
+    "158": "API:NtSetContextThread",
+    "159": "API:ioctlsocket",
+    "163": "API:RegQueryInfoKeyW",
+    "171": "API:GetSystemDirectoryA",
+    "178": "API:FindResourceA",
+    "180": "API:SHGetSpecialFolderLocation",
+    "186": "API:RemoveDirectoryA",
+    "193": "API:SendNotifyMessageW",
+    "195": "API:GlobalMemoryStatus",
+    "198": "API:LoadStringA",
+    "203": "API:GetCursorPos",
+    "208": "API:RemoveDirectoryW",
+    "225": "API:RegDeleteKeyW",
+    "227": "API:RtlAddVectoredExceptionHandler",
+    "31844": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Borland\\Delphi\\Locales",
+    "35566": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\CTF\\LayoutIcon\\0409\\00020409",
+    "39482": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+    "39484": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+    "40471": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{748d58ed-7f9a-11ef-945b-806e6f6e6963}\\",
+    "40473": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{748d58ee-7f9a-11ef-945b-806e6f6e6963}\\",
+    "40475": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{748d58f1-7f9a-11ef-945b-806e6f6e6963}\\",
+    "40479": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{887e67eb-1985-11ef-9840-806e6f6e6963}\\",
+    "40480": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{887e67ec-1985-11ef-9840-806e6f6e6963}\\",
+    "40481": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{887e67ef-1985-11ef-9840-806e6f6e6963}\\",
+    "40676": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Wpad\\{68AD045D-A60B-4E2E-BC0E-3B43DE6B671F}",
+    "40714": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Comdlg32",
+    "40716": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+    "40753": "REG:OPENED:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Cached",
+    "100647": "REG:OPENED:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\CTF\\KnownClasses",
+    "104290": "REG:OPENED:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\LanguagePack\\SurrogateFallback",
+    "104300": "REG:OPENED:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\LanguagePack\\SurrogateFallback\\MS Sans Serif",
+    "110219": "REG:OPENED:HKEY_LOCAL_MACHINE\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\explorer\\FolderDescriptions\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}",
+    "110220": "REG:OPENED:HKEY_LOCAL_MACHINE\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\explorer\\FolderDescriptions\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\PropertyBag",
+    "112411": "REG:OPENED:HKEY_LOCAL_MACHINE\\SYSTEM\\ControlSet001\\services\\Winsock\\Setup Migration\\Providers\\Tcpip",
+    "113636": "REG:OPENED:HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Winsock\\Parameters",
+    "113637": "REG:OPENED:HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Winsock\\Setup Migration\\Providers",
+    "119780": "REG:OPENED:HKEY_LOCAL_MACHINE\\Software\\Microsoft\\CTF\\TIP\\{0000897b-83df-4b96-be07-0fb58b01c4a4}\\LanguageProfile\\0x00000000\\{0001bea3-ed56-483d-a2e2-aeae25577436}",
+    "120873": "REG:OPENED:HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\S-1-5-21-1333523494-3206289307-1491016761-500",
+    "120874": "REG:OPENED:HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\S-1-5-21-349486357-1417008628-870289929-500",
+    "120875": "REG:OPENED:HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\S-1-5-21-4114181432-2397392814-2180606575-500",
+    "124264": "REG:OPENED:HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Installer\\UserData",
+    "130140": "REG:OPENED:HKEY_LOCAL_MACHINE\\Software\\Policies\\Microsoft\\Windows\\Installer",
+    "131181": "REG:OPENED:HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Control\\Class\\{4d36e972-e325-11ce-bfc1-08002be10318}",
+    "131375": "REG:OPENED:HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\LDAP",
+    "131394": "REG:OPENED:HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\Tcpip6\\Parameters\\Winsock",
+    "131400": "REG:OPENED:HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Winsock",
+    "131425": "REG:OPENED:HKEY_LOCAL_MACHINE\\System\\Setup",
+    "140099": "REG:READ:HKEY_CURRENT_USER\\Keyboard Layout\\Toggle\\Hotkey",
+    "140100": "REG:READ:HKEY_CURRENT_USER\\Keyboard Layout\\Toggle\\Language Hotkey",
+    "140101": "REG:READ:HKEY_CURRENT_USER\\Keyboard Layout\\Toggle\\Layout Hotkey",
+    "147738": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Command Processor\\AutoRun",
+    "147744": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Command Processor\\CompletionChar",
+    "147745": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Command Processor\\DefaultColor",
+    "147746": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Command Processor\\DelayedExpansion",
+    "147747": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Command Processor\\DisableUNCCheck",
+    "147748": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Command Processor\\EnableExtensions",
+    "147762": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Command Processor\\PathCompletionChar",
+    "152555": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows\\DragDelay",
+    "153169": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\UseDoubleClickTimer",
+    "153296": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{748d58ed-7f9a-11ef-945b-806e6f6e6963}\\Data",
+    "153297": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{748d58ed-7f9a-11ef-945b-806e6f6e6963}\\Generation",
+    "153298": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{748d58ee-7f9a-11ef-945b-806e6f6e6963}\\Data",
+    "153299": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{748d58ee-7f9a-11ef-945b-806e6f6e6963}\\Generation",
+    "153300": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{748d58f1-7f9a-11ef-945b-806e6f6e6963}\\Data",
+    "153301": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{748d58f1-7f9a-11ef-945b-806e6f6e6963}\\Generation",
+    "153302": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{7ace8c1d-1d34-11ef-b467-806e6f6e6963}\\Data",
+    "153303": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{7ace8c1d-1d34-11ef-b467-806e6f6e6963}\\Generation",
+    "153304": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{7ace8c1e-1d34-11ef-b467-806e6f6e6963}\\Data",
+    "153305": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{7ace8c1e-1d34-11ef-b467-806e6f6e6963}\\Generation",
+    "153306": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{7ace8c21-1d34-11ef-b467-806e6f6e6963}\\Data",
+    "153307": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{7ace8c21-1d34-11ef-b467-806e6f6e6963}\\Generation",
+    "153308": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{887e67eb-1985-11ef-9840-806e6f6e6963}\\Data",
+    "153309": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{887e67eb-1985-11ef-9840-806e6f6e6963}\\Generation",
+    "153310": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{887e67ec-1985-11ef-9840-806e6f6e6963}\\Data",
+    "153311": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{887e67ec-1985-11ef-9840-806e6f6e6963}\\Generation",
+    "153312": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{887e67ef-1985-11ef-9840-806e6f6e6963}\\Data",
+    "153313": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2\\CPC\\Volume\\{887e67ef-1985-11ef-9840-806e6f6e6963}\\Generation",
+    "157202": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Wpad\\WpadOverride",
+    "157319": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\AllowFileCLSIDJunctions",
+    "157348": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\NoClose",
+    "157355": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\NoDrives",
+    "157368": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\NoNetConnectDisconnect",
+    "157376": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\NoRecentDocsHistory",
+    "157381": "REG:READ:HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\NoRun",
+    "214391": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\CTF\\TIP\\{0000897b-83df-4b96-be07-0fb58b01c4a4}\\LanguageProfile\\0x00000000\\{0001bea3-ed56-483d-a2e2-aeae25577436}\\Enable",
+    "227164": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\OLE\\PageAllocatorSystemHeapIsPrivate",
+    "227165": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\OLE\\PageAllocatorUseSystemHeap",
+    "229503": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\SQMClient\\Windows\\DisabledSessions\\GlobalSession",
+    "229504": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\SQMClient\\Windows\\DisabledSessions\\MachineThrottling",
+    "235995": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\FontSubstitutes\\MS Shell Dlg",
+    "237271": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\S-1-5-21-1333523494-3206289307-1491016761-500\\ProfileImagePath",
+    "237272": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\S-1-5-21-349486357-1417008628-870289929-500\\ProfileImagePath",
+    "237274": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\S-1-5-21-4114181432-2397392814-2180606575-500\\ProfileImagePath",
+    "239745": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DevicePath",
+    "248012": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\AllowFileCLSIDJunctions",
+    "378629": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Wow6432Node\\Microsoft\\CTF\\EnableAnchorContext",
+    "401579": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Windows\\LoadAppInit_DLLs",
+    "402712": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\CommonFilesDir",
+    "402851": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\ProgramFilesDir",
+    "414018": "REG:READ:HKEY_LOCAL_MACHINE\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\Windows Error Reporting\\WMR\\Disable",
+    "417084": "REG:READ:HKEY_LOCAL_MACHINE\\SYSTEM\\ControlSet001\\Control\\CMF\\Config\\SYSTEM",
+    "417548": "REG:READ:HKEY_LOCAL_MACHINE\\SYSTEM\\ControlSet001\\Control\\Nls\\CodePage\\950",
+    "418321": "REG:READ:HKEY_LOCAL_MACHINE\\SYSTEM\\ControlSet001\\Control\\Nls\\Language Groups\\1",
+    "418350": "REG:READ:HKEY_LOCAL_MACHINE\\SYSTEM\\ControlSet001\\Control\\Nls\\Locale\\00000409",
+    "1026936": "FILE:EXISTS:c:\\",
+    "1542461": "FILE:EXISTS:c:\\programdata\\microsoft\\windows\\start menu\\programs",
+    "1668009": "FILE:EXISTS:c:\\users",
+    "1808559": "FILE:FAILED:\\device\\netbt_tcpip_{846ee342-7039-11de-9d20-806e6f6e6963}",
+    "1845849": "FILE:FAILED:c:\\users\\administrator\\appdata\\local\\temp",
+    "1924020": "FILE:OPENED:\\\\?\\pipe\\wkssvc",
+    "1924061": "FILE:OPENED:c:\\",
+    "1927580": "FILE:OPENED:c:\\program files (x86)",
+    "2055798": "FILE:OPENED:c:\\program files\\windows nt\\accessories\\wordpad.exe",
+    "2117027": "FILE:OPENED:c:\\windows\\globalization\\sorting\\sortdefault.nls",
+    "2118086": "FILE:OPENED:c:\\windows\\system32",
+    "2120431": "FILE:OPENED:c:\\windows\\system32\\en-us\\imageres.dll.mui",
+    "2120452": "FILE:OPENED:c:\\windows\\system32\\en-us\\netmsg.dll.mui",
+    "2129256": "FILE:READ:\\\\?\\pipe\\wkssvc",
+    "2185628": "FILE:RECREATED:\\??\\nsi",
+    "2195841": "FILE:WRITTEN:\\\\?\\pipe\\wkssvc",
+    "2625467": "DIRECTORY:CREATED:c:\\users",
+    "2625469": "DIRECTORY:CREATED:c:\\users\\administrator",
+    "2625487": "DIRECTORY:CREATED:c:\\users\\administrator\\appdata",
+    "2625820": "DIRECTORY:CREATED:c:\\users\\administrator\\appdata\\local\\microsoft\\windows\\wer\\reportarchive",
+    "2633869": "DIRECTORY:CREATED:c:\\users\\administrator\\appdata\\roaming",
+    "2636843": "DIRECTORY:ENUMERATED:c:\\documents and settings\\*.*",
+    "2643480": "DIRECTORY:ENUMERATED:c:\\perflogs\\*.*",
+    "2643483": "DIRECTORY:ENUMERATED:c:\\perflogs\\admin\\*.*",
+    "2682340": "DIRECTORY:ENUMERATED:c:\\users\\administrator",
+    "2722838": "DIRECTORY:ENUMERATED:c:\\windows\\system32\\*.*",
+    "2801568": "STRING:                                 h",
+    "2838308": "STRING:         (((((                  h",
+    "2838699": "STRING:         h((((                  h",
+    "2844099": "STRING:        <requestedexecutionlevel level=\"asinvoker\" uiaccess=\"false\"></requestedexecutionlevel>",
+    "2844552": "STRING:        <supportedos id=\"{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}\"/>",
+    "2848321": "STRING:        }",
+    "2850581": "STRING:      </requestedprivileges>",
+    "2852128": "STRING:      <requestedprivileges>",
+    "2867661": "STRING:    processorarchitecture=\"x86\"",
+    "2872709": "STRING:  </trustinfo>",
+    "2875351": "STRING:  <trustinfo xmlns=\"urn:schemas-microsoft-com:asm.v3\">",
+    "2944930": "STRING:!this program cannot be run in dos mode.",
+    "3310099": "STRING:- abort() has been called",
+    "3357783": "STRING:.?avexception@std@@",
+    "3362174": "STRING:.aspack",
+    "3363719": "STRING:.cctor",
+    "3364661": "STRING:.data$r",
+    "3374141": "STRING:.pdata",
+    "3375604": "STRING:.rdata$r",
+    "3375652": "STRING:.reloc",
+    "3699511": "STRING:7777777",
+    "3751305": "STRING:8ldict",
+    "3783330": "STRING:9c`u99c\\t4",
+    "3790169": "STRING:9ldict",
+    "3853929": "STRING:;;b&f7b",
+    "3889369": "STRING:</application>",
+    "3889568": "STRING:</body>",
+    "3889646": "STRING:</dependency>",
+    "3891164": "STRING:</form>",
+    "3891252": "STRING:</html>",
+    "3900195": "STRING:<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>",
+    "3914518": "STRING:<dependency>",
+    "3930900": "STRING:<head>",
+    "4038443": "STRING:>ldict",
+    "4068744": "STRING:?da/b6h",
+    "4091021": "STRING:@.data",
+    "4091145": "STRING:@.reloc",
+    "4105504": "STRING:@h??weldj;",
+    "4105505": "STRING:@h??weldj>",
+    "4105775": "STRING:@hnfhd",
+    "4269561": "STRING:__based(",
+    "4273145": "STRING:_cicos",
+    "4277946": "STRING:_initterm",
+    "4296534": "STRING:`.itext",
+    "4296599": "STRING:`.rdata",
+    "4296605": "STRING:`.rsrc",
+    "4348636": "STRING:a_a^a]a\\_",
+    "4348644": "STRING:a_a^a]a\\_^]",
+    "4354710": "STRING:accept",
+    "4413990": "STRING:b4fhd&b",
+    "4427117": "STRING:bad allocation",
+    "4434794": "STRING:beginpaint",
+    "4499918": "STRING:callwindowproca",
+    "4525101": "STRING:cmd.exe",
+    "4529676": "STRING:comctl32.dll",
+    "4530610": "STRING:computehash",
+    "4530744": "STRING:concat",
+    "4531820": "STRING:contains",
+    "4531998": "STRING:context",
+    "4532114": "STRING:control",
+    "4535595": "STRING:corexitprocess",
+    "4535738": "STRING:cotaskmemfree",
+    "4540427": "STRING:createdirectorya",
+    "4540432": "STRING:createdirectoryw",
+    "4540446": "STRING:createencryptor",
+    "4540854": "STRING:createwindowexa",
+    "4541826": "STRING:cryptdecrypt",
+    "4541838": "STRING:cryptencrypt",
+    "4542077": "STRING:cryptstringtobinarya",
+    "4576552": "STRING:d/;rd'c7crd",
+    "4603844": "STRING:delete",
+    "4603979": "STRING:deletefilea",
+    "4604965": "STRING:desktop.ini",
+    "4612344": "STRING:dispatchmessagea",
+    "4612611": "STRING:dispose",
+    "4617674": "STRING:dllgetversion",
+    "4623073": "STRING:dosdatetimetofiletime",
+    "4626980": "STRING:drawtexta",
+    "4627079": "STRING:drdhd7h",
+    "4648709": "STRING:e(?(e8b",
+    "4670103": "STRING:eabort",
+    "4691338": "STRING:enablewindow",
+    "4691748": "STRING:enddialog",
+    "4691810": "STRING:endpaint",
+    "4692708": "STRING:entercriticalsection",
+    "4693015": "STRING:enumprocesses",
+    "4710093": "STRING:exe(;2d",
+    "4738467": "STRING:f9:t!v",
+    "4792955": "STRING:fileversion",
+    "4793660": "STRING:findfirstfilea",
+    "4793661": "STRING:findfirstfileexa",
+    "4793662": "STRING:findfirstfileexw",
+    "4799048": "STRING:flushfilebuffers",
+    "4859513": "STRING:get_length",
+    "4859670": "STRING:get_name",
+    "4860736": "STRING:getcomputernamew",
+    "4860773": "STRING:getconsolecp",
+    "4860789": "STRING:getconsolemode",
+    "4860871": "STRING:getcurrentprocessid",
+    "4861076": "STRING:getenvironmentvariablea",
+    "4861106": "STRING:getexitcodeprocess",
+    "4861139": "STRING:getfileattributesa",
+    "4861159": "STRING:getfiles",
+    "4861226": "STRING:getfullpathnamea",
+    "4861500": "STRING:getlogicaldrives",
+    "4861602": "STRING:getmodulefilenamew",
+    "4862138": "STRING:getshortpathnamea",
+    "4862183": "STRING:getstartupinfow",
+    "4862251": "STRING:getsysteminfo",
+    "4862293": "STRING:gettempfilenamea",
+    "4862294": "STRING:gettempfilenamew",
+    "4862303": "STRING:gettemppatha",
+    "4862639": "STRING:getwindowrect",
+    "4872738": "STRING:globalfree",
+    "4930365": "STRING:heapalloc",
+    "5002395": "STRING:ienumerator",
+    "5016235": "STRING:imagelist_create",
+    "5016236": "STRING:imagelist_destroy",
+    "5019674": "STRING:initializearray",
+    "5020620": "STRING:install",
+    "5021727": "STRING:interlockedexchange",
+    "5021898": "STRING:internalname",
+    "5022951": "STRING:invalidaterect",
+    "5025746": "STRING:iphlpapi.dll",
+    "5030108": "STRING:isdbcsleadbyte",
+    "5031780": "STRING:isvalidcodepage",
+    "5031896": "STRING:iswindow",
+    "5031897": "STRING:iswindowenabled",
+    "5031901": "STRING:iswindowvisible",
+    "5143602": "STRING:kernel32.dll",
+    "5208338": "STRING:labels",
+    "5212101": "STRING:lca<e3",
+    "5215182": "STRING:leavecriticalsection",
+    "5231733": "STRING:loader error",
+    "5232109": "STRING:loadresource",
+    "5232303": "STRING:locale",
+    "5232357": "STRING:localfree",
+    "5232615": "STRING:lockresource",
+    "5233839": "STRING:lookup",
+    "5239844": "STRING:lstrcata",
+    "5239849": "STRING:lstrcmpia",
+    "5239853": "STRING:lstrcpya",
+    "5239860": "STRING:lstrlena",
+    "5281136": "STRING:malloc",
+    "5288318": "STRING:memmove",
+    "5288405": "STRING:memset",
+    "5311043": "STRING:mscoree.dll",
+    "5311452": "STRING:msi.dll",
+    "5312373": "STRING:msvbvm60.dll",
+    "5312439": "STRING:msvcrt.dll",
+    "5382756": "STRING:ntdll.dll",
+    "5384718": "STRING:nullsoftinst",
+    "5437210": "STRING:oleaut32.dll",
+    "5437259": "STRING:oleinitialize",
+    "5444854": "STRING:openmutexw",
+    "5445105": "STRING:operator",
+    "5448852": "STRING:originalfilename",
+    "5474224": "STRING:p.rsrc",
+    "5491559": "STRING:padpadp",
+    "5517021": "STRING:pp9e u:ppvwp",
+    "5518150": "STRING:pppppp",
+    "5518292": "STRING:pppppws",
+    "5523325": "STRING:productcode",
+    "5523423": "STRING:productversion",
+    "5523673": "STRING:programfilesdir",
+    "5526377": "STRING:pssssss",
+    "5590655": "STRING:qqswj0j@",
+    "5640158": "STRING:readfile",
+    "5640348": "STRING:readprocessmemory",
+    "5641679": "STRING:regclosekey",
+    "5641703": "STRING:regdeletekeyexw",
+    "5641710": "STRING:regdeletevaluea",
+    "5642246": "STRING:regsetvalueexa",
+    "5643673": "STRING:remove",
+    "5643844": "STRING:removedirectorya",
+    "5643846": "STRING:removedirectoryw",
+    "5645701": "STRING:return false;",
+    "5670833": "STRING:runtime error     at 00000000",
+    "5719174": "STRING:sendmessagea",
+    "5721444": "STRING:setbkcolor",
+    "5721668": "STRING:setcurrentdirectorya",
+    "5721727": "STRING:setdlgitemtexta",
+    "5721755": "STRING:setendoffile",
+    "5721816": "STRING:setfilepointerex",
+    "5721824": "STRING:setfiletime",
+    "5722220": "STRING:setservicestatus",
+    "5722271": "STRING:setstdhandle",
+    "5722372": "STRING:settimer",
+    "5722641": "STRING:setup.exe",
+    "5723146": "STRING:setwindowpos",
+    "5727350": "STRING:shell32.dll",
+    "5727381": "STRING:shellexecutea",
+    "5727511": "STRING:shgetmalloc",
+    "5727799": "STRING:shlwapi.dll",
+    "5728263": "STRING:showwindow",
+    "5730890": "STRING:sizeofresource",
+    "5742347": "STRING:special",
+    "5749902": "STRING:ssvwh ",
+    "5753474": "STRING:stringfileinfo",
+    "5817603": "STRING:the ordinal %u could not be located in the dynamic link library %s",
+    "5817651": "STRING:the procedure entry point %s could not be located in the dynamic link library %s",
+    "5818815": "STRING:this program must be run under win32",
+    "5832017": "STRING:toarray",
+    "5837666": "STRING:trackpopupmenu",
+    "5837953": "STRING:translation",
+    "5904345": "STRING:unhandledexceptionfilter",
+    "5910487": "STRING:uqpxy]y[",
+    "5913755": "STRING:user32",
+    "5920401": "STRING:uvwatauavawh",
+    "5957765": "STRING:varfileinfo",
+    "5970218": "STRING:virtualallocex",
+    "5970268": "STRING:virtualquery",
+    "5984385": "STRING:vs_version_info",
+    "6026544": "STRING:watauavawh",
+    "6048565": "STRING:wow64disablewow64fsredirection",
+    "6052560": "STRING:writeconsolew",
+    "6056459": "STRING:wtsapi32.dll",
+    "6057974": "STRING:wuser32.dll",
+    "6061534": "STRING:wwwpws",
+    "6061759": "STRING:wwwwww",
+    "6061831": "STRING:wwwwwwww",
+    "6062160": "STRING:wwwwwx",
+    "6159327": "STRING:y_^][y",
+    "6407551": "SYSTEM:DLL_LOADED:advapi32",
+    "6407552": "SYSTEM:DLL_LOADED:advapi32.dll",
+    "6412202": "SYSTEM:DLL_LOADED:c:\\windows\\system32\\imm32.dll",
+    "6412331": "SYSTEM:DLL_LOADED:c:\\windows\\system32\\ole32.dll",
+    "6412433": "SYSTEM:DLL_LOADED:c:\\windows\\system32\\uxtheme.dll",
+    "6412440": "SYSTEM:DLL_LOADED:c:\\windows\\system32\\version.dll",
+    "6412496": "SYSTEM:DLL_LOADED:c:\\windows\\system32\\wship6.dll",
+    "6412497": "SYSTEM:DLL_LOADED:c:\\windows\\system32\\wshtcpip.dll",
+    "6412506": "SYSTEM:DLL_LOADED:c:\\windows\\system32\\xmllite.dll",
+    "6412541": "SYSTEM:DLL_LOADED:c:\\windows\\syswow64\\msctf.dll",
+    "6412694": "SYSTEM:DLL_LOADED:c:\\windows\\winsxs\\amd64_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.7601.17514_none_2b24536c71ed437a\\gdiplus.dll",
+    "6412705": "SYSTEM:DLL_LOADED:cfgmgr32.dll",
+    "6412719": "SYSTEM:DLL_LOADED:comctl32.dll",
+    "6412736": "SYSTEM:DLL_LOADED:crypt32.dll",
+    "6412800": "SYSTEM:DLL_LOADED:dwmapi.dll",
+    "6412885": "SYSTEM:DLL_LOADED:gdiplus.dll",
+    "6412960": "SYSTEM:DLL_LOADED:imm32.dll",
+    "6412971": "SYSTEM:DLL_LOADED:iphlpapi",
+    "6413045": "SYSTEM:DLL_LOADED:mpr.dll",
+    "6413071": "SYSTEM:DLL_LOADED:msimg32.dll",
+    "6413093": "SYSTEM:DLL_LOADED:msls31.dll",
+    "6413127": "SYSTEM:DLL_LOADED:netutils.dll",
+    "6413138": "SYSTEM:DLL_LOADED:nsi.dll",
+    "6413231": "SYSTEM:DLL_LOADED:rasman.dll",
+    "6413237": "SYSTEM:DLL_LOADED:riched20",
+    "6413238": "SYSTEM:DLL_LOADED:riched20.dll",
+    "6413285": "SYSTEM:DLL_LOADED:shlwapi.dll",
+    "6413307": "SYSTEM:DLL_LOADED:sspicli.dll",
+    "6413337": "SYSTEM:DLL_LOADED:urlmon.dll",
+    "6413338": "SYSTEM:DLL_LOADED:user32",
+    "6413344": "SYSTEM:DLL_LOADED:usp10.dll",
+    "6413348": "SYSTEM:DLL_LOADED:uxtheme.dll",
+    "6413363": "SYSTEM:DLL_LOADED:version.dll",
+    "6413491": "SYSTEM:GUID:{000214f9-0000-0000-c000-000000000046}",
+    "6413657": "SYSTEM:GUID:{2933bf81-7b36-11d2-b20e-00c04f983e60}",
+    "6413830": "SYSTEM:GUID:{56fdf344-fd6d-11d0-958a-006097c9a090}",
+    "6414360": "SYSTEM:GUID:{ea1afb91-9e28-4b86-90e9-9e9f8a5eefaf}",
+    "6414405": "SYSTEM:GUID:{f5078f32-c551-11d3-89b9-0000f81fe221}",
+    "6422071": "DROP:EXTENSION:bmp",
+    "6423452": "DROP:EXTENSION:dat",
+    "6423768": "DROP:EXTENSION:dll",
+    "6425224": "DROP:EXTENSION:exe",
+    "6428606": "DROP:EXTENSION:ini",
+    "6431041": "DROP:EXTENSION:log",
+    "6434638": "DROP:EXTENSION:png",
+    "6438330": "DROP:EXTENSION:ttf",
+    "6440376": "DROP:EXTENSION:wav",
+    "6441505": "DROP:EXTENSION:xml",
+    "6443490": "DROP:TYPE:ascii_text",
+    "6443496": "DROP:TYPE:ascii_text,_with_crlf_line_terminators",
+    "6444748": "DROP:TYPE:empty",
+    "6452112": "DROP:TYPE:little-endian_utf-16_unicode_text,_with_crlf,_cr_line_terminators",
+    "6456061": "DROP:TYPE:pc_bitmap,_windows_3.x_format,_164_x_314_x_24",
+    "6457209": "DROP:TYPE:pe32+_executable_(console)_x86-64,_for_ms_windows",
+    "6457217": "DROP:TYPE:pe32+_executable_(dll)_(gui)_x86-64,_for_ms_windows",
+    "6457233": "DROP:TYPE:pe32_executable_(dll)_(console)_intel_80386,_for_ms_windows",
+    "6457239": "DROP:TYPE:pe32_executable_(dll)_(gui)_intel_80386,_for_ms_windows",
+    "6457244": "DROP:TYPE:pe32_executable_(dll)_(gui)_intel_80386_(stripped_to_external_pdb),_for_ms_windows",
+    "6457252": "DROP:TYPE:pe32_executable_(gui)_intel_80386,_for_ms_windows,_nullsoft_installer_self-extracting_archive",
+    "6468009": "DROP:TYPE:xml_1.0_document,_ascii_text,_with_crlf_line_terminators",
+    "6468013": "DROP:TYPE:xml_1.0_document,_ascii_text,_with_very_long_lines,_with_crlf_line_terminators",
+    "6468069": "SIGNATURE:allocates_execute_remote_process",
+    "6468070": "SIGNATURE:allocates_rwx",
+    "6468080": "SIGNATURE:antisandbox_foregroundwindows",
+    "6468089": "SIGNATURE:antivm_disk_size",
+    "6468099": "SIGNATURE:antivm_queries_computername",
+    "6468124": "SIGNATURE:console_output",
+    "6468132": "SIGNATURE:dead_host",
+    "6468147": "SIGNATURE:exe_appdata",
+    "6468152": "SIGNATURE:has_authenticode",
+    "6468163": "SIGNATURE:injection_modifies_memory",
+    "6468165": "SIGNATURE:injection_ntsetcontextthread",
+    "6468166": "SIGNATURE:injection_process_search",
+    "6468169": "SIGNATURE:injection_runpe",
+    "6468170": "SIGNATURE:injection_write_memory",
+    "6468193": "SIGNATURE:network_http",
+    "6468195": "SIGNATURE:network_icmp",
+    "6468200": "SIGNATURE:nolookup_communication",
+    "6468202": "SIGNATURE:origin_langid",
+    "6468204": "SIGNATURE:packer_entropy",
+    "6468211": "SIGNATURE:persistence_autorun"
+}
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Get-Content ".\6_experiments\FS_MLRan_Datasets\RFE_selected_feature_names_dic.json" -TotalCount 30
+{
+    "5": "API:NtProtectVirtualMemory",
+    "8": "API:CreateProcessInternalW",
+    "18": "API:LdrGetProcedureAddress",
+    "32": "API:CreateActCtxW",
+    "33": "API:GetNativeSystemInfo",
+    "34": "API:NtAllocateVirtualMemory",
+    "35": "API:NtQueryInformationFile",
+    "37": "API:NtOpenProcess",
+    "41": "API:CoUninitialize",
+    "43": "API:Process32NextW",
+    "46": "API:CreateToolhelp32Snapshot",
+    "47": "API:RegSetValueExW",
+    "49": "API:GetSystemMetrics",
+    "50": "API:NtDelayExecution",
+    "59": "API:CoCreateInstance",
+    "60": "API:NtWriteFile",
+    "63": "API:NtQueryKey",
+    "64": "API:OpenServiceW",
+    "65": "API:GetComputerNameW",
+    "66": "API:RegCreateKeyExA",
+    "69": "API:SHGetFolderPathW",
+    "71": "API:RegCreateKeyExW",
+    "75": "API:NtSetInformationFile",
+    "87": "API:NtQueryDirectoryFile",
+    "90": "API:OpenSCManagerW",
+    "92": "API:RegSetValueExA",
+    "94": "API:Process32FirstW",
+    "98": "API:UuidCreate",
+    "108": "API:FindResourceExW",
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Get-Content ".\README.md" | Select-String -Pattern "sample_type|type_label|family_label|ransomware|benign|malware" -Context 2,3
+
+> # MLRan: A Behavioural Dataset for Ransomware Analysis and Detection
+
+  [![arXiv](https://img.shields.io/badge/arXiv-2505.18613-b31b1b.svg)](https://arxiv.org/abs/2505.18613)
+
+> **MLRan** is a large-scale, high-quality behavioural dataset designed to support research in machine learning-based ransomware detection,
+classification, and behavioural analysis. The dataset comprises **over 4,800 dynamically analysed samples**, spanning **64 ransomware families**
+and a **balanced set of goodware**, collected between **2006 and 2024**. The dataset covers all major types of ransomware, including locker,
+crypto, ransomware-as-a-service (RaaS), and modern types.
+
+> MLRan is developed in line with **GUIDE-MLRan**, a set of practical guidelines we propose for constructing high-quality behavioural ransomware
+datasets. The repository provides open access to the dataset (feature-processed), collection and parsing scripts, machine learning pipelines, and
+interpretability experiments, all designed to ensure reproducibility and transparency.
+
+  You can read more about the dataset in ArXiv: [Read the paper](https://arxiv.org/abs/2505.18613)
+
+  Please cite the following if you use MLRan in your work:
+
+> Onwuegbuche, F. C., Olaoluwa, A., Jurcut, A. D., & Pasquale, L. (2025). MLRan: A Behavioural Dataset for Ransomware Analysis and Detection.
+arXiv preprint arXiv:2505.18613.
+
+  ```bibtex
+  @article{onwuegbuche2025mlran,
+>   title={MLRan: A Behavioural Dataset for Ransomware Analysis and Detection},
+    author={Onwuegbuche, Faithful Chiagoziem and Adelodun, Sunday Olaoluwa and Jurcut, Anca Delia and Pasquale, Liliana},
+    journal={arXiv preprint arXiv:2505.18613},
+    year={2025},
+  mlran/
+  â”‚
+> â”œâ”€â”€ 1_sample_collection_scripts/       # Scripts to collect goodware and ransomware samples
+  â”œâ”€â”€ 2_collected_samples_metadata/      # Metadata associated with each analysed sample
+  â”œâ”€â”€ 3_cuckoo_submission_automation/    # Scripts for automated Cuckoo submission and report extraction
+  â”œâ”€â”€ 4_cuckoo_parser_scripts/           # Parsers for extracting behavioural features from Cuckoo reports
+  | ---------------------------- | ------------------ |
+  | Total Samples                | 4,800+             |
+> | Ransomware Families          | 64                 |
+  | Time Range                   | 2006â€“2024          |
+  | Feature Space (raw)          | 6.4 million+       |
+  | Feature Space (reduced)      | 483 (via MI + RFE) |
+  ## Disclaimer
+
+> All ransomware analyses were conducted in **controlled sandbox environments**. This repository **does not distribute raw binaries**. However, we
+provide the hashes of the samples and complete metadata, including code to help in downloading the samples. Researchers are advised to follow
+appropriate safety protocols when working with malware and to comply with their institutionâ€™s ethical and legal standards.
+
+  ## Contact
+
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Import-Csv ".\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv" | Group-Object sample_type | Select-Object Name, Count
+
+Name Count
+---- -----
+1     2330
+0     2550
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Import-Csv ".\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv" | Group-Object sample_type, ransomware_family | Select-Object Name, Count
+
+Name             Count
+----             -----
+1, cryptolocker    104
+1, cryptowall       52
+1, kovter           61
+1, matsnu           57
+1, locker           87
+1, critroni         48
+1, kollah           25
+1, reveton          89
+1, trojan-ransom    32
+1, teslacrypt       27
+1, pdpcoder          5
+1, medusalocker     25
+1, nanolocker        8
+1, gandcrab         68
+1, padcrypt         10
+1, locky            37
+1, wannacry         28
+1, maze             50
+1, ryuk             30
+1, cryptxxx         14
+1, try2cry           8
+1, egregor          36
+1, nemty            21
+1, wastedlocker     26
+1, 7ev3n            22
+1, samsam           22
+1, sage             17
+1, lockergoga       19
+1, virlock          81
+1, philadelphia     13
+1, magniber         48
+1, cerber           25
+1, krakencryptor    30
+1, dharma           64
+1, clop             29
+1, mamba            11
+1, dmalocker         5
+1, vhd              45
+1, deathransom      18
+1, revil            62
+1, phobos           62
+1, mbrlock          66
+1, crypmodadv       47
+1, shade            25
+1, mira             16
+1, wacatac          52
+1, gimemo            9
+1, avoslocker       13
+1, shodi            71
+1, gogo             29
+1, delshad          11
+1, hiddentear       28
+1, pajetbin        134
+1, lockbit          20
+1, blackcat         17
+1, play             41
+1, royal            14
+1, 8base            25
+1, blackbasta       18
+1, akira            14
+1, bianlian         41
+1, conti            46
+1, hive             49
+1, nefilim          23
+0, goodware       2550
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> $train = Import-Csv ".\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv"; "Rows: $($train.Count)"; "Columns: $($train[0].PSObject.Properties.Count)"
+Rows: 3905
+Columns: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> ($train[0].PSObject.Properties | Measure-Object).Count
+487
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> $test = Import-Csv ".\6_experiments\FS_MLRan_Datasets\MLRan_X_test_RFE.csv"; "Rows: $($test.Count)"; "Columns: $(($test[0].PSObject.Properties | Measure-Object).Count)"
+Rows: 975
+Columns: 487
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> $train[0].PSObject.Properties.Name | Select-Object -First 10
+sample_id
+sample_type
+family_label
+type_label
+5
+8
+18
+32
+33
+34
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> $train[0].PSObject.Properties.Name | Select-Object -Last 10
+6468165
+6468166
+6468169
+6468170
+6468193
+6468195
+6468200
+6468202
+6468204
+6468211
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> $train | Group-Object type_label | Select-Object Name, Count
+
+Name Count
+---- -----
+2      912
+1      218
+3      376
+4      359
+0     2040
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> $test | Group-Object sample_type | Select-Object Name, Count
+
+Name Count
+---- -----
+1      465
+0      510
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> $test | Group-Object type_label | Select-Object Name, Count
+
+Name Count
+---- -----
+1       55
+2      228
+4       90
+3       92
+0      510
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> ..
+.. : The term '..' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a
+path was included, verify that the path is correct and try again.
+At line:1 char:1
++ ..
++ ~~
+    + CategoryInfo          : ObjectNotFound: (..:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> cd ..
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset> cd ..
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> Get-Content .\inspect_dataset.py
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> Get-Content .\inspect_dataset.py
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python inspect_dataset.py
+======================================================================
+MLRan DATASET INSPECTION
+======================================================================
+
+[1] Checking dataset files...
+✓ Training file found: MLRan_X_train_RFE.csv
+✓ Testing file found:  MLRan_X_test_RFE.csv
+
+[2] Loading datasets...
+✓ Training dataset loaded
+✓ Testing dataset loaded
+
+[3] Dataset dimensions
+Training rows   : 3905
+Training columns: 487
+Testing rows    : 975
+Testing columns : 487
+
+[4] Checking feature structure
+✓ Training metadata columns present
+✓ Testing metadata columns present
+Training behavioral features: 483
+Testing behavioral features : 483
+✓ Training has exactly 483 behavioral features
+✓ Testing has exactly 483 behavioral features
+
+[5] Checking train/test feature consistency
+✓ Train and test feature columns match exactly
+
+[6] sample_type distribution
+
+Training:
+sample_type
+0    2040
+1    1865
+Name: count, dtype: int64
+
+Testing:
+sample_type
+0    510
+1    465
+Name: count, dtype: int64
+
+[7] Target interpretation
+sample_type = 0 → Goodware
+sample_type = 1 → Ransomware
+
+[8] Checking missing values
+Training missing values: 0
+Testing missing values : 0
+✓ No missing values in training dataset
+✓ No missing values in testing dataset
+
+[9] Checking duplicate sample IDs
+Training duplicate sample IDs: 0
+Testing duplicate sample IDs : 0
+
+[10] Checking feature data types
+
+Training feature types:
+int64    483
+Name: count, dtype: int64
+
+Testing feature types:
+int64    483
+Name: count, dtype: int64
+
+[11] Checking behavioral feature values
+Unique values found in training features: 2
+✓ All training behavioral features are binary (0/1)
+
+======================================================================
+INSPECTION COMPLETE
+======================================================================
+
+Dataset summary:
+  Training samples : 3905
+  Testing samples  : 975
+  Behavioral feats : 483
+
+ML target:
+  sample_type
+  0 = Goodware
+  1 = Ransomware
+
+Next stage:
+  Build preprocessing pipeline
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python preprocess.py
+======================================================================
+MLRan PREPROCESSING PIPELINE
+======================================================================
+
+[1] Checking dataset files...
+Training file found: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv
+Testing file found : C:\Users\aharnish\Downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_test_RFE.csv
+
+[2] Loading datasets...
+Training dataset loaded.
+Testing dataset loaded.
+
+[3] Separating features and target...
+Behavioral features: 483
+Training samples   : 3905
+Testing samples    : 975
+
+[4] Checking feature consistency...
+Train/test feature columns match exactly.
+
+[5] Checking behavioral feature values...
+Values found: [np.int64(0), np.int64(1)]
+All behavioral features are binary (0/1).
+
+[6] Checking target values...
+sample_type values: [np.int64(0), np.int64(1)]
+Target confirmed:
+0 = Goodware
+1 = Ransomware
+
+[7] Checking missing values...
+No missing values found.
+
+[8] Checking duplicate samples...
+No duplicate sample IDs found.
+
+[9] Checking train/test sample overlap...
+Overlapping sample IDs: 0
+No train/test sample overlap detected.
+
+[10] Saving processed datasets...
+
+======================================================================
+PREPROCESSING COMPLETE
+======================================================================
+
+Training:
+  X_train shape: (3905, 483)
+  y_train shape: (3905,)
+
+Testing:
+  X_test shape : (975, 483)
+  y_test shape : (975,)
+
+Features: 483
+
+Target distribution:
+
+Training:
+sample_type
+0    2040
+1    1865
+Name: count, dtype: int64
+
+Testing:
+sample_type
+0    510
+1    465
+Name: count, dtype: int64
+
+Files created:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\X_train.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\X_test.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\y_train.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\y_test.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\processed\feature_names.txt
+
+Target meaning:
+  0 = Goodware
+  1 = Ransomware
+
+Next stage:
+  Train and evaluate ML models
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python train_model.py
+
+======================================================================
+MLRan MODEL TRAINING PIPELINE
+======================================================================
+
+[1] Checking processed dataset files...
+✓ Found: X_train.csv
+✓ Found: X_test.csv
+✓ Found: y_train.csv
+✓ Found: y_test.csv
+✓ Found: feature_names.txt
+✓ All required files found.
+
+[2] Loading processed datasets...
+✓ Training features loaded.
+✓ Testing features loaded.
+✓ Training target loaded.
+✓ Testing target loaded.
+
+======================================================================
+[3] DATA VALIDATION
+======================================================================
+
+Training samples : 3905
+Testing samples  : 975
+Training features: 483
+Testing features : 483
+✓ Exactly 483 behavioral features detected.
+✓ Train/test feature columns match exactly.
+
+[4] Checking target...
+Training target values: [0, 1]
+Testing target values : [0, 1]
+✓ Binary ransomware target confirmed.
+
+Target meaning:
+  0 = Goodware
+  1 = Ransomware
+
+[5] Checking behavioral feature values...
+Training feature values: [0 1]
+Testing feature values : [0 1]
+✓ All behavioral features are binary (0/1).
+
+[6] Checking missing values...
+Training missing values: 0
+Testing missing values : 0
+✓ No missing feature values.
+
+[7] Target distribution...
+
+Training:
+sample_type
+0    2040
+1    1865
+Name: count, dtype: int64
+
+Testing:
+sample_type
+0    510
+1    465
+Name: count, dtype: int64
+
+======================================================================
+[8] CREATING RANDOM FOREST MODEL
+======================================================================
+
+Model configuration:
+  Algorithm       : Random Forest
+  Number of trees : 500
+  Random state    : 42
+  n_jobs          : -1
+  Class weight    : balanced
+
+✓ Random Forest model created.
+
+======================================================================
+[9] TRAINING MODEL
+======================================================================
+
+Training started...
+
+✓ Training completed.
+Training time: 0.79 seconds
+
+======================================================================
+[10] GENERATING TEST PREDICTIONS
+======================================================================
+
+Running predictions on the untouched test dataset...
+✓ Predictions generated.
+Prediction time: 0.0844 seconds
+
+======================================================================
+[11] MODEL EVALUATION
+======================================================================
+
+Primary ransomware detection metrics:
+Accuracy : 0.9682 (96.82%)
+Precision: 0.9578 (95.78%)
+Recall   : 0.9763 (97.63%)
+F1 Score : 0.9670 (96.70%)
+
+[12] CONFUSION MATRIX
+
+                    Predicted
+                  Goodware  Ransomware
+Actual Goodware       490         20
+Actual Ransomware      11        454
+
+Interpretation:
+  True Negatives  : 490
+  False Positives : 20
+  False Negatives : 11
+  True Positives  : 454
+
+[13] CLASSIFICATION REPORT
+
+              precision    recall  f1-score   support
+
+    Goodware     0.9780    0.9608    0.9693       510
+  Ransomware     0.9578    0.9763    0.9670       465
+
+    accuracy                         0.9682       975
+   macro avg     0.9679    0.9686    0.9682       975
+weighted avg     0.9684    0.9682    0.9682       975
+
+
+======================================================================
+[14] FEATURE IMPORTANCE
+======================================================================
+
+Top 20 most important behavioral features:
+feature  importance
+6412331    0.044886
+6413348    0.039275
+2944930    0.036675
+ 119780    0.029346
+ 214391    0.026473
+6412800    0.023142
+  35566    0.022902
+ 100647    0.021026
+ 140099    0.019469
+ 140100    0.017907
+6412719    0.015848
+ 120875    0.014841
+2117027    0.014483
+     18    0.014403
+    113    0.013930
+ 140101    0.013702
+ 237274    0.012988
+6412506    0.011535
+6413830    0.010592
+6412541    0.010412
+
+======================================================================
+[15] SAVING MODEL
+======================================================================
+✓ Model saved:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\models\mlran_random_forest.joblib
+
+✓ Feature importance saved:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\models\feature_importance.csv
+
+======================================================================
+TRAINING COMPLETE
+======================================================================
+
+Dataset:
+  Training samples : 3905
+  Testing samples  : 975
+  Features         : 483
+
+Model:
+  Random Forest
+  Trees: 500
+
+Ransomware detection performance:
+  Accuracy : 96.82%
+  Precision: 95.78%
+  Recall   : 97.63%
+  F1 Score : 96.70%
+
+Saved files:
+  Model:
+    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\models\mlran_random_forest.joblib
+
+  Feature importance:
+    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\models\feature_importance.csv
+
+Next stage:
+  Run evaluate_model.py for detailed evaluation.
+  Then build predict_test.py for inference.
+
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python evaluate_model.py
+
+======================================================================
+MLRan MODEL EVALUATION
+======================================================================
+
+[1] Checking required files...
+✓ Found: X_test.csv
+✓ Found: y_test.csv
+✓ Found: mlran_random_forest.joblib
+✓ Found: feature_names.txt
+✓ All required files found.
+
+[2] Preparing evaluation directory...
+✓ Evaluation directory ready:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation
+
+======================================================================
+[3] LOADING TEST DATA
+======================================================================
+✓ Test features loaded.
+✓ Test target loaded.
+
+Test samples : 975
+Test features: 483
+
+======================================================================
+[4] VALIDATING TEST DATA
+======================================================================
+✓ Exactly 483 features detected.
+Target values: [0, 1]
+✓ Binary target confirmed.
+✓ No missing values detected.
+
+======================================================================
+[5] LOADING TRAINED MODEL
+======================================================================
+✓ Model loaded successfully.
+
+Model type: RandomForestClassifier
+Number of trees: 500
+
+[6] Checking model feature compatibility...
+Model expects : 483 features
+Test contains : 483 features
+✓ Model and test dataset are compatible.
+
+======================================================================
+[7] GENERATING PREDICTIONS
+======================================================================
+
+Generating class predictions...
+✓ Class predictions generated.
+Prediction time: 0.2481 seconds
+
+Generating prediction probabilities...
+✓ Prediction probabilities generated.
+
+======================================================================
+[8] CLASSIFICATION METRICS
+======================================================================
+
+Accuracy : 0.9682 (96.82%)
+Precision: 0.9578 (95.78%)
+Recall   : 0.9763 (97.63%)
+F1 Score : 0.9670 (96.70%)
+ROC-AUC  : 0.9954
+Average Precision: 0.9947
+
+======================================================================
+[9] CONFUSION MATRIX
+======================================================================
+
+                    Predicted
+                  Goodware  Ransomware
+Actual Goodware       490         20
+Actual Ransomware      11        454
+
+Confusion matrix values:
+True Negatives  : 490
+False Positives : 20
+False Negatives : 11
+True Positives  : 454
+
+======================================================================
+[10] SECURITY-RELEVANT METRICS
+======================================================================
+Specificity        : 0.9608 (96.08%)
+False Positive Rate: 0.0392 (3.92%)
+False Negative Rate: 0.0237 (2.37%)
+Ransomware Miss Rate: 0.0237 (2.37%)
+
+======================================================================
+[11] CLASSIFICATION REPORT
+======================================================================
+
+              precision    recall  f1-score   support
+
+    Goodware     0.9780    0.9608    0.9693       510
+  Ransomware     0.9578    0.9763    0.9670       465
+
+    accuracy                         0.9682       975
+   macro avg     0.9679    0.9686    0.9682       975
+weighted avg     0.9684    0.9682    0.9682       975
+
+
+======================================================================
+[12] ROC CURVE
+======================================================================
+ROC-AUC: 0.9954
+ROC points: 126
+✓ ROC curve data saved:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\roc_curve.csv
+✓ ROC curve plot saved:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\roc_curve.png
+
+======================================================================
+[13] PRECISION-RECALL CURVE
+======================================================================
+✓ Precision-recall curve data saved:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\precision_recall_curve.csv
+Average Precision: 0.9947
+✓ Precision-recall curve plot saved:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\precision_recall_curve.png
+
+======================================================================
+[14] FEATURE IMPORTANCE
+======================================================================
+
+Top 30 behavioral features:
+ rank feature  importance
+    1 6412331    0.044886
+    2 6413348    0.039275
+    3 2944930    0.036675
+    4  119780    0.029346
+    5  214391    0.026473
+    6 6412800    0.023142
+    7   35566    0.022902
+    8  100647    0.021026
+    9  140099    0.019469
+   10  140100    0.017907
+   11 6412719    0.015848
+   12  120875    0.014841
+   13 2117027    0.014483
+   14      18    0.014403
+   15     113    0.013930
+   16  140101    0.013702
+   17  237274    0.012988
+   18 6412506    0.011535
+   19 6413830    0.010592
+   20 6412541    0.010412
+   21 5143602    0.010246
+   22 6412960    0.010049
+   23  153296    0.009946
+   24 6423452    0.009469
+   25 6428606    0.009201
+   26     133    0.009054
+   27  153299    0.009014
+   28   40475    0.008340
+   29   40471    0.008025
+   30  153300    0.007913
+
+✓ Feature importance saved:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\feature_importance.csv
+
+======================================================================
+[15] SAVING PREDICTIONS
+======================================================================
+✓ Test predictions saved:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\predictions.csv
+
+✓ Confusion matrix saved:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\confusion_matrix.csv
+
+======================================================================
+[16] SAVING EVALUATION REPORT
+======================================================================
+✓ Complete evaluation report saved:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\evaluation_results.txt
+
+======================================================================
+EVALUATION COMPLETE
+======================================================================
+
+MLRan Random Forest baseline:
+  Accuracy : 96.82%
+  Precision: 95.78%
+  Recall   : 97.63%
+  F1 Score : 96.70%
+  ROC-AUC  : 0.9954
+  Specificity: 96.08%
+
+Ransomware detection:
+  Detected ransomware : 454
+  Missed ransomware   : 11
+  False alarms        : 20
+
+Evaluation files created:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\evaluation_results.txt
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\confusion_matrix.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\predictions.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\feature_importance.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\roc_curve.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\roc_curve.png
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\precision_recall_curve.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\evaluation\precision_recall_curve.png
+
+Next stage:
+  Analyze the evaluation results.
+  Map top MLRan feature IDs to their API meanings.
+  Then compare additional ML models against this baseline.
+
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> cd dataset
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset> cd MLRan
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> Test-Path ".\6_experiments\FS_MLRan_Datasets\RFE_selected_feature_names_dic.json"
+True
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset\MLRan> cd ..
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\dataset> cd ..
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType Directory -Path ".\analysis" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12-08-2026     05:24                analysis
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType File -Path ".\analysis\analyze_features.py" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\analysis
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12-08-2026     05:24              0 analyze_features.py
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> dir .\analysis
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\analysis
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12-08-2026     05:24              0 analyze_features.py
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> cd analysis
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\analysis> python analyze_features.py
+
+======================================================================
+MLRan FEATURE ANALYSIS
+======================================================================
+
+[1] Checking required files...
+✓ Feature mapping found:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\RFE_selected_feature_names_dic.json
+✓ Feature importance found:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\models\feature_importance.csv
+
+[2] Loading MLRan feature mapping...
+✓ Feature mapping loaded.
+Mapped feature IDs: 483
+
+[3] Loading Random Forest feature importance...
+✓ Feature importance loaded.
+Importance records: 483
+
+Detected columns:
+  - feature
+  - importance
+
+[4] Preparing feature importance data...
+
+[5] Mapping feature IDs to behavioral meanings...
+✓ Successfully processed 483 features.
+
+[6] Checking mapping coverage...
+Mapped features : 483
+Unknown features: 0
+Mapping coverage: 100.00%
+✓ All feature IDs successfully mapped.
+
+[7] Saving complete feature mapping...
+✓ Complete mapping saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\analysis\feature_mapping.csv
+
+[8] TOP 30 MOST IMPORTANT FEATURES
+
+ 1.    6412331 | 0.044886 | Other                     | SYSTEM:DLL_LOADED:c:\windows\system32\ole32.dll
+ 2.    6413348 | 0.039275 | Other                     | SYSTEM:DLL_LOADED:uxtheme.dll
+ 3.    2944930 | 0.036675 | Other                     | STRING:!this program cannot be run in dos mode.
+ 4.     119780 | 0.029346 | File / Directory Behavior | REG:OPENED:HKEY_LOCAL_MACHINE\Software\Microsoft\CTF\TIP\{0000897b-83df-4b96-be07-0fb58b01c4a4}\LanguageProfile\0x00000000\{0001bea3-ed56-483d-a2e2-aeae25577436}
+ 5.     214391 | 0.026473 | File / Directory Behavior | REG:READ:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\CTF\TIP\{0000897b-83df-4b96-be07-0fb58b01c4a4}\LanguageProfile\0x00000000\{0001bea3-ed56-483d-a2e2-aeae25577436}\Enable
+ 6.    6412800 | 0.023142 | Other                     | SYSTEM:DLL_LOADED:dwmapi.dll
+ 7.      35566 | 0.022902 | Other                     | REG:OPENED:HKEY_CURRENT_USER\Software\Microsoft\CTF\LayoutIcon\0409\00020409
+ 8.     100647 | 0.021026 | Other                     | REG:OPENED:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\CTF\KnownClasses
+ 9.     140099 | 0.019469 | Other                     | REG:READ:HKEY_CURRENT_USER\Keyboard Layout\Toggle\Hotkey
+10.     140100 | 0.017907 | Other                     | REG:READ:HKEY_CURRENT_USER\Keyboard Layout\Toggle\Language Hotkey
+11.    6412719 | 0.015848 | Other                     | SYSTEM:DLL_LOADED:comctl32.dll
+12.     120875 | 0.014841 | File / Directory Behavior | REG:OPENED:HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-4114181432-2397392814-2180606575-500
+13.    2117027 | 0.014483 | File / Directory Behavior | FILE:OPENED:c:\windows\globalization\sorting\sortdefault.nls
+14.         18 | 0.014403 | Module / Resource API     | API:LdrGetProcedureAddress
+15.        113 | 0.013930 | Other API                 | API:DrawTextExW
+16.     140101 | 0.013702 | Other                     | REG:READ:HKEY_CURRENT_USER\Keyboard Layout\Toggle\Layout Hotkey
+17.     237274 | 0.012988 | File / Directory Behavior | REG:READ:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-4114181432-2397392814-2180606575-500\ProfileImagePath
+18.    6412506 | 0.011535 | Other                     | SYSTEM:DLL_LOADED:c:\windows\system32\xmllite.dll
+19.    6413830 | 0.010592 | Other                     | SYSTEM:GUID:{56fdf344-fd6d-11d0-958a-006097c9a090}
+20.    6412541 | 0.010412 | Other                     | SYSTEM:DLL_LOADED:c:\windows\syswow64\msctf.dll
+21.    5143602 | 0.010246 | Other                     | STRING:kernel32.dll
+22.    6412960 | 0.010049 | Other                     | SYSTEM:DLL_LOADED:imm32.dll
+23.     153296 | 0.009946 | Other                     | REG:READ:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\CPC\Volume\{748d58ed-7f9a-11ef-945b-806e6f6e6963}\Data
+24.    6423452 | 0.009469 | Other                     | DROP:EXTENSION:dat
+25.    6428606 | 0.009201 | Other                     | DROP:EXTENSION:ini
+26.        133 | 0.009054 | Other API                 | API:GetDiskFreeSpaceExW
+27.     153299 | 0.009014 | Other                     | REG:READ:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\CPC\Volume\{748d58ee-7f9a-11ef-945b-806e6f6e6963}\Generation
+28.      40475 | 0.008340 | Other                     | REG:OPENED:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\CPC\Volume\{748d58f1-7f9a-11ef-945b-806e6f6e6963}\
+29.      40471 | 0.008025 | Other                     | REG:OPENED:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\CPC\Volume\{748d58ed-7f9a-11ef-945b-806e6f6e6963}\
+30.     153300 | 0.007913 | Other                     | REG:READ:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\CPC\Volume\{748d58f1-7f9a-11ef-945b-806e6f6e6963}\Data
+
+✓ Top 30 analysis saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\analysis\top_features_analysis.csv
+
+[9] Behavioral category analysis...
+
+                           feature_count  total_importance  average_importance  maximum_importance
+behavior_category
+Other                                333          0.691619            0.002077            0.044886
+File / Directory Behavior             63          0.159681            0.002535            0.029346
+Other API                             17          0.043756            0.002574            0.013930
+Module / Resource API                  4          0.019788            0.004947            0.014403
+Process / Thread API                   8          0.017108            0.002139            0.003178
+Process / Thread Behavior             16          0.017049            0.001066            0.002430
+File / Directory API                  14          0.015749            0.001125            0.002185
+Memory API                             3          0.012433            0.004144            0.007063
+Registry API                           9          0.008529            0.000948            0.003576
+Network Behavior                       6          0.007103            0.001184            0.006102
+System Information API                 4          0.003601            0.000900            0.001593
+Network API                            2          0.001750            0.000875            0.001456
+Memory Behavior                        2          0.001185            0.000592            0.001007
+Service API                            2          0.000649            0.000324            0.000407
+
+[10] API behavior analysis...
+API features identified: 63
+
+Top 20 API behaviors:
+14. LdrGetProcedureAddress (0.014403)
+15. DrawTextExW (0.013930)
+26. GetDiskFreeSpaceExW (0.009054)
+34. NtAllocateVirtualMemory (0.007063)
+53. NtProtectVirtualMemory (0.004428)
+56. CoUninitialize (0.004169)
+61. FindWindowW (0.003721)
+63. RegEnumKeyExW (0.003576)
+67. NtSetContextThread (0.003178)
+71. FindResourceExW (0.003069)
+73. CreateToolhelp32Snapshot (0.003021)
+82. GetTempPathW (0.002303)
+87. Process32FirstW (0.002225)
+88. CoCreateInstance (0.002187)
+89. CreateDirectoryW (0.002185)
+90. NtWriteFile (0.002168)
+94. GetSystemDirectoryW (0.002084)
+98. Process32NextW (0.001965)
+100. LoadResource (0.001934)
+101. NtOpenProcess (0.001917)
+
+[11] Generating analysis summary...
+✓ Summary report saved:
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\analysis\feature_behavior_summary.txt
+
+======================================================================
+ANALYSIS COMPLETE
+======================================================================
+Features analyzed : 483
+Mapped features   : 483
+Mapping coverage  : 100.00%
+
+Top 5 features:
+  1. 6412331 → SYSTEM:DLL_LOADED:c:\windows\system32\ole32.dll (0.044886)
+  2. 6413348 → SYSTEM:DLL_LOADED:uxtheme.dll (0.039275)
+  3. 2944930 → STRING:!this program cannot be run in dos mode. (0.036675)
+  4. 119780 → REG:OPENED:HKEY_LOCAL_MACHINE\Software\Microsoft\CTF\TIP\{0000897b-83df-4b96-be07-0fb58b01c4a4}\LanguageProfile\0x00000000\{0001bea3-ed56-483d-a2e2-aeae25577436} (0.029346)
+  5. 214391 → REG:READ:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\CTF\TIP\{0000897b-83df-4b96-be07-0fb58b01c4a4}\LanguageProfile\0x00000000\{0001bea3-ed56-483d-a2e2-aeae25577436}\Enable (0.026473)
+
+Files created:
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\analysis\feature_mapping.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\analysis\top_features_analysis.csv
+  C:\Users\aharnish\Downloads\ransomware-detection\ml_model\analysis\feature_behavior_summary.txt
+
+Next stage:
+Compare MLRan behavioral signals with the navkrishna21 and RanSMAP approaches.
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\analysis> cd ..
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType Directory -Path ".\monitoring" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12-08-2026     05:54                monitoring
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType File -Path ".\monitoring\watchdog_monitor.py" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\monitoring
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12-08-2026     05:56              0 watchdog_monitor.py
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> pip install watchdog
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: watchdog in c:\users\aharnish\appdata\roaming\python\python312\site-packages (6.0.0)
+
+[notice] A new release of pip is available: 25.2 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python.exe -m pip install --upgrade pip
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: pip in c:\users\aharnish\appdata\roaming\python\python312\site-packages (25.2)
+Collecting pip
+  Downloading pip-26.2.1-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.2.1-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 3.8 MB/s  0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 25.2
+    Uninstalling pip-25.2:
+      Successfully uninstalled pip-25.2
+Successfully installed pip-26.2.1
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> pip install watchdog
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: watchdog in C:\Users\aharnish\AppData\Roaming\Python\Python312\site-packages (6.0.0)
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> pip show watchdog
+Name: watchdog
+Version: 6.0.0
+Summary: Filesystem events monitoring
+Home-page: https://github.com/gorakhargosh/watchdog
+Author: Mickaël Schoentgen
+Author-email: contact@tiger-222.fr
+License: Apache-2.0
+Location: C:\Users\aharnish\AppData\Roaming\Python\Python312\site-packages
+Requires:
+Required-by: streamlit
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -c "import watchdog; print(watchdog.__version__)"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AttributeError: module 'watchdog' has no attribute '__version__'
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -c "from watchdog.observers import Observer; from watchdog.events import FileSystemEventHandler; print('Watchdog is working correctly')"
+Watchdog is working correctly
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> cd monitoring
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\monitoring> New-Item -ItemType Directory -Path ".\test_folder" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\monitoring
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12-08-2026     06:05                test_folder
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\monitoring> cd ..
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python .\monitoring\watchdog_monitor.py
+
+======================================================================
+RANSOMWARE DETECTION - WATCHDOG MONITOR
+======================================================================
+
+[1] Monitoring configuration
+----------------------------------------------------------------------
+Monitoring directory : C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder
+Log file             : C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\logs\filesystem_events.log
+
+[2] Initializing Watchdog...
+----------------------------------------------------------------------
+Watchdog observer started successfully.
+
+[3] Monitoring started
+----------------------------------------------------------------------
+Create, modify, rename, or delete files inside:
+
+    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder
+
+Events will appear here and be saved to:
+
+    C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\logs\filesystem_events.log
+
+Press CTRL+C to stop monitoring.
+======================================================================
+
+[2026-08-12 06:05:57.093] CREATED    | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test.txt
+[2026-08-12 06:05:57.093] MODIFIED   | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test.txt
+[2026-08-12 06:06:07.874] MODIFIED   | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test.txt
+[2026-08-12 06:06:22.950] MOVED      | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test.txt | DESTINATION: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test_renamed.txt
+[2026-08-12 06:06:22.955] MODIFIED   | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test_renamed.txt
+[2026-08-12 06:06:40.702] DELETED    | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test_renamed.txt
+
+Stopping Watchdog monitor...
+Watchdog monitor stopped.
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType Directory -Path "feature_extraction" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12-08-2026     06:14                feature_extraction
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType File -Path ".\feature_extraction\feature_extractor.py" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12-08-2026     06:14              0 feature_extractor.py
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python .\feature_extraction\feature_extractor.py
+
+======================================================================
+MLRan LAYER 2 - FEATURE EXTRACTION TEST
+======================================================================
+
+[1] Synthetic Watchdog events added
+[2] Behavioral features calculated
+
+FEATURE VECTOR
+----------------------------------------------------------------------
+files_created                            : 2
+files_modified                           : 2
+files_deleted                            : 1
+files_renamed                            : 1
+events_per_second                        : 6.0
+creations_per_second                     : 2.0
+modifications_per_second                 : 2.0
+deletions_per_second                     : 1.0
+renames_per_second                       : 1.0
+unique_files_affected                    : 4
+unique_extensions                        : 3
+modification_to_creation_ratio           : 1.0
+deletion_to_creation_ratio               : 0.5
+rename_to_creation_ratio                 : 0.5
+destructive_activity_ratio               : 0.333333
+total_observed_size                      : 0
+average_file_size                        : 0.0
+maximum_file_size                        : 0
+average_entropy                          : 0.0
+maximum_entropy                          : 0.0
+most_common_extension                    : .txt
+most_common_extension_count              : 3
+event_type_count                         : 4
+
+======================================================================
+FEATURE EXTRACTION TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python .\monitoring\watchdog_monitor.py
+
+======================================================================
+MLRAN RANSOMWARE DETECTION
+WATCHDOG -> FEATURE EXTRACTOR
+======================================================================
+
+[1] Monitoring configuration
+
+Monitoring directory : C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder
+Filesystem log       : C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\logs\filesystem_events.log
+Feature log          : C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\logs\behavioral_features.log
+Behavior window      : 30 seconds
+
+[2] Initializing Layer 2 FeatureExtractor...
+FeatureExtractor initialized successfully.
+
+[3] Initializing Watchdog...
+Watchdog observer started successfully.
+
+[4] Monitoring started
+
+Create, modify, rename, or delete files inside:
+
+C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder
+
+Watchdog events are sent directly to:
+FeatureExtractor -> Behavioral Window
+
+Behavioral features are generated every 30 seconds.
+
+Press CTRL+C to stop monitoring.
+
+
+======================================================================
+BEHAVIORAL WINDOW COMPLETE
+======================================================================
+Window duration : 30 seconds
+Events observed : 0
+
+BEHAVIORAL FEATURES
+----------------------------------------------------------------------
+files_created                            : 0
+files_modified                           : 0
+files_deleted                            : 0
+files_renamed                            : 0
+events_per_second                        : 0.0
+creations_per_second                     : 0.0
+modifications_per_second                 : 0.0
+deletions_per_second                     : 0.0
+renames_per_second                       : 0.0
+unique_files_affected                    : 0
+unique_extensions                        : 0
+modification_to_creation_ratio           : 0.0
+deletion_to_creation_ratio               : 0.0
+rename_to_creation_ratio                 : 0.0
+destructive_activity_ratio               : 0.0
+total_observed_size                      : 0
+average_file_size                        : 0.0
+maximum_file_size                        : 0
+average_entropy                          : 0.0
+maximum_entropy                          : 0.0
+most_common_extension                    :
+most_common_extension_count              : 0
+event_type_count                         : 0
+======================================================================
+
+
+[2026-08-12 06:26:17.260] BEHAVIORAL WINDOW
+files_created=0
+files_modified=0
+files_deleted=0
+files_renamed=0
+events_per_second=0.0
+creations_per_second=0.0
+modifications_per_second=0.0
+deletions_per_second=0.0
+renames_per_second=0.0
+unique_files_affected=0
+unique_extensions=0
+modification_to_creation_ratio=0.0
+deletion_to_creation_ratio=0.0
+rename_to_creation_ratio=0.0
+destructive_activity_ratio=0.0
+total_observed_size=0
+average_file_size=0.0
+maximum_file_size=0
+average_entropy=0.0
+maximum_entropy=0.0
+most_common_extension=
+most_common_extension_count=0
+event_type_count=0
+
+[2026-08-12 06:26:21.435] CREATED    | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test.txt
+[2026-08-12 06:26:21.435] MODIFIED   | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test.txt
+[2026-08-12 06:26:33.594] CREATED    | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test1.txt
+[2026-08-12 06:26:33.607] MODIFIED   | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test1.txt
+[2026-08-12 06:26:43.759] MODIFIED   | PATH: C:\Users\aharnish\Downloads\ransomware-detection\ml_model\monitoring\test_folder\test.txt
+
+======================================================================
+BEHAVIORAL WINDOW COMPLETE
+======================================================================
+Window duration : 30 seconds
+Events observed : 5
+
+BEHAVIORAL FEATURES
+----------------------------------------------------------------------
+files_created                            : 2
+files_modified                           : 3
+files_deleted                            : 0
+files_renamed                            : 0
+events_per_second                        : 0.223976
+creations_per_second                     : 0.089591
+modifications_per_second                 : 0.134386
+deletions_per_second                     : 0.0
+renames_per_second                       : 0.0
+unique_files_affected                    : 2
+unique_extensions                        : 1
+modification_to_creation_ratio           : 1.5
+deletion_to_creation_ratio               : 0.0
+rename_to_creation_ratio                 : 0.0
+destructive_activity_ratio               : 0.0
+total_observed_size                      : 358
+average_file_size                        : 71.6
+maximum_file_size                        : 82
+average_entropy                          : 3.065698
+maximum_entropy                          : 3.072108
+most_common_extension                    : .txt
+most_common_extension_count              : 5
+event_type_count                         : 2
+======================================================================
+
+
+[2026-08-12 06:26:47.307] BEHAVIORAL WINDOW
+files_created=2
+files_modified=3
+files_deleted=0
+files_renamed=0
+events_per_second=0.223976
+creations_per_second=0.089591
+modifications_per_second=0.134386
+deletions_per_second=0.0
+renames_per_second=0.0
+unique_files_affected=2
+unique_extensions=1
+modification_to_creation_ratio=1.5
+deletion_to_creation_ratio=0.0
+rename_to_creation_ratio=0.0
+destructive_activity_ratio=0.0
+total_observed_size=358
+average_file_size=71.6
+maximum_file_size=82
+average_entropy=3.065698
+maximum_entropy=3.072108
+most_common_extension=.txt
+most_common_extension_count=5
+event_type_count=2
+
+
+Stopping Watchdog monitor...
+
+Watchdog monitor stopped.
+Feature extraction stopped.
+
+======================================================================
+MONITORING SESSION COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType File -Path ".\feature_extraction\entropy.py" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12-08-2026     06:37              0 entropy.py
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python .\feature_extraction\entropy.py
+============================================================
+ENTROPY MODULE TEST
+============================================================
+
+Test data entropy : 3.983783
+Entropy range     : 0.0 - 8.0
+High entropy      : False
+
+Entropy module working correctly.
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType File -Path ".\feature_extraction\file_features.py" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12-08-2026     06:39              0 file_features.py
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType File -Path ".\feature_extraction\__init__.py" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12-08-2026     06:40              0 __init__.py
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.file_features
+======================================================================
+FILE FEATURE EXTRACTION TEST
+======================================================================
+
+## FILE BEHAVIORAL FEATURES
+
+files_created                      : 2
+files_modified                     : 2
+files_deleted                      : 1
+files_renamed                      : 1
+events_per_second                  : 6
+creations_per_second               : 2
+modifications_per_second           : 2
+deletions_per_second               : 1
+renames_per_second                 : 1
+unique_files_affected              : 3
+unique_extensions                  : 2
+modification_to_creation_ratio     : 1.0
+deletion_to_creation_ratio         : 0.5
+rename_to_creation_ratio           : 0.5
+destructive_activity_ratio         : 0.3333333333333333
+total_observed_size                : 0
+average_file_size                  : 0.0
+maximum_file_size                  : 0
+average_entropy                    : 0.0
+maximum_entropy                    : 0.0
+most_common_extension              : .txt
+most_common_extension_count        : 4
+event_type_count                   : 4
+
+======================================================================
+FILE FEATURE EXTRACTION TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType File -Path ".\feature_extraction\process_features.py" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12-08-2026     06:44              0 process_features.py
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> pip install psutil
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: psutil in C:\Users\aharnish\AppData\Roaming\Python\Python312\site-packages (7.0.0)
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -c "import psutil; print('psutil is working correctly')"
+psutil is working correctly
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.process_features
+======================================================================
+PROCESS FEATURE EXTRACTION TEST
+======================================================================
+
+[1] Initializing process baseline...
+Initial processes detected: 354
+
+[2] Collecting process/system features...
+
+## PROCESS / SYSTEM FEATURES
+
+process_count                      : 354
+accessible_process_count           : 354
+new_process_count                  : 0
+terminated_process_count           : 0
+running_process_count              : 350
+sleeping_process_count             : 0
+cpu_usage_percent                  : 21.8
+memory_usage_percent               : 84.0
+memory_used_bytes                  : 14101405696
+memory_available_bytes             : 2682085376
+
+======================================================================
+PROCESS FEATURE EXTRACTION TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> New-Item -ItemType File -Path ".\feature_extraction\feature_schema.py" -Force
+
+
+    Directory: C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12-08-2026     06:54              0 feature_schema.py
+
+
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python .\feature_extraction\feature_schema.py
+======================================================================
+MLRAN LAYER 2 FEATURE SCHEMA
+======================================================================
+
+Total Layer 2 features : 27
+Filesystem features    : 18
+Entropy features       : 2
+Extension features     : 2
+Event features         : 1
+Process features       : 4
+
+Feature names:
+01. files_created
+02. files_modified
+03. files_deleted
+04. files_renamed
+05. events_per_second
+06. creations_per_second
+07. modifications_per_second
+08. deletions_per_second
+09. renames_per_second
+10. unique_files_affected
+11. unique_extensions
+12. modification_to_creation_ratio
+13. deletion_to_creation_ratio
+14. rename_to_creation_ratio
+15. destructive_activity_ratio
+16. total_observed_size
+17. average_file_size
+18. maximum_file_size
+19. average_entropy
+20. maximum_entropy
+21. most_common_extension
+22. most_common_extension_count
+23. event_type_count
+24. active_process_count
+25. process_cpu_percent
+26. process_memory_percent
+27. suspicious_process_count
+
+Testing schema validation...
+✓ Feature validation successful.
+✓ Feature vector generated: 27 values
+
+======================================================================
+FEATURE SCHEMA READY
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python .\feature_extraction\feature_extractor.py
+
+======================================================================
+MLRan LAYER 2 - FEATURE EXTRACTION TEST
+======================================================================
+
+[1] Synthetic Watchdog events added
+[2] Behavioral features calculated
+
+FEATURE VECTOR
+----------------------------------------------------------------------
+files_created                            : 2
+files_modified                           : 2
+files_deleted                            : 1
+files_renamed                            : 1
+events_per_second                        : 6.0
+creations_per_second                     : 2.0
+modifications_per_second                 : 2.0
+deletions_per_second                     : 1.0
+renames_per_second                       : 1.0
+unique_files_affected                    : 4
+unique_extensions                        : 3
+modification_to_creation_ratio           : 1.0
+deletion_to_creation_ratio               : 0.5
+rename_to_creation_ratio                 : 0.5
+destructive_activity_ratio               : 0.333333
+total_observed_size                      : 0
+average_file_size                        : 0.0
+maximum_file_size                        : 0
+average_entropy                          : 0.0
+maximum_entropy                          : 0.0
+most_common_extension                    : .txt
+most_common_extension_count              : 3
+event_type_count                         : 4
+
+======================================================================
+FEATURE EXTRACTION TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python .\feature_extraction\feature_extractor.py
+Traceback (most recent call last):
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\feature_extractor.py", line 41, in <module>
+    from file_features import (
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\file_features.py", line 15, in <module>
+    from .entropy import calculate_file_entropy
+ImportError: attempted relative import with no known parent package
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.feature_extractor
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\feature_extractor.py", line 41, in <module>
+    from .file_features import (
+ImportError: cannot import name 'get_file_size' from 'feature_extraction.file_features' (C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\file_features.py)
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> cd feature_extraction
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction> python feature_extractor.py
+Traceback (most recent call last):
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\feature_extractor.py", line 40, in <module>
+    from .entropy import calculate_file_entropy
+ImportError: attempted relative import with no known parent package
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction> python feature_extractor.py
+Traceback (most recent call last):
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\feature_extractor.py", line 41, in <module>
+    from file_features import (
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\file_features.py", line 15, in <module>
+    from .entropy import calculate_file_entropy
+ImportError: attempted relative import with no known parent package
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction> python -m feature_extraction.feature_extractor
+C:\Python312\python.exe: Error while finding module specification for 'feature_extraction.feature_extractor' (ModuleNotFoundError: No module named 'feature_extraction')
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction> cd ..
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.feature_extractor
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\feature_extractor.py", line 23, in <module>
+    from .feature_schema import FEATURE_NAMES
+ImportError: cannot import name 'FEATURE_NAMES' from 'feature_extraction.feature_schema' (C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\feature_schema.py). Did you mean: 'FEATURE_TYPES'?
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.feature_schema
+======================================================================
+LAYER 2 FEATURE SCHEMA
+======================================================================
+
+Feature count: 29
+
+001. files_created                            int
+002. files_modified                           int
+003. files_deleted                            int
+004. files_renamed                            int
+005. events_per_second                        float
+006. creations_per_second                     float
+007. modifications_per_second                 float
+008. deletions_per_second                     float
+009. renames_per_second                       float
+010. unique_files_affected                    int
+011. unique_extensions                        int
+012. modification_to_creation_ratio           float
+013. deletion_to_creation_ratio               float
+014. rename_to_creation_ratio                 float
+015. destructive_activity_ratio               float
+016. total_observed_size                      int
+017. average_file_size                        float
+018. maximum_file_size                        int
+019. average_entropy                          float
+020. maximum_entropy                          float
+021. most_common_extension                    string
+022. most_common_extension_count              int
+023. event_type_count                         int
+024. active_process_count                     int
+025. process_creation_rate                    float
+026. average_process_cpu                      float
+027. maximum_process_cpu                      float
+028. average_process_memory                   float
+029. maximum_process_memory                   float
+
+======================================================================
+FEATURE SCHEMA VALID
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.feature_extractor
+======================================================================
+LAYER 2 FEATURE EXTRACTION TEST
+======================================================================
+
+[1] Synthetic Watchdog events created
+Events: 6
+
+[2] FeatureExtractor initialized
+[3] Watchdog events added
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\feature_extractor.py", line 298, in <module>
+    result = extractor.extract()
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\feature_extractor.py", line 195, in extract
+    features = self.extract_features()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aharnish\downloads\ransomware-detection\ml_model\feature_extraction\feature_extractor.py", line 139, in extract_features
+    self.process_extractor.extract_features()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ProcessFeatureExtractor' object has no attribute 'extract_features'. Did you mean: 'collect_features'?
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.feature_schema
+======================================================================
+LAYER 2 FEATURE SCHEMA
+======================================================================
+
+Feature count: 33
+
+001. files_created                            int
+002. files_modified                           int
+003. files_deleted                            int
+004. files_renamed                            int
+005. events_per_second                        float
+006. creations_per_second                     float
+007. modifications_per_second                 float
+008. deletions_per_second                     float
+009. renames_per_second                       float
+010. unique_files_affected                    int
+011. unique_extensions                        int
+012. modification_to_creation_ratio           float
+013. deletion_to_creation_ratio               float
+014. rename_to_creation_ratio                 float
+015. destructive_activity_ratio               float
+016. total_observed_size                      int
+017. average_file_size                        float
+018. maximum_file_size                        int
+019. average_entropy                          float
+020. maximum_entropy                          float
+021. most_common_extension                    string
+022. most_common_extension_count              int
+023. event_type_count                         int
+024. process_count                            int
+025. accessible_process_count                 int
+026. new_process_count                        int
+027. terminated_process_count                 int
+028. running_process_count                    int
+029. sleeping_process_count                   int
+030. cpu_usage_percent                        float
+031. memory_usage_percent                     float
+032. memory_used_bytes                        int
+033. memory_available_bytes                   int
+
+======================================================================
+FEATURE SCHEMA VALID
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> ^C
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.process_features
+======================================================================
+PROCESS FEATURE EXTRACTION TEST
+======================================================================
+
+[1] Initializing process baseline...
+Initial processes detected: 365
+
+[2] Collecting process/system features...
+
+## PROCESS / SYSTEM FEATURES
+
+process_count                      : 365
+accessible_process_count           : 364
+new_process_count                  : 0
+terminated_process_count           : 0
+running_process_count              : 359
+sleeping_process_count             : 0
+cpu_usage_percent                  : 21.4
+memory_usage_percent               : 86.0
+memory_used_bytes                  : 14429806592
+memory_available_bytes             : 2353684480
+
+======================================================================
+PROCESS FEATURE EXTRACTION TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.feature_extractor
+======================================================================
+LAYER 2 FEATURE EXTRACTION TEST
+======================================================================
+
+[1] Synthetic Watchdog events created
+Events: 6
+
+[2] FeatureExtractor initialized
+[3] Watchdog events added
+
+[4] Behavioral features extracted
+
+## FILE / PROCESS FEATURES
+
+files_created                           : 2
+files_modified                          : 2
+files_deleted                           : 1
+files_renamed                           : 1
+events_per_second                       : 6
+creations_per_second                    : 2
+modifications_per_second                : 2
+deletions_per_second                    : 1
+renames_per_second                      : 1
+unique_files_affected                   : 3
+unique_extensions                       : 1
+modification_to_creation_ratio          : 1.0
+deletion_to_creation_ratio              : 0.5
+rename_to_creation_ratio                : 0.5
+destructive_activity_ratio              : 0.3333333333333333
+total_observed_size                     : 0
+average_file_size                       : 0.0
+maximum_file_size                       : 0
+average_entropy                         : 0.0
+maximum_entropy                         : 0.0
+most_common_extension                   : .txt
+most_common_extension_count             : 6
+event_type_count                        : 4
+process_count                           : 365
+accessible_process_count                : 365
+new_process_count                       : 365
+terminated_process_count                : 0
+running_process_count                   : 357
+sleeping_process_count                  : 0
+cpu_usage_percent                       : 10.4
+memory_usage_percent                    : 84.7
+memory_used_bytes                       : 14210637824
+memory_available_bytes                  : 2572853248
+
+## FEATURE VECTOR
+Feature count : 33
+Events observed: 6
+
+Feature vector:
+[2, 2, 1, 1, 6, 2, 2, 1, 1, 3, 1, 1.0, 0.5, 0.5, 0.3333333333333333, 0, 0.0, 0, 0.0, 0.0, 0, 6, 4, 365, 365, 0, 0, 357, 0, 8.1, 84.8, 14239289344, 2544201728]
+
+======================================================================
+LAYER 2 FEATURE EXTRACTION TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.feature_schema
+======================================================================
+LAYER 2 FEATURE SCHEMA
+======================================================================
+
+Total features : 33
+File features  : 23
+Process features: 10
+
+FEATURE ORDER
+
+ 1. files_created                       int
+ 2. files_modified                      int
+ 3. files_deleted                       int
+ 4. files_renamed                       int
+ 5. events_per_second                   float
+ 6. creations_per_second                float
+ 7. modifications_per_second            float
+ 8. deletions_per_second                float
+ 9. renames_per_second                  float
+10. unique_files_affected               int
+11. unique_extensions                   int
+12. modification_to_creation_ratio      float
+13. deletion_to_creation_ratio          float
+14. rename_to_creation_ratio            float
+15. destructive_activity_ratio          float
+16. total_observed_size                 int
+17. average_file_size                   float
+18. maximum_file_size                   int
+19. average_entropy                     float
+20. maximum_entropy                     float
+21. most_common_extension               string
+22. most_common_extension_count         int
+23. event_type_count                    int
+24. process_count                       int
+25. accessible_process_count            int
+26. new_process_count                   int
+27. terminated_process_count            int
+28. running_process_count               int
+29. sleeping_process_count              int
+30. cpu_usage_percent                   float
+31. memory_usage_percent                float
+32. memory_used_bytes                   int
+33. memory_available_bytes              int
+
+======================================================================
+SCHEMA VALIDATION
+======================================================================
+
+✓ Schema is valid
+✓ Exactly 33 features defined
+✓ 23 file-system features
+✓ 10 process/system features
+✓ No duplicate feature names
+✓ All features have declared types
+
+Testing feature-vector conversion...
+✓ Dictionary → vector successful
+Vector length: 33
+✓ Vector → dictionary successful
+Dictionary features: 33
+
+======================================================================
+FEATURE SCHEMA TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.feature_schema
+======================================================================
+LAYER 2 FEATURE SCHEMA
+======================================================================
+
+Total features : 33
+File features  : 23
+Process features: 10
+
+FEATURE ORDER
+
+ 1. files_created                       int
+ 2. files_modified                      int
+ 3. files_deleted                       int
+ 4. files_renamed                       int
+ 5. events_per_second                   float
+ 6. creations_per_second                float
+ 7. modifications_per_second            float
+ 8. deletions_per_second                float
+ 9. renames_per_second                  float
+10. unique_files_affected               int
+11. unique_extensions                   int
+12. modification_to_creation_ratio      float
+13. deletion_to_creation_ratio          float
+14. rename_to_creation_ratio            float
+15. destructive_activity_ratio          float
+16. total_observed_size                 int
+17. average_file_size                   float
+18. maximum_file_size                   int
+19. average_entropy                     float
+20. maximum_entropy                     float
+21. most_common_extension               string
+22. most_common_extension_count         int
+23. event_type_count                    int
+24. process_count                       int
+25. accessible_process_count            int
+26. new_process_count                   int
+27. terminated_process_count            int
+28. running_process_count               int
+29. sleeping_process_count              int
+30. cpu_usage_percent                   float
+31. memory_usage_percent                float
+32. memory_used_bytes                   int
+33. memory_available_bytes              int
+
+======================================================================
+SCHEMA VALIDATION
+======================================================================
+
+✓ Schema is valid
+✓ Exactly 33 features defined
+✓ 23 file-system features
+✓ 10 process/system features
+✓ No duplicate feature names
+✓ All features have declared types
+
+Testing feature-vector conversion...
+✓ Dictionary → vector successful
+Vector length: 33
+✓ Vector → dictionary successful
+Dictionary features: 33
+
+======================================================================
+FEATURE SCHEMA TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m feature_extraction.process_features
+======================================================================
+PROCESS FEATURE EXTRACTION TEST
+======================================================================
+
+[1] Establishing process baseline...
+Baseline process count: 361
+Baseline initialized: True
+
+[2] Collecting first process snapshot...
+
+## FIRST PROCESS SNAPSHOT
+
+process_count                      : 361
+accessible_process_count           : 360
+new_process_count                  : 0
+terminated_process_count           : 0
+running_process_count              : 355
+sleeping_process_count             : 0
+cpu_usage_percent                  : 15.7
+memory_usage_percent               : 76.8
+memory_used_bytes                  : 12890148864
+memory_available_bytes             : 3893342208
+
+[3] Waiting 2 seconds before second snapshot...
+
+[4] Collecting second process snapshot...
+
+## SECOND PROCESS SNAPSHOT
+
+process_count                      : 360
+accessible_process_count           : 360
+new_process_count                  : 0
+terminated_process_count           : 1
+running_process_count              : 355
+sleeping_process_count             : 0
+cpu_usage_percent                  : 9.5
+memory_usage_percent               : 77.7
+memory_used_bytes                  : 13037355008
+memory_available_bytes             : 3746136064
+
+[5] Validating baseline behavior...
+✓ First snapshot correctly reports zero new processes.
+✓ First snapshot correctly reports zero terminated processes.
+
+======================================================================
+PROCESS FEATURE EXTRACTION TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m monitoring.behavioral_window
+======================================================================
+LAYER 2 BEHAVIORAL WINDOW TEST
+======================================================================
+
+Window duration: 5 seconds
+
+[1] Starting behavioral window...
+✓ Behavioral window started.
+Initial process count: 351
+
+[2] Adding synthetic Watchdog events...
+✓ Events added: 6
+
+[3] Collecting process snapshot...
+✓ Process snapshot collected.
+Process count: 353
+New processes: 2
+Terminated processes: 0
+
+[4] Finalizing behavioral window...
+✓ Behavioral window finalized.
+
+## COMBINED LAYER 2 FEATURES
+
+files_created                      : 2
+files_modified                     : 2
+files_deleted                      : 1
+files_renamed                      : 1
+events_per_second                  : 6
+creations_per_second               : 2
+modifications_per_second           : 2
+deletions_per_second               : 1
+renames_per_second                 : 1
+unique_files_affected              : 3
+unique_extensions                  : 1
+modification_to_creation_ratio     : 1.0
+deletion_to_creation_ratio         : 0.5
+rename_to_creation_ratio           : 0.5
+destructive_activity_ratio         : 0.3333333333333333
+total_observed_size                : 0
+average_file_size                  : 0.0
+maximum_file_size                  : 0
+average_entropy                    : 0.0
+maximum_entropy                    : 0.0
+most_common_extension              : .txt
+most_common_extension_count        : 6
+event_type_count                   : 4
+process_count                      : 353
+accessible_process_count           : 353
+new_process_count                  : 0
+terminated_process_count           : 0
+running_process_count              : 349
+sleeping_process_count             : 0
+cpu_usage_percent                  : 19.8
+memory_usage_percent               : 81.3
+memory_used_bytes                  : 13638623232
+memory_available_bytes             : 3144867840
+
+## FEATURE VECTOR
+
+Feature count: 33
+[2, 2, 1, 1, 6, 2, 2, 1, 1, 3, 1, 1.0, 0.5, 0.5, 0.3333333333333333, 0, 0.0, 0, 0.0, 0.0, '.txt', 6, 4, 353, 353, 0, 0, 349, 0, 19.8, 81.3, 13638623232, 3144867840]
+
+[5] Validation...
+✓ Feature vector contains exactly 33 values.
+✓ All 6 filesystem events were recorded.
+
+## WINDOW SUMMARY
+
+duration_seconds         : 5.0
+window_start             : 1786501495.409188
+window_end               : 1786501505.0249178
+elapsed_seconds          : 9.621057510375977
+remaining_seconds        : 0.0
+event_count              : 6
+is_active                : False
+is_complete              : False
+
+======================================================================
+BEHAVIORAL WINDOW TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m monitoring.behavioral_window
+======================================================================
+LAYER 2 BEHAVIORAL WINDOW TEST
+======================================================================
+
+Window duration: 5 seconds
+
+[1] Starting behavioral window...
+✓ Behavioral window started.
+Initial process count: 355
+
+[2] Adding synthetic Watchdog events...
+✓ Events added: 6
+
+[3] Waiting for the behavioral window to complete...
+Remaining: 0.19 seconds
+
+[4] Finalizing behavioral window...
+✓ Behavioral window finalized.
+
+## COMBINED LAYER 2 FEATURES
+
+files_created                      : 2
+files_modified                     : 2
+files_deleted                      : 1
+files_renamed                      : 1
+events_per_second                  : 1.1998343696355775
+creations_per_second               : 0.39994478987852583
+modifications_per_second           : 0.39994478987852583
+deletions_per_second               : 0.19997239493926292
+renames_per_second                 : 0.19997239493926292
+unique_files_affected              : 3
+unique_extensions                  : 1
+modification_to_creation_ratio     : 1.0
+deletion_to_creation_ratio         : 0.5
+rename_to_creation_ratio           : 0.5
+destructive_activity_ratio         : 0.3333333333333333
+total_observed_size                : 0
+average_file_size                  : 0.0
+maximum_file_size                  : 0
+average_entropy                    : 0.0
+maximum_entropy                    : 0.0
+most_common_extension              : .txt
+most_common_extension_count        : 6
+event_type_count                   : 4
+process_count                      : 355
+accessible_process_count           : 355
+new_process_count                  : 0
+terminated_process_count           : 0
+running_process_count              : 351
+sleeping_process_count             : 0
+cpu_usage_percent                  : 22.7
+memory_usage_percent               : 87.7
+memory_used_bytes                  : 14713356288
+memory_available_bytes             : 2070134784
+
+## FEATURE VECTOR
+
+Feature count: 33
+[2, 2, 1, 1, 1.1998343696355775, 0.39994478987852583, 0.39994478987852583, 0.19997239493926292, 0.19997239493926292, 3, 1, 1.0, 0.5, 0.5, 0.3333333333333333, 0, 0.0, 0, 0.0, 0.0, '.txt', 6, 4, 355, 355, 0, 0, 351, 0, 22.7, 87.7, 14713356288, 2070134784]
+
+[5] Validation...
+✓ Feature vector contains exactly 33 values.
+✓ All 6 filesystem events were recorded.
+✓ Process counters are preserved.
+✓ Window finalized correctly.
+✓ is_active = False.
+✓ is_complete = True.
+
+## WINDOW SUMMARY
+duration_seconds         : 5.0
+window_start             : 1786501911.902938
+window_end               : 1786501916.903628
+elapsed_seconds          : 5.000690221786499
+remaining_seconds        : 0.0
+event_count              : 6
+is_active                : False
+is_complete              : True
+
+======================================================================
+BEHAVIORAL WINDOW TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model> python -m monitoring.behavioral_window
+======================================================================
+LAYER 2 BEHAVIORAL WINDOW TEST
+======================================================================
+
+Window duration: 5 seconds
+
+[1] Starting behavioral window...
+✓ Behavioral window started.
+Initial process count: 340
+
+[2] Adding synthetic Watchdog events...
+✓ Events added: 6
+
+[3] Waiting for the behavioral window to complete...
+Remaining: 0.23 seconds
+
+[4] Finalizing behavioral window...
+✓ Behavioral window finalized.
+
+## COMBINED LAYER 2 FEATURES
+
+files_created                      : 2
+files_modified                     : 2
+files_deleted                      : 1
+files_renamed                      : 1
+events_per_second                  : 1.1998396896929493
+creations_per_second               : 0.3999465632309831
+modifications_per_second           : 0.3999465632309831
+deletions_per_second               : 0.19997328161549155
+renames_per_second                 : 0.19997328161549155
+unique_files_affected              : 3
+unique_extensions                  : 1
+modification_to_creation_ratio     : 1.0
+deletion_to_creation_ratio         : 0.5
+rename_to_creation_ratio           : 0.5
+destructive_activity_ratio         : 0.3333333333333333
+total_observed_size                : 0
+average_file_size                  : 0.0
+maximum_file_size                  : 0
+average_entropy                    : 0.0
+maximum_entropy                    : 0.0
+most_common_extension              : .txt
+most_common_extension_count        : 6
+event_type_count                   : 4
+process_count                      : 340
+accessible_process_count           : 339
+new_process_count                  : 0
+terminated_process_count           : 0
+running_process_count              : 335
+sleeping_process_count             : 0
+cpu_usage_percent                  : 21.3
+memory_usage_percent               : 81.6
+memory_used_bytes                  : 13695623168
+memory_available_bytes             : 3087867904
+
+## FEATURE VECTOR
+
+Feature count: 33
+[2, 2, 1, 1, 1.1998396896929493, 0.3999465632309831, 0.3999465632309831, 0.19997328161549155, 0.19997328161549155, 3, 1, 1.0, 0.5, 0.5, 0.3333333333333333, 0, 0.0, 0, 0.0, 0.0, '.txt', 6, 4, 340, 339, 0, 0, 335, 0, 21.3, 81.6, 13695623168, 3087867904]
+
+[5] Validation...
+✓ Feature vector contains exactly 33 values.
+✓ All 6 filesystem events were recorded.
+✓ Process counters are preserved.
+✓ Window finalized correctly.
+✓ is_active = False.
+✓ is_complete = True.
+
+## WINDOW SUMMARY
+duration_seconds         : 5.0
+window_start             : 1786502300.263071
+window_end               : 1786502305.263739
+elapsed_seconds          : 5.000668048858643
+remaining_seconds        : 0.0
+event_count              : 6
+is_active                : False
+is_complete              : True
+
+======================================================================
+BEHAVIORAL WINDOW TEST COMPLETE
+======================================================================
+PS C:\Users\aharnish\downloads\ransomware-detection\ml_model>

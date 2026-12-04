@@ -1,0 +1,82 @@
+ml_model\compare_layer3_thresholds.py:409 -> max_iter=5000,
+ml_model\generate_layer2_dataset.py:8 -> Controlled Workload
+ml_model\generate_layer2_dataset.py:48 -> Positive-class workloads are controlled simulations operating only
+ml_model\generate_layer2_dataset.py:51 -> CashCat-inspired workloads reproduce only the documented rename-style
+ml_model\generate_layer2_dataset.py:54 -> Ransomsim3-inspired workloads reproduce only selected safe observable
+ml_model\generate_layer2_dataset.py:75 -> 13 scenarios × 15 samples = 195
+ml_model\generate_layer2_dataset.py:143 -> WorkloadFunction = Callable[
+ml_model\generate_layer2_dataset.py:149 -> WorkloadFunction,
+ml_model\generate_layer2_dataset.py:315 -> # BENIGN WORKLOADS
+ml_model\generate_layer2_dataset.py:318 -> def workload_idle_baseline(
+ml_model\generate_layer2_dataset.py:338 -> def workload_normal_document_editing(
+ml_model\generate_layer2_dataset.py:368 -> 500,
+ml_model\generate_layer2_dataset.py:414 -> def workload_software_development(
+ml_model\generate_layer2_dataset.py:488 -> def workload_file_extraction(
+ml_model\generate_layer2_dataset.py:569 -> def workload_routine_cleanup(
+ml_model\generate_layer2_dataset.py:636 -> def workload_bulk_file_copy(
+ml_model\generate_layer2_dataset.py:676 -> 5000,
+ml_model\generate_layer2_dataset.py:709 -> def workload_archive_creation(
+ml_model\generate_layer2_dataset.py:777 -> def workload_normal_file_organization(
+ml_model\generate_layer2_dataset.py:887 -> # INTERNAL CONTROLLED RANSOMWARE-LIKE WORKLOADS
+ml_model\generate_layer2_dataset.py:890 -> def workload_mass_entropy_transformation(
+ml_model\generate_layer2_dataset.py:954 -> def workload_mass_extension_rename(
+ml_model\generate_layer2_dataset.py:999 -> 5000,
+ml_model\generate_layer2_dataset.py:1049 -> def workload_destructive_wipe(
+ml_model\generate_layer2_dataset.py:1135 -> def workload_burst_creation(
+ml_model\generate_layer2_dataset.py:1183 -> def workload_mixed_modification_burst(
+ml_model\generate_layer2_dataset.py:1213 -> 500,
+ml_model\generate_layer2_dataset.py:1214 -> 5000,
+ml_model\generate_layer2_dataset.py:1346 -> # CASHCAT-INSPIRED SAFE WORKLOADS
+ml_model\generate_layer2_dataset.py:1349 -> def workload_cashcat_rename_light(
+ml_model\generate_layer2_dataset.py:1376 -> 500,
+ml_model\generate_layer2_dataset.py:1425 -> def workload_cashcat_rename_heavy(
+ml_model\generate_layer2_dataset.py:1496 -> # RANSOMSIM3-INSPIRED SAFE WORKLOADS
+ml_model\generate_layer2_dataset.py:1499 -> def workload_ransomsim_file_transform(
+ml_model\generate_layer2_dataset.py:1566 -> def workload_ransomsim_transform_delete(
+ml_model\generate_layer2_dataset.py:1635 -> def workload_ransomsim_ransom_note_burst(
+ml_model\generate_layer2_dataset.py:1661 -> 500,
+ml_model\generate_layer2_dataset.py:1717 -> workload_idle_baseline,
+ml_model\generate_layer2_dataset.py:1722 -> workload_normal_document_editing,
+ml_model\generate_layer2_dataset.py:1727 -> workload_software_development,
+ml_model\generate_layer2_dataset.py:1732 -> workload_file_extraction,
+ml_model\generate_layer2_dataset.py:1737 -> workload_routine_cleanup,
+ml_model\generate_layer2_dataset.py:1742 -> workload_bulk_file_copy,
+ml_model\generate_layer2_dataset.py:1747 -> workload_archive_creation,
+ml_model\generate_layer2_dataset.py:1752 -> workload_normal_file_organization,
+ml_model\generate_layer2_dataset.py:1768 -> workload_mass_entropy_transformation,
+ml_model\generate_layer2_dataset.py:1773 -> workload_mass_extension_rename,
+ml_model\generate_layer2_dataset.py:1778 -> workload_destructive_wipe,
+ml_model\generate_layer2_dataset.py:1783 -> workload_burst_creation,
+ml_model\generate_layer2_dataset.py:1788 -> workload_mixed_modification_burst,
+ml_model\generate_layer2_dataset.py:1797 -> workload_cashcat_rename_light,
+ml_model\generate_layer2_dataset.py:1802 -> workload_cashcat_rename_heavy,
+ml_model\generate_layer2_dataset.py:1811 -> workload_ransomsim_file_transform,
+ml_model\generate_layer2_dataset.py:1816 -> workload_ransomsim_transform_delete,
+ml_model\generate_layer2_dataset.py:1821 -> workload_ransomsim_ransom_note_burst,
+ml_model\generate_layer2_dataset.py:2002 -> workload_fn: WorkloadFunction,
+ml_model\generate_layer2_dataset.py:2109 -> # Execute workload
+ml_model\generate_layer2_dataset.py:2113 -> "[RUN] Executing controlled workload..."
+ml_model\generate_layer2_dataset.py:2116 -> workload_fn(
+ml_model\generate_layer2_dataset.py:2122 -> "[OK] Workload completed."
+ml_model\generate_layer2_dataset.py:2342 -> workload_fn,
+ml_model\generate_layer2_dataset.py:2348 -> del workload_fn
+ml_model\generate_layer2_dataset.py:2360 -> workload_fn,
+ml_model\generate_layer2_dataset.py:2366 -> del workload_fn
+ml_model\generate_layer2_dataset.py:2483 -> workload_fn,
+ml_model\generate_layer2_dataset.py:2529 -> workload_fn=workload_fn,
+ml_model\generate_layer2_dataset.py:2545 -> workload_fn,
+ml_model\generate_layer2_dataset.py:2591 -> workload_fn=workload_fn,
+ml_model\generate_layer2_dataset.py:2801 -> workload_fn,
+ml_model\generate_layer2_dataset.py:2813 -> workload_fn,
+ml_model\generate_layer2_dataset.py:2825 -> workload_fn,
+ml_model\train_layer3.py:399 -> n_estimators=500,
+ml_model\train_layer3.py:414 -> max_iter=5000,
+ml_model\train_model.py:262 -> print("  Number of trees : 500")
+ml_model\train_model.py:268 -> n_estimators=500,
+ml_model\train_model.py:468 -> print("  Trees: 500")
+ml_model\dataset_collection\workloads_benign.py:2 -> Controlled benign filesystem workloads.
+ml_model\dataset_collection\workloads_benign.py:4 -> All workloads operate ONLY inside the directory supplied to them.
+ml_model\dataset_collection\workloads_benign.py:6 -> These workloads do not interact with the user's normal filesystem.
+ml_model\dataset_collection\__init__.py:6 -> - Benign controlled workloads
+ml_model\monitoring\feature_storage.py:300 -> 15000000000,        # memory_used_bytes
+ml_model\tests\test_6c_live.py:230 -> # CONTROLLED LIVE WORKLOAD

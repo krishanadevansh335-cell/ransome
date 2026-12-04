@@ -1,0 +1,68 @@
+RANSOMGUARD HANDOFF CLEANUP REPORT (AFTER)
+======================================================================
+
+APPROXIMATE SIZE BEFORE: 1641.55 MB (124815 files)
+APPROXIMATE SIZE AFTER:  1639.32 MB (124708 files)
+SPACE SAVED:             2.23 MB (107 files removed)
+
+DELETED DIRECTORIES:
+  - .pytest_cache
+  - backend/__pycache__
+  - backend/routes/__pycache__
+  - ml_model/__pycache__
+  - ml_model/feature_extraction/__pycache__
+  - ml_model/monitoring/__pycache__
+  - ml_model/tests/__pycache__
+  - monitoring/audit_folder_a
+  - tests/__pycache__
+
+DELETED FILE TYPES / RUNTIME LOGS:
+  - Python compiled bytecode (*.pyc, *.pyo, __pycache__)
+  - Disposable test files in monitoring/test_folder/
+  - Disposable audit directory monitoring/audit_folder_a/
+  - Build / test cache (.pytest_cache, frontend/.vite)
+  - Temporary one-off audit scripts in tests/
+  - Runtime monitoring log contents truncated to 0 bytes
+
+PRESERVED CRITICAL FILES:
+  - frontend/node_modules
+  - backend/app.py
+  - backend/monitor.py
+  - backend/predict.py
+  - backend/socket_events.py
+  - backend/report_generator.py
+  - backend/project_provenance.py
+  - frontend/src/pages/Dashboard.tsx
+  - frontend/src/pages/Detection.tsx
+  - frontend/src/pages/History.tsx
+  - frontend/src/pages/LiveMonitoring.tsx
+  - frontend/src/pages/MLEngine.tsx
+  - ml_model/models/layer3_model.joblib
+  - ml_model/models/layer3_metadata.json
+  - ml_model/processed/layer3_prepared/preprocessing_pipeline.joblib
+  - ml_model/feature_extraction/feature_schema.py
+  - ml_model/evaluation/roc_curve.csv
+  - ml_model/evaluation/confusion_matrix.csv
+  - ml_model/evaluation/evaluation_results.txt
+  - ml_model/processed/layer3_training/final_test_results.json
+  - ml_model/processed/layer3_training/threshold_optimization_summary.json
+  - project_provenance.json
+  - NOTICE
+  - project_manifest.sha256
+  - monitoring/settings.json
+  - tests/test_api.py
+  - tests/test_auth.py
+  - tests/test_database.py
+  - tests/test_demo_api.py
+  - tests/test_demo_routes.py
+  - tests/test_features.py
+  - tests/test_full_integration.py
+  - tests/test_monitor.py
+  - tests/test_prediction.py
+  - tests/test_rename_e2e_verification.py
+  - tests/test_reporting_and_pdf_consistency.py
+
+UNCERTAIN FILES KEPT:
+  - ml_model/dataset/MLRan/* (kept for complete academic / research integrity)
+  - ml_model/evaluation/* (kept for viva / presentation demonstration)
+  - ml_model/processed/layer3_training/* (kept for academic audit)

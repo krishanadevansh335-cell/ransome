@@ -1,0 +1,14 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+
+PS C:\Users\aharnish> cd C:\Users\aharnish\Downloads\ransomware-detection\ml_model
+PS C:\Users\aharnish\Downloads\ransomware-detection\ml_model> "hello ransomware detector" | Out-File .\monitoring\test_folder\test.txt
+PS C:\Users\aharnish\Downloads\ransomware-detection\ml_model> Add-Content .\monitoring\test_folder\test.txt "second line"
+PS C:\Users\aharnish\Downloads\ransomware-detection\ml_model> Rename-Item .\monitoring\test_folder\test.txt test_renamed.txt
+PS C:\Users\aharnish\Downloads\ransomware-detection\ml_model> Remove-Item .\monitoring\test_folder\test_renamed.txt
+PS C:\Users\aharnish\Downloads\ransomware-detection\ml_model> "hello ransomware detector" | Out-File .\monitoring\test_folder\test.txt
+PS C:\Users\aharnish\Downloads\ransomware-detection\ml_model> "hello ransomware detector" | Out-File .\monitoring\test_folder\test1.txt
+PS C:\Users\aharnish\Downloads\ransomware-detection\ml_model> Add-Content .\monitoring\test_folder\test.txt "second line"
+PS C:\Users\aharnish\Downloads\ransomware-detection\ml_model>

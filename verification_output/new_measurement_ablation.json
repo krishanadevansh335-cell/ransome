@@ -1,0 +1,138 @@
+[
+  {
+    "ablation_group": "full (all 33 features)",
+    "feature_count": 33,
+    "threshold": 0.69,
+    "test_accuracy": 99.22,
+    "test_recall": 98.99,
+    "confusion_matrix": [
+      [
+        30,
+        0
+      ],
+      [
+        1,
+        98
+      ]
+    ]
+  },
+  {
+    "ablation_group": "drop entropy",
+    "feature_count": 31,
+    "threshold": 0.69,
+    "test_accuracy": 99.22,
+    "test_recall": 98.99,
+    "confusion_matrix": [
+      [
+        30,
+        0
+      ],
+      [
+        1,
+        98
+      ]
+    ]
+  },
+  {
+    "ablation_group": "drop destructive-activity ratio",
+    "feature_count": 32,
+    "threshold": 0.69,
+    "test_accuracy": 98.45,
+    "test_recall": 97.98,
+    "confusion_matrix": [
+      [
+        30,
+        0
+      ],
+      [
+        2,
+        97
+      ]
+    ]
+  },
+  {
+    "ablation_group": "drop file-event counts (4 basic counts)",
+    "feature_count": 29,
+    "threshold": 0.69,
+    "test_accuracy": 98.45,
+    "test_recall": 97.98,
+    "confusion_matrix": [
+      [
+        30,
+        0
+      ],
+      [
+        2,
+        97
+      ]
+    ]
+  },
+  {
+    "ablation_group": "drop file-event counts (all rate/count features)",
+    "feature_count": 23,
+    "threshold": 0.69,
+    "test_accuracy": 96.12,
+    "test_recall": 94.95,
+    "confusion_matrix": [
+      [
+        30,
+        0
+      ],
+      [
+        5,
+        94
+      ]
+    ]
+  },
+  {
+    "ablation_group": "drop unique-extension (only unique_extensions)",
+    "feature_count": 32,
+    "threshold": 0.69,
+    "test_accuracy": 97.67,
+    "test_recall": 96.97,
+    "confusion_matrix": [
+      [
+        30,
+        0
+      ],
+      [
+        3,
+        96
+      ]
+    ]
+  },
+  {
+    "ablation_group": "drop unique-extension (all extension features)",
+    "feature_count": 30,
+    "threshold": 0.69,
+    "test_accuracy": 98.45,
+    "test_recall": 97.98,
+    "confusion_matrix": [
+      [
+        30,
+        0
+      ],
+      [
+        2,
+        97
+      ]
+    ]
+  },
+  {
+    "ablation_group": "drop process/system telemetry (all 10 system features)",
+    "feature_count": 23,
+    "threshold": 0.69,
+    "test_accuracy": 62.02,
+    "test_recall": 61.62,
+    "confusion_matrix": [
+      [
+        19,
+        11
+      ],
+      [
+        38,
+        61
+      ]
+    ]
+  }
+]

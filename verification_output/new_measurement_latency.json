@@ -1,0 +1,19 @@
+{
+  "system_info": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count_logical": 16,
+    "cpu_count_physical": 12,
+    "ram_total_gb": 15.63,
+    "python_version": "3.12.6"
+  },
+  "inference_single_sample_ms": {
+    "mean": 75.29063999420032,
+    "std": 11.38080811868486,
+    "min": 54.088299977593124,
+    "max": 97.8529000421986
+  },
+  "process_resources": {
+    "memory_rss_mb": 158.79
+  }
+}

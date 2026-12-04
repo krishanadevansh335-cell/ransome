@@ -1,0 +1,66 @@
+Figure 7.1 — PASS
+File: Figure_7_1_Overview_Dashboard.png
+Captured page/state: Dashboard / Overview (/)
+Required information visible: System status (PROTECTED), risk level (LOW 10/100), ML performance metrics (98.45% accuracy, 12.4% probability), behavioral profile indicators, live activity stream overview.
+Notes: Live telemetry loaded directly from running backend and model inference.
+
+Figure 7.2 — PASS
+File: Figure_7_2_Live_Monitoring.png
+Captured page/state: Live Monitoring (/monitor)
+Required information visible: Watchdog active status (RUNNING), monitored directory (RG_REPORT_SCREENSHOT_TEST), live event counter (9 events), risk score (16 LOW), real-time filesystem event list.
+Notes: Live Watchdog observer captured real-time events generated in disposable test directory.
+
+Figure 7.3 — PASS
+File: Figure_7_3_Event_Stream_Detail.png
+Captured page/state: Filesystem Event Stream Detail (/monitor)
+Required information visible: Detailed event stream table displaying CREATE, MODIFY, RENAME, and DELETE event types with timestamps and relative paths.
+Notes: Clear view of live filesystem stream containing diverse event operations.
+
+Figure 7.4 — PASS
+File: Figure_7_4_Threat_Investigation.png
+Captured page/state: Threat Investigation / Detection (/detection)
+Required information visible: Incident RG-135, ML Classification (SAFE), ML probability (28.2%), confidence (71.8%), Risk (LOW 16.4/100), Decision (NO_RANSOMWARE_DECISION), Alert severity (INFO), locked threshold (0.69), behavioral evidence breakdowns (modifications/sec, renames/sec, entropy, destructive ratio), affected file and alert details.
+Notes: Generated naturally via live Watchdog pipeline and RandomForestClassifier inference.
+
+Figure 7.5 — PASS
+File: Figure_7_5_ML_Engine.png
+Captured page/state: ML Engine (/ml-engine)
+Required information visible: Primary classifier (RandomForestClassifier v1.0.0 LOCKED), 33 runtime features, locked operational threshold (0.69), live ML inference verdict (SAFE, 28.2% prob, 71.8% conf), model evaluation metrics comparison table (Random Forest 98.45% accuracy, 100% precision, 97.98% recall, 0.00% FPR).
+Notes: Production inference metadata returned directly by running backend services.
+
+Figure 7.6 — PASS
+File: Figure_7_6_Incident_History.png
+Captured page/state: Incident Archive / History (/history)
+Required information visible: Real persisted incident records (RG-135, RG-134, RG-133, RG-132, RG-131) loaded from MySQL database with timestamps, event types, classifications, confidence scores, risk levels, and expandable forensic evidence cards with PDF report actions.
+Notes: Real database rows rendered directly without mock injection.
+
+Figure 7.7 — PASS
+File: Figure_7_7_Settings_Directory.png
+Captured page/state: Console Configuration / Settings (/settings)
+Required information visible: Target Directories section showing monitored directory path (RG_CASHCAT_TEST), Watchdog ACTIVE status, detection sensitivity policy (BALANCED 0.69 threshold), response mode (DETECT -> ALERT -> LOG -> REPORT), alert preferences (ALL), and native folder configuration controls.
+Notes: Reflected live configuration updated through standard application API.
+
+Figure 7.8 — FAIL
+File: Figure_7_8_Windows_Notification.png
+Captured page/state: Native Windows Desktop Toast Notification
+Required information visible: N/A (Automated capture limitation)
+Notes: The project contains native Windows Toast integration via winotify and PowerShell WinRT (`backend/windows_notifications.py` and `/api/notifications/test`), which dispatches native Windows 10/11 toast popups. However, automated headless browser and headless execution subagent environments cannot capture Windows OS desktop compositing toast popups without interactive desktop capture utilities. In accordance with task rules, no source code or simulators were added to fake this capture.
+
+Figure 7.9 — FAIL
+File: Figure_7_9_MySQL_Records.png
+Captured page/state: MySQL Graphical Database Management Interface
+Required information visible: N/A (GUI Tool availability limitation)
+Notes: The underlying MySQL Server service (MySQL80) is running and populated with legitimate tables (`predictions`, `monitoring_logs`, `alerts`, `reports`, `users`). However, MySQL Workbench / external GUI database tools are not running in an interactive graphical desktop session accessible for automated screenshot capture. In accordance with task rules, no mock frontend database viewer was fabricated.
+
+Figure 7.10 — PASS
+File: Figure_7_10_Rename_Simulation.png
+Captured page/state: Threat Investigation / Detection (/detection) during rename-only simulation
+Required information visible: Incident RG-136, Status: SUSPICIOUS ACTIVITY, ML Classification: SAFE, ML probability: 51.8%, Confidence: 48.2%, Risk Level: GUARDED (30.0/100), Decision: NO_RANSOMWARE_DECISION, Alert Severity: WARNING, Behavioral Evidence showing 5 renames (renames/sec: 0.167, destructive ratio: 1.0, maximum entropy: 3.92, 0 modifications, 0 deletions), Affected Path: test5.locked.
+Notes: Produced naturally by running the rapid rename sequence (test1.txt-test5.txt -> .locked) in RG_CASHCAT_TEST. The locked RandomForest model at threshold 0.69 correctly evaluated the probability as 0.518 (below the 0.69 threat threshold), yielding a SAFE ML verdict with a GUARDED elevated risk alert due to rapid rename behavior.
+
+--------------------------------------------------------------------------------
+Total expected: 10
+Successfully captured: 8
+Failed: 2
+Output folder: c:\Users\aharnish\Downloads\ransomware-detection\project_report_screenshots
+Source-code modifications made by this task: NONE

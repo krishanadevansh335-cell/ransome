@@ -1,0 +1,1532 @@
+something thins to look into:
+1. self learning model. Such that model learns from each scans and becomes better like for example it recognizes a new ransomware pattern, gives alret and catches that so based on that it updates its dataset and train model on the new data. ie., constant learning and growing model
+2. a place on dashboard to showcase the honeypot information.
+
+RANSOMWARE PUBLIC DATASET - USING PUBLIC DATASET ALONG WITH OUR DATASET, AT THE END. 
+
+
+Yes — you have the architecture exactly right, with one important correction: **the public datasets do not produce a second “ransomware confidence” for each live user event**. They are primarily used to **externally validate/benchmark the trained model**. For example, RADAR contains 400,000+ Sysmon events from seven ransomware families and benign activity and explicitly includes class imbalance and data drift, while CSU-Ransomware-Data contains 413,556 Sysmon events from controlled benign/ransomware experiments. ([Springer][1])
+
+### 1. What happens during normal operation
+
+Your actual deployed detector will work like this:
+
+```text
+USER'S WINDOWS SYSTEM
+        ↓
+Watchdog + psutil
+        ↓
+30/60-sec behavioral window
+        ↓
+33 runtime features
+        ↓
+Layer 3 model
+        ↓
+Ransomware probability
+        ↓
+Risk/decision engine
+        ↓
+SAFE / SUSPICIOUS / RANSOMWARE
+        ↓
+Frontend alert
+```
+
+So, for example, the live system might produce:
+
+```text
+Ransomware probability: 97.8%
+Risk score: 94/100
+Decision: RANSOMWARE
+```
+
+**That 97.8% is the model's prediction for the current machine behavior.**
+
+The public datasets are not sitting beside the live model saying:
+
+```text
+Our model = 97.8%
+RADAR = 92.1%
+Therefore final = 94.95%
+```
+
+We should **not do that**, because RADAR or CSU are separate datasets, not another live detector observing the same event.
+
+---
+
+# 2. What the public datasets actually do
+
+Think of them as an **independent examination** of our model.
+
+During development:
+
+```text
+OUR 359-SAMPLE DATASET
+        ↓
+Train Layer 3
+        ↓
+Validate
+        ↓
+Final internal test
+        ↓
+MODEL
+```
+
+Then separately:
+
+```text
+MODEL
+  ↓
+External Dataset Adapter
+  ↓
+Compatible public ransomware dataset
+  ↓
+External evaluation
+  ↓
+Performance
+```
+
+So we might eventually be able to report:
+
+```text
+OUR HELD-OUT TEST
+Accuracy:       98.0%
+Precision:      97.5%
+Recall:         98.8%
+FPR:             1.2%
+
+EXTERNAL DATASET
+Accuracy:       93.4%
+Precision:      92.1%
+Recall:         95.0%
+FPR:             4.1%
+```
+
+That is **very useful academically**.
+
+It tells us:
+
+> "The model works extremely well on our runtime-compatible development/test environment, and when independently evaluated against a different real-world ransomware dataset, performance changes to X."
+
+That second number is not a second prediction of a live event. It is **external generalization performance**.
+
+---
+
+# 3. Can we show both values on the frontend?
+
+### Yes, but display them in different places.
+
+I would **not** put:
+
+```text
+Our model: 98%
+Public model: 93%
+Final ransomware confidence: 95%
+```
+
+on the live dashboard.
+
+That would be misleading.
+
+Instead, your dashboard can have something like:
+
+### Live Detection
+
+```text
+CURRENT SYSTEM STATUS
+
+Ransomware Probability     97.8%
+Risk Score                  94/100
+Classification             RANSOMWARE
+
+False Positive Rate*        1.2%
+Detection Recall*          98.8%
+```
+
+with the `*` metrics coming from the validated model evaluation.
+
+Then somewhere under:
+
+### Model Performance
+
+```text
+MODEL PERFORMANCE
+
+Internal held-out test
+Accuracy                  98.0%
+Precision                 97.5%
+Recall                    98.8%
+F1 Score                  98.1%
+False Positive Rate        1.2%
+
+External validation
+RADAR                     93.4%
+CSU-Ransomware-Data       XX.X%
+```
+
+That is a **very strong final-year project dashboard**, because the user can distinguish:
+
+**current detection result** from **model research/evaluation results**.
+
+---
+
+# 4. Can we add the public datasets later?
+
+### Absolutely.
+
+And this is actually what I recommend.
+
+You don't need the public dataset work to block Layer 3.
+
+Your development sequence can be:
+
+```text
+CURRENT
+359 samples
+   ↓
+Layer 3
+   ↓
+Train model
+   ↓
+Evaluate
+   ↓
+Create predict.py
+   ↓
+Layer 6C integration
+   ↓
+Backend
+   ↓
+Frontend
+   ↓
+COMPLETE WORKING PROJECT
+```
+
+Then:
+
+```text
+OPTIONAL RESEARCH EXTENSION
+        ↓
+Inspect RADAR
+        ↓
+Inspect CSU-Ransomware-Data
+        ↓
+Determine 33-feature compatibility
+        ↓
+Build public-dataset adapter
+        ↓
+External validation
+        ↓
+Add external benchmark results
+        ↓
+Update report/frontend
+```
+
+This means **you don't risk the project being incomplete because the public dataset work takes longer than expected**.
+
+---
+
+# 5. In fact, I strongly recommend doing it this way
+
+Your priorities should be:
+
+### Priority 1 — Working detector
+
+```text
+33 features
+→ trained ML
+→ prediction
+→ Layer 6C
+→ backend
+→ frontend
+```
+
+This is your actual project.
+
+### Priority 2 — Performance
+
+Make sure we have:
+
+```text
+high accuracy
+high ransomware recall
+high precision
+very low FPR
+low FNR
+```
+
+### Priority 3 — External validation
+
+Then add:
+
+```text
+RADAR
+CSU-Ransomware-Data
+```
+
+as an independent research benchmark.
+
+RADAR is particularly interesting because it was explicitly designed around realistic continuous system-event streams, ransomware-family diversity, class imbalance, and data drift. ([Springer][1]) CSU-Ransomware-Data also provides a large Sysmon-event corpus and explicit data-drift variants. ([Charles Sturt University Research Output][2])
+
+---
+
+# 6. There's one very important technical limitation
+
+Before we claim:
+
+> "We validated our 33-feature model on RADAR."
+
+we have to prove that RADAR can actually produce the required 33 features.
+
+RADAR's published dataset has **48 selected Sysmon attributes plus engineered information**, rather than our 33 Watchdog/psutil features. ([Springer][1])
+
+For example:
+
+```text
+Our:
+files_created
+files_modified
+events_per_second
+average_entropy
+memory_used_bytes
+```
+
+RADAR might have information corresponding to:
+
+```text
+file events
+timestamps
+process events
+```
+
+but that doesn't automatically mean:
+
+```text
+average_entropy
+memory_used_bytes
+```
+
+can be reconstructed.
+
+So we'd need to build an adapter such as:
+
+```text
+RADAR
+  ↓
+Raw Sysmon events
+  ↓
+Can we derive Feature #1?
+Can we derive Feature #2?
+...
+Can we derive Feature #33?
+  ↓
+33-feature compatibility matrix
+```
+
+Only the genuinely derivable features could be used.
+
+We should **never invent missing feature values** just to make the public dataset fit.
+
+---
+
+# 7. What I would put in your final architecture
+
+Your final system should conceptually have **two paths**:
+
+```text
+                         YOUR PROJECT
+                              │
+                ┌─────────────┴─────────────┐
+                │                           │
+                ▼                           ▼
+         DEPLOYMENT PATH              RESEARCH PATH
+                │                           │
+       Windows telemetry             Public datasets
+                │                           │
+        Watchdog + psutil             RADAR / CSU
+                │                           │
+          33 features                 Adapter
+                │                           │
+           Layer 3 ML                33-compatible
+                │                    representation
+                │                           │
+                ▼                           ▼
+       Live prediction              External evaluation
+                │                           │
+                └─────────────┬─────────────┘
+                              │
+                              ▼
+                       Research metrics
+```
+
+The **research path never needs to sit in the critical path of live ransomware detection**.
+
+That's important because you don't want the application to depend on downloading/accessing an external research dataset just to make a live prediction.
+
+---
+
+# 8. So should we do Layer 3 now?
+
+**Yes.**
+
+I recommend we do **not delay Layer 3** for RADAR/CSU.
+
+Our immediate sequence should be:
+
+```text
+359 dataset
+    ↓
+Layer 3 preprocessing
+    ↓
+Candidate models
+    ↓
+Validation
+    ↓
+Threshold optimization for LOW FPR
+    ↓
+Final held-out test
+    ↓
+Best model
+    ↓
+predict.py
+    ↓
+Layer 6C
+    ↓
+Backend
+    ↓
+Frontend
+    ↓
+COMPLETE WORKING SYSTEM
+```
+
+Then the optional enhancement:
+
+```text
+COMPLETE SYSTEM
+      ↓
+Public dataset compatibility study
+      ↓
+RADAR / CSU adapter
+      ↓
+External validation
+      ↓
+Research metrics displayed in Model Performance
+```
+
+So **yes, you can absolutely add the public-dataset cross-check at the very end**, even after the full Layer 7 integration. It won't require redesigning the core detector as long as we keep the public-dataset work as a separate evaluation/benchmark module. The only thing I'd do **now** to future-proof it is keep the model, feature schema, preprocessing, and evaluation code modular so an external-dataset adapter can be plugged in later.
+
+And importantly, **the frontend can show both the live prediction and the independently measured model performance**, but it should not combine an external dataset's aggregate accuracy into the current event's ransomware probability. That distinction will make your final system technically correct and much easier to defend during your project viva.
+
+[1]: https://link.springer.com/article/10.1186/s42400-025-00435-9?utm_source=chatgpt.com "Radar: a realistic dataset for advancing ransomware detection | Cybersecurity | Springer Nature Link"
+[2]: https://researchoutput.csu.edu.au/en/datasets/csu-ransomware-data/?utm_source=chatgpt.com "CSU-Ransomware-Data - Charles Sturt University Research Output"
+
+
+
+Yes. I verified the **actual RADAR paper and its Table 9**, rather than relying on a secondary summary. RADAR was published in *Cybersecurity* on **May 14, 2026** and contains **413,556 Sysmon events**, including **111,296 ransomware-generated events and 302,260 benign events**, covering seven ransomware families. The paper says the dataset uses **48 selected Sysmon/Elasticsearch features plus 19 additional engineered features**. ([Springer][1])
+
+## 1. RADAR's 48 selected features vs our 33 runtime features
+
+One important clarification first: **RADAR's 48 are event-level Sysmon fields**, while our 33 are **window-level behavioral aggregates**. So this is not a simple "48 vs 33 columns" comparison. Several RADAR fields can contribute to deriving one of our features, while some of our features cannot be reconstructed from RADAR at all.
+
+### A. RADAR 48-feature comparison
+
+|  # | RADAR feature       | What RADAR captures                          | Relation to our 33 features                  | Status for our 33-feature representation                       |
+| -: | ------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------- |
+|  1 | `CallTrace`         | Process call-stack information               | Process behavior                             | ❌ Not directly used                                            |
+|  2 | `Company`           | Company/vendor of image                      | Process context                              | ❌ Not one of our features                                      |
+|  3 | `CurrentDirectory`  | Process working directory                    | Process context                              | ❌ Not one of our features                                      |
+|  4 | `Description`       | Executable/image description                 | Process context                              | ❌ Not one of our features                                      |
+|  5 | `DestinationIp`     | Destination IP                               | Network behavior                             | ❌ Our schema has no network feature                            |
+|  6 | `DestinationPort`   | Destination port                             | Network behavior                             | ❌ No direct equivalent                                         |
+|  7 | `EventType`         | Sysmon event-specific type                   | Event classification                         | ✅/⚠️ Can help derive `event_type_count`                        |
+|  8 | `FileVersion`       | PE/image version                             | Process/file context                         | ❌ Not one of our features                                      |
+|  9 | `GrantedAccess`     | Target process access rights                 | Process access                               | ❌ Not one of our features                                      |
+| 10 | `Hash`              | MD5 of process/image                         | File/process identity                        | ❌ Not one of our features                                      |
+| 11 | `Image`             | Executable path                              | Process behavior/context                     | ⚠️ Could identify processes, but not our exact process metrics |
+| 12 | `ImageLoaded`       | Loaded driver/image path                     | Process/system behavior                      | ❌ No direct equivalent                                         |
+| 13 | `Initiated`         | Whether process initiated network connection | Network behavior                             | ❌ No direct equivalent                                         |
+| 14 | `IntegrityLevel`    | Process integrity level                      | Process security context                     | ❌ No direct equivalent                                         |
+| 15 | `IsExecutable`      | Whether file is PE executable                | File type                                    | ❌ No direct equivalent                                         |
+| 16 | `LogonId`           | Process creator login ID                     | Process/session context                      | ❌ No direct equivalent                                         |
+| 17 | `event.action`      | Normalized action, e.g. file-created         | Filesystem/event activity                    | ✅ Useful for file-event classification                         |
+| 18 | `event.category`    | Event category                               | Filesystem/process/registry/network category | ✅/⚠️ Useful for event classification                           |
+| 19 | `event.code`        | Sysmon event ID                              | Event classification                         | ✅ Useful for identifying create/process/delete/etc.            |
+| 20 | `event.type`        | Event subtype: creation/change/access/etc.   | Event classification                         | ✅ Useful for deriving event categories                         |
+| 21 | `log.level`         | Event log level                              | Event context                                | ❌ Not one of our features                                      |
+| 22 | `OriginalFileName`  | Original PE filename                         | Process/file context                         | ❌ No direct equivalent                                         |
+| 23 | `ParentImage`       | Parent process executable                    | Process hierarchy                            | ❌ No direct equivalent                                         |
+| 24 | `ParentProcessId`   | Parent PID                                   | Process relationship                         | ⚠️ Potential process activity proxy                            |
+| 25 | `ParentUser`        | Parent process user                          | User/process context                         | ❌ No direct equivalent                                         |
+| 26 | `PipeName`          | Named pipe name                              | IPC behavior                                 | ❌ No direct equivalent                                         |
+| 27 | `Product`           | Product associated with image                | Process context                              | ❌ No direct equivalent                                         |
+| 28 | `Protocol`          | Network protocol                             | Network behavior                             | ❌ Our schema has no network feature                            |
+| 29 | `QueryName`         | DNS query name                               | Network/DNS behavior                         | ❌ No direct equivalent                                         |
+| 30 | `QueryStatus`       | DNS query status                             | Network/DNS behavior                         | ❌ No direct equivalent                                         |
+| 31 | `RuleName`          | Sysmon rule name                             | Detection/context metadata                   | ❌ Not one of our features                                      |
+| 32 | `Signature`         | Image/driver signer                          | File/process trust                           | ❌ No direct equivalent                                         |
+| 33 | `SignatureStatus`   | Signature state                              | File/process trust                           | ❌ No direct equivalent                                         |
+| 34 | `Signed`            | Whether image/driver is signed               | File/process trust                           | ❌ No direct equivalent                                         |
+| 35 | `SourceIp`          | Source IP                                    | Network behavior                             | ❌ No direct equivalent                                         |
+| 36 | `SourcePort`        | Source port                                  | Network behavior                             | ❌ No direct equivalent                                         |
+| 37 | `SourceThreadId`    | Thread that opened another process           | Process injection/access                     | ❌ No direct equivalent                                         |
+| 38 | `SourceUser`        | User under which remote thread was created   | Process context                              | ❌ No direct equivalent                                         |
+| 39 | `TargetFilename`    | Created/affected file path                   | Filesystem behavior                          | ✅ Very useful                                                  |
+| 40 | `TargetImage`       | Target process executable                    | Process behavior                             | ⚠️ Useful process proxy                                        |
+| 41 | `TargetObject`      | Registry key path                            | Registry behavior                            | ❌ Our schema has no registry feature                           |
+| 42 | `TargetProcessGuid` | Target process GUID                          | Process identity                             | ⚠️ Process proxy                                               |
+| 43 | `TargetProcessId`   | Target process PID                           | Process identity                             | ⚠️ Process proxy                                               |
+| 44 | `TargetUser`        | Account running target process               | Process/user context                         | ❌ No direct equivalent                                         |
+| 45 | `TerminalSessionId` | User session ID                              | Session context                              | ❌ No direct equivalent                                         |
+| 46 | `Type`              | Event-consumer/event type                    | Event classification                         | ⚠️ Potentially useful for event categorization                 |
+| 47 | `User`              | User domain/name                             | File/process context                         | ❌ No direct equivalent                                         |
+| 48 | `UtcTime`           | Event timestamp                              | Temporal behavior                            | ✅ **Very important** for event rates/windows                   |
+
+RADAR's Table 9 defines these fields and their meanings; notably, `TargetFilename`, `event.action`, `event.code`, `event.type`, and `UtcTime` are among the fields most relevant to our event-level feature calculations. ([Charles Sturt University Research Output][2])
+
+### B. The comparison that matters more: can RADAR produce our 33 features?
+
+|  # | Our 33-feature runtime feature   | RADAR compatibility | Why                                                                                                         |
+| -: | -------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------- |
+|  1 | `files_created`                  | ✅/⚠️ Derivable      | File event/action + `TargetFilename` can identify creation events, depending on event mapping               |
+|  2 | `files_modified`                 | ✅/⚠️ Derivable      | File-change events can potentially be counted                                                               |
+|  3 | `files_deleted`                  | ✅/⚠️ Derivable      | Delete-related Sysmon events/actions can be counted                                                         |
+|  4 | `files_renamed`                  | ⚠️ Partial          | Rename information may exist through event semantics, but not necessarily identical to Watchdog MOVE events |
+|  5 | `events_per_second`              | ✅                   | `UtcTime` gives temporal ordering; event counts can be divided by window duration                           |
+|  6 | `creations_per_second`           | ✅/⚠️                | Requires reliably identifying creation events                                                               |
+|  7 | `modifications_per_second`       | ✅/⚠️                | Requires reliably identifying modification events                                                           |
+|  8 | `deletions_per_second`           | ✅/⚠️                | Requires reliably identifying deletion events                                                               |
+|  9 | `renames_per_second`             | ⚠️ Partial          | Depends on whether rename events can be reconstructed                                                       |
+| 10 | `unique_files_affected`          | ✅/⚠️                | `TargetFilename` can provide affected paths                                                                 |
+| 11 | `unique_extensions`              | ✅/⚠️                | Extensions can be extracted from `TargetFilename`                                                           |
+| 12 | `modification_to_creation_ratio` | ✅/⚠️                | Possible if create/modify events can be classified consistently                                             |
+| 13 | `deletion_to_creation_ratio`     | ✅/⚠️                | Same requirement                                                                                            |
+| 14 | `rename_to_creation_ratio`       | ⚠️ Partial          | Rename reconstruction is the limitation                                                                     |
+| 15 | `destructive_activity_ratio`     | ✅/⚠️                | Can approximate using available file event classes                                                          |
+| 16 | `total_observed_size`            | ❌                   | RADAR's selected feature table does not provide our per-file observed byte-size measurement                 |
+| 17 | `average_file_size`              | ❌                   | Same limitation                                                                                             |
+| 18 | `maximum_file_size`              | ❌                   | Same limitation                                                                                             |
+| 19 | `average_entropy`                | ❌                   | RADAR does not provide the raw file-content entropy used by our feature                                     |
+| 20 | `maximum_entropy`                | ❌                   | Same                                                                                                        |
+| 21 | `most_common_extension`          | ✅/⚠️                | Potentially extractable from `TargetFilename`                                                               |
+| 22 | `most_common_extension_count`    | ✅/⚠️                | Can be counted if filename coverage is sufficient                                                           |
+| 23 | `event_type_count`               | ✅                   | `EventType` / `event.type` / `event.action` can support this                                                |
+| 24 | `process_count`                  | ⚠️ Partial          | Process events/PIDs exist, but this is not the same as a live `psutil.pids()` snapshot                      |
+| 25 | `accessible_process_count`       | ❌                   | Requires host-level access checks like our `psutil` implementation                                          |
+| 26 | `new_process_count`              | ⚠️ Partial          | Process creation events can approximate new-process activity                                                |
+| 27 | `terminated_process_count`       | ⚠️ Partial          | Process termination events can provide termination activity                                                 |
+| 28 | `running_process_count`          | ❌                   | RADAR is event-based, not a live process-status snapshot                                                    |
+| 29 | `sleeping_process_count`         | ❌                   | Same                                                                                                        |
+| 30 | `cpu_usage_percent`              | ❌                   | No equivalent host CPU percentage measurement in the 48-feature table                                       |
+| 31 | `memory_usage_percent`           | ❌                   | No equivalent `psutil.virtual_memory()` percentage                                                          |
+| 32 | `memory_used_bytes`              | ❌                   | No equivalent                                                                                               |
+| 33 | `memory_available_bytes`         | ❌                   | No equivalent                                                                                               |
+
+So the conclusion is very important:
+
+> **RADAR cannot simply be converted into our full 33-feature dataset.**
+
+It can potentially support a **partial compatibility layer**, especially for file-event counts/rates, temporal behavior, extensions, and some process-event indicators. But file size, entropy, and our live host CPU/RAM/process-state measurements are fundamentally different. That conclusion follows directly from RADAR's 48-field schema and how our 33 features are defined. ([Charles Sturt University Research Output][2])
+
+### One more important RADAR detail
+
+RADAR also has **19 engineered ransomware-behavior features in addition to the 48 selected Sysmon fields**. Those are a separate feature group; we should not accidentally call RADAR a "48-feature dataset" without this qualification. The paper explicitly says 48 Sysmon-derived attributes **plus 19 engineered features**. ([Springer][1])
+
+---
+
+# 2. The complete plan from here
+
+This is the version I recommend you keep and share back with me later as the **master project context**.
+
+## PROJECT GOAL
+
+Build a Windows-based, AI-powered **early ransomware detection system** that continuously observes filesystem/process behavior, generates a fixed **33-feature behavioral vector**, uses ML to estimate ransomware risk, combines that with additional security telemetry, and exposes the result through the existing React + Flask application.
+
+The core objective is:
+
+```text
+EARLY DETECTION
++
+HIGH RANSOMWARE RECALL
++
+VERY LOW FALSE POSITIVES
++
+HIGH OVERALL ACCURACY
++
+REAL-TIME OPERATION
+```
+
+We are **not** trying to simply maximize accuracy on a synthetic dataset.
+
+---
+
+# CURRENT ARCHITECTURE
+
+```text
+Windows System
+      │
+      ├── Watchdog filesystem events
+      │
+      ├── psutil process/system telemetry
+      │
+      ├── Layer 6A process/VSS telemetry
+      │
+      └── Layer 6B honeypot telemetry
+              │
+              ▼
+       Layer 2 Feature Extraction
+              │
+              ▼
+       33 behavioral features
+              │
+              ▼
+         Layer 3 ML model
+              │
+              ▼
+       ransomware probability
+              │
+              ├───────────────┐
+              ▼               ▼
+      Layer 6A signals    Layer 6B signals
+              │               │
+              └───────┬───────┘
+                      ▼
+              Layer 6C Unified
+               Risk / Decision
+                      │
+          ┌───────────┼───────────┐
+          ▼           ▼           ▼
+        SAFE      SUSPICIOUS   RANSOMWARE
+                      │
+                      ▼
+              Flask backend API
+                      │
+                      ▼
+                 React frontend
+```
+
+---
+
+# LAYER 2 — COMPLETED
+
+Layer 2 is our **runtime behavioral feature engineering layer**.
+
+It combines:
+
+### Filesystem telemetry
+
+Watchdog captures:
+
+```text
+CREATE
+MODIFY
+DELETE
+MOVE/RENAME
+```
+
+### Process/system telemetry
+
+`psutil` captures:
+
+```text
+process count
+accessible processes
+new processes
+terminated processes
+running processes
+sleeping processes
+CPU
+memory %
+memory used
+memory available
+```
+
+### Canonical 33-feature vector
+
+The exact order is fixed and must not change:
+
+```text
+1  files_created
+2  files_modified
+3  files_deleted
+4  files_renamed
+5  events_per_second
+6  creations_per_second
+7  modifications_per_second
+8  deletions_per_second
+9  renames_per_second
+10 unique_files_affected
+11 unique_extensions
+12 modification_to_creation_ratio
+13 deletion_to_creation_ratio
+14 rename_to_creation_ratio
+15 destructive_activity_ratio
+16 total_observed_size
+17 average_file_size
+18 maximum_file_size
+19 average_entropy
+20 maximum_entropy
+21 most_common_extension
+22 most_common_extension_count
+23 event_type_count
+24 process_count
+25 accessible_process_count
+26 new_process_count
+27 terminated_process_count
+28 running_process_count
+29 sleeping_process_count
+30 cpu_usage_percent
+31 memory_usage_percent
+32 memory_used_bytes
+33 memory_available_bytes
+```
+
+Layer 2 has been tested with:
+
+```text
+✅ synthetic events
+✅ real Watchdog filesystem events
+✅ process telemetry
+✅ JSONL persistence
+✅ CSV persistence
+✅ Layer 6A integration
+✅ Layer 6B honeypot
+✅ Layer 6C unified telemetry
+```
+
+---
+
+# DATASET — CURRENT STATE
+
+We now have:
+
+```text
+359 samples
+37 raw columns
+33 ML features
+```
+
+Raw structure:
+
+```text
+sample_id
+label
+scenario_name
+source
++ 33 features
+```
+
+### Class distribution
+
+```text
+Benign                120
+Ransomware-like       239
+```
+
+### Source distribution
+
+```text
+internal_controlled        195
+cashcat_inspired             80
+ransomsim3_inspired          84
+```
+
+### Scenarios
+
+18 total.
+
+### Internal controlled
+
+13 scenarios:
+
+```text
+idle_baseline
+normal_document_editing
+software_development
+file_extraction
+routine_cleanup
+bulk_file_copy
+archive_creation
+normal_file_organization
+mass_entropy_transformation
+mass_extension_rename
+destructive_wipe
+burst_creation
+mixed_modification_burst
+```
+
+### CashCat-inspired
+
+```text
+cashcat_rename_light
+cashcat_rename_heavy
+```
+
+### Ransomsim3-inspired
+
+```text
+ransomsim_file_transform
+ransomsim_transform_delete
+ransomsim_ransom_note_burst
+```
+
+Important terminology:
+
+**These are not actual CashCat/Ransomsim3 execution traces.** We inspected those repositories and safely reproduced selected observable behaviors inside disposable directories.
+
+Therefore the correct terminology is:
+
+```text
+cashcat_inspired
+ransomsim3_inspired
+```
+
+not "real CashCat traces" or "real Ransomsim3 traces."
+
+---
+
+# DATASET QUALITY
+
+Current validator:
+
+```text
+✅ 359 rows
+✅ 37-column schema
+✅ 33 features
+✅ no missing values
+✅ no duplicate rows
+✅ no duplicate IDs
+✅ valid entropy range
+✅ valid categorical extension values
+✅ valid source provenance
+```
+
+One constant runtime feature currently exists:
+
+```text
+sleeping_process_count = 0
+```
+
+We will **not change the canonical 33-feature runtime schema**.
+
+Layer 3 preprocessing will handle zero-variance features appropriately.
+
+---
+
+# DATASET SPLITTING
+
+We are deliberately avoiding random row splitting because it can produce leakage.
+
+The current development split is source/scenario-aware:
+
+### TRAIN
+
+```text
+80 samples
+50 benign
+30 positive
+
+Internal controlled only
+```
+
+Training scenarios:
+
+```text
+normal_document_editing
+software_development
+file_extraction
+routine_cleanup
+archive_creation
+mass_entropy_transformation
+destructive_wipe
+burst_creation
+```
+
+### VALIDATION
+
+```text
+40 samples
+10 benign
+30 positive
+
+20 internal
+20 CashCat-inspired
+```
+
+Validation scenarios:
+
+```text
+bulk_file_copy
+mixed_modification_burst
+cashcat_rename_light
+cashcat_rename_heavy
+```
+
+### FINAL TEST
+
+```text
+60 samples
+20 benign
+40 positive
+
+30 internal
+30 Ransomsim3-inspired
+```
+
+Test scenarios:
+
+```text
+idle_baseline
+normal_file_organization
+mass_extension_rename
+ransomsim_file_transform
+ransomsim_transform_delete
+ransomsim_ransom_note_burst
+```
+
+This is still a **development benchmark**, not a real-world final benchmark.
+
+---
+
+# PUBLIC DATASET STRATEGY
+
+We identified RADAR as a particularly interesting external dataset.
+
+RADAR provides:
+
+```text
+413,556 Sysmon events
+302,260 benign events
+111,296 ransomware events
+7 ransomware families
+48 selected Sysmon/Elasticsearch features
+19 additional engineered features
+continuous-event structure
+class imbalance
+data drift
+```
+
+The seven ransomware families include Akira, BlackBasta, CyberVolk, LockBit, Lynx, Medusa and Meow according to the paper's dataset description. ([ResearchGate][3])
+
+### RADAR's purpose in our project
+
+RADAR is **not currently part of the core training pipeline**.
+
+Instead:
+
+```text
+Our 359-sample 33-feature dataset
+        ↓
+Core Layer 3 training
+```
+
+Then later:
+
+```text
+RADAR
+  ↓
+compatibility analysis
+  ↓
+derive only legitimately compatible features
+  ↓
+external benchmark
+```
+
+We will **never invent values** for unavailable 33-feature fields.
+
+---
+
+# MLRan STRATEGY
+
+MLRan remains useful but separate.
+
+We already established:
+
+```text
+MLRan
+≈ 4,800+ samples
+483 Cuckoo behavioral features
+```
+
+The old Random Forest expects 483 binary Cuckoo-derived features.
+
+Our runtime detector produces 33 semantic behavioral features.
+
+Therefore:
+
+```text
+❌ Do not map 33 → 483
+❌ Do not feed runtime 33 features into old MLRan model
+```
+
+MLRan remains:
+
+```text
+research reference
+benchmark/reference dataset
+historical comparison
+```
+
+not the direct Layer 3 model input.
+
+---
+
+# LAYER 3 — NOW STARTING
+
+Layer 3 should be built around a **single reproducible preprocessing + model pipeline**.
+
+Input:
+
+```text
+X_train_33
+```
+
+Target:
+
+```text
+label
+0 = benign
+1 = ransomware-like
+```
+
+Preprocessing:
+
+```text
+numeric features
+        ↓
+appropriate transformation
+
+most_common_extension
+        ↓
+categorical encoder
+
+zero-variance handling
+        ↓
+constant feature removed from fitted representation
+```
+
+The exact preprocessing must be saved with the model so inference uses **the same transformation**.
+
+---
+
+# MODELS TO COMPARE
+
+At minimum:
+
+```text
+Random Forest
+XGBoost
+Logistic Regression baseline
+```
+
+Potentially additional models later if justified.
+
+We will not immediately pick Random Forest just because the old MLRan model used it.
+
+We will compare actual validation behavior.
+
+---
+
+# MODEL SELECTION
+
+We care about:
+
+```text
+Accuracy
+Precision
+Recall
+F1
+Specificity
+Balanced Accuracy
+ROC-AUC
+False Positive Rate
+False Negative Rate
+```
+
+For this project, false positives are a major concern.
+
+Therefore:
+
+```text
+Do not optimize accuracy alone.
+```
+
+The model/threshold should target:
+
+```text
+high ransomware recall
++
+high specificity
++
+low FPR
++
+high accuracy
+```
+
+---
+
+# THRESHOLD OPTIMIZATION
+
+We should not automatically use:
+
+```text
+P(ransomware) >= 0.50
+```
+
+Instead:
+
+```text
+validation predictions
+        ↓
+test multiple thresholds
+        ↓
+calculate FPR / FNR / precision / recall / F1 / accuracy
+        ↓
+select operating threshold
+```
+
+The goal is something like:
+
+```text
+minimize false positives
+while retaining very high ransomware recall
+```
+
+The final threshold is then locked before final test evaluation.
+
+---
+
+# THREE-STATE DECISION
+
+The eventual application can use:
+
+```text
+SAFE
+SUSPICIOUS
+RANSOMWARE
+```
+
+rather than only:
+
+```text
+SAFE / RANSOMWARE
+```
+
+This provides room to reduce false-positive alerts.
+
+Example:
+
+```text
+low probability
+    → SAFE
+
+medium probability
+    → SUSPICIOUS
+
+high probability
+    → RANSOMWARE
+```
+
+Later the threshold can also incorporate Layer 6A/6B security signals.
+
+---
+
+# LAYER 6A — COMPLETED
+
+Provides additional system/process telemetry including:
+
+```text
+process activity
+VSSAdmin detection
+VSS activity
+```
+
+It can provide additional security evidence to the final decision engine.
+
+---
+
+# LAYER 6B — COMPLETED
+
+Honeypot monitoring detects activity against decoy files.
+
+It provides an additional signal such as:
+
+```text
+honeypot activity
+suspicious honeypot activity
+files touched
+modified
+renamed
+deleted
+```
+
+---
+
+# LAYER 6C — COMPLETED
+
+Layer 6C already combines:
+
+```text
+Layer 2
++
+Layer 6A
++
+Layer 6B
+```
+
+into unified telemetry.
+
+Currently:
+
+```json
+"prediction": {
+    "performed": false,
+    "status": "pending_layer3"
+}
+```
+
+Layer 3 will eventually occupy this prediction slot.
+
+---
+
+# EVENTUAL DECISION ENGINE
+
+Conceptually:
+
+```text
+ML Probability
+      +
+Layer 6A evidence
+      +
+Layer 6B honeypot evidence
+      ↓
+Risk Score
+      ↓
+SAFE / SUSPICIOUS / RANSOMWARE
+```
+
+The exact weights should **not be hard-coded arbitrarily before validation**.
+
+We should validate the combination empirically.
+
+---
+
+# BACKEND
+
+Current architecture:
+
+```text
+React
+   ↓
+Flask
+   ↓
+prediction API
+```
+
+The backend currently contains/demo-compatible prediction behavior.
+
+Eventually:
+
+```text
+frontend request
+      ↓
+backend prediction route
+      ↓
+ml_model.predict
+      ↓
+trained preprocessing+model
+      ↓
+prediction result
+      ↓
+backend
+      ↓
+frontend
+```
+
+---
+
+# FRONTEND
+
+The frontend should eventually display:
+
+### Live detection
+
+```text
+Classification
+Ransomware probability
+Risk score
+Confidence
+Current status
+Recent activity
+```
+
+### Model performance
+
+Separately:
+
+```text
+Internal held-out test
+Accuracy
+Precision
+Recall
+F1
+Specificity
+FPR
+FNR
+```
+
+And later, when external validation is actually performed:
+
+```text
+External benchmark
+RADAR
+CSU-Ransomware-Data
+...
+```
+
+**Important:** external dataset performance must not be presented as a second live probability for the current machine. It is an aggregate validation/benchmark result.
+
+---
+
+# PUBLIC DATASET EXTENSION — OPTIONAL FINAL PHASE
+
+This can be added **after the complete application works**.
+
+Workflow:
+
+```text
+Complete application
+        ↓
+Download/inspect public dataset
+        ↓
+Build compatibility matrix
+        ↓
+Determine which 33 features can be derived
+        ↓
+Build adapter
+        ↓
+Convert only legitimate compatible information
+        ↓
+External evaluation
+        ↓
+Add benchmark results
+```
+
+This must remain a separate research/evaluation path.
+
+It must not become a dependency for live detection.
+
+---
+
+# FINAL PROJECT ARCHITECTURE
+
+The final system should look conceptually like this:
+
+```text
+                         WINDOWS MACHINE
+                               │
+                    ┌──────────┴──────────┐
+                    │                     │
+                 Watchdog              psutil
+                    │                     │
+                    └──────────┬──────────┘
+                               ▼
+                         LAYER 2
+                 33 Behavioral Features
+                               │
+                               ▼
+                         LAYER 3 ML
+                  Preprocessing + Model
+                               │
+                         Probability
+                               │
+              ┌────────────────┼────────────────┐
+              │                │                │
+              ▼                ▼                ▼
+           Layer 6A         Layer 6B        Layer 2
+        Process/VSS        Honeypot        behavior
+              │                │                │
+              └────────────────┼────────────────┘
+                               ▼
+                         LAYER 6C
+                    Unified Risk Engine
+                               │
+                  ┌────────────┼────────────┐
+                  ▼            ▼            ▼
+                SAFE      SUSPICIOUS    RANSOMWARE
+                  │            │            │
+                  └────────────┼────────────┘
+                               ▼
+                         FLASK BACKEND
+                               │
+                               ▼
+                          REACT UI
+```
+
+Research path:
+
+```text
+                 PUBLIC DATASETS
+                       │
+          ┌────────────┼────────────┐
+          ▼            ▼            ▼
+        RADAR         CSU         MLRan
+          │            │            │
+          ▼            ▼            ▼
+     Compatibility / External Benchmark
+                       │
+                       ▼
+               Research Dashboard
+```
+
+---
+
+# THE PLAN IN ONE PAGE
+
+You can copy this section and give it back to me later:
+
+> **Project context:** We are building an AI-based Windows ransomware early-detection system using real-time behavioral monitoring. Layer 2 is complete and produces a fixed 33-feature runtime vector from Watchdog filesystem events and psutil process/system telemetry. The 33 features are: files_created, files_modified, files_deleted, files_renamed, events_per_second, creations_per_second, modifications_per_second, deletions_per_second, renames_per_second, unique_files_affected, unique_extensions, modification_to_creation_ratio, deletion_to_creation_ratio, rename_to_creation_ratio, destructive_activity_ratio, total_observed_size, average_file_size, maximum_file_size, average_entropy, maximum_entropy, most_common_extension, most_common_extension_count, event_type_count, process_count, accessible_process_count, new_process_count, terminated_process_count, running_process_count, sleeping_process_count, cpu_usage_percent, memory_usage_percent, memory_used_bytes, memory_available_bytes. Layer 2, real Watchdog integration, Layer 6A process/VSS telemetry, Layer 6B honeypot telemetry, and Layer 6C unified telemetry have been tested successfully.
+>
+> **Current dataset:** We generated 359 source-aware behavioral samples with 37 raw columns: sample_id, label, scenario_name, source, plus the 33 runtime features. There are 120 benign and 239 ransomware-like samples. Sources are 195 internal_controlled, 80 cashcat_inspired, and 84 ransomsim3_inspired. CashCat and Ransomsim3 executables were NOT executed; their documented filesystem behaviors were safely reproduced inside disposable directories. The dataset passes validation: no missing values, no duplicate rows, unique sample IDs, valid feature ranges, and correct 33-feature schema. sleeping_process_count is currently constant at 0; we will handle this in model preprocessing without changing the runtime 33-feature schema.
+>
+> **Current split:** The development split is scenario-aware. Training contains 80 internal-controlled samples. Validation contains 40 samples: 20 internal-controlled and 20 CashCat-inspired. Final development test contains 60 samples: 30 internal-controlled and 30 Ransomsim3-inspired. The same scenario never appears across multiple splits. Metadata (`sample_id`, `scenario_name`, `source`, `dataset_split`) is excluded from ML input.
+>
+> **Layer 3 plan:** Build a reproducible preprocessing + ML pipeline. The model will receive only the canonical 33 features. `most_common_extension` must be encoded inside the saved preprocessing pipeline. Zero-variance features must be handled consistently. Compare at least Random Forest, XGBoost, and Logistic Regression baseline. Evaluate using accuracy, balanced accuracy, precision, recall, specificity, F1, ROC-AUC, false-positive rate, and false-negative rate. Do not optimize accuracy alone. Since false positives are a major project requirement, tune the probability threshold on validation data to minimize FPR while preserving high ransomware recall. The final test set is never used for threshold/model tuning.
+>
+> **Layer 6 integration:** After Layer 3 is validated, connect its probability/risk output into Layer 6C alongside Layer 6A and Layer 6B telemetry. Eventually use a three-state decision: SAFE, SUSPICIOUS, RANSOMWARE. The exact risk fusion weights should be empirically validated rather than arbitrarily chosen.
+>
+> **Backend/frontend:** Replace the existing demo prediction path with the real Layer 3 prediction module. The backend should expose real predictions to the existing React frontend. The frontend can display live ransomware probability/risk/classification separately from aggregate model-performance metrics.
+>
+> **Public dataset strategy:** RADAR is an optional external validation/benchmark dataset, not the primary training dataset. RADAR has 413,556 Sysmon events from seven ransomware families and benign activity, with 48 selected Sysmon/Elasticsearch features plus 19 engineered features. Its 48 fields do not map one-to-one to our 33 features. Some file-event counts, temporal rates, extensions and process-event proxies may be partially derivable; exact file size, file entropy, psutil process-state and CPU/RAM features are not directly available. Therefore we must never fabricate missing features. Public datasets such as RADAR and CSU-Ransomware-Data should be handled later through a separate compatibility/adapter and external-evaluation path. MLRan remains a separate benchmark/reference because its 483 Cuckoo feature representation is incompatible with our 33 runtime features.
+>
+> **Final objective:** Deliver a working real-time detector first, with high ransomware recall, high specificity, low false-positive rate, and high accuracy. After the core application is complete, optionally add public-dataset external validation to demonstrate generalization beyond our controlled dataset. The external dataset scores must be presented as independent benchmark results, not as a second live probability for the current machine.
+
+This is now the **best context checkpoint to carry into Layer 3**. The key principle is: **our 33-feature runtime model is the actual product; external datasets are an optional independent research/validation layer, not something we force into the model just because they are larger.** RADAR's own design makes it particularly valuable for that later validation because it explicitly models continuous streams, class imbalance, and data drift. ([Springer][1])
+
+[1]: https://link.springer.com/article/10.1186/s42400-025-00435-9 "Radar: a realistic dataset for advancing ransomware detection | Cybersecurity | Springer Nature Link"
+[2]: https://researchoutput.csu.edu.au/ws/portalfiles/portal/627029592/609125727_Published_article.pdf?utm_source=chatgpt.com "Radar: a realistic dataset for advancing ransomware detection"
+[3]: https://www.researchgate.net/publication/404853843_Radar_a_realistic_dataset_for_advancing_ransomware_detection?utm_source=chatgpt.com "(PDF) Radar: a realistic dataset for advancing ransomware detection"
+
+
+
+**Our 359-sample, 33-feature dataset is better for the actual deployed detector** because it exactly matches what Layer 2 produces at runtime. RADAR is better as an **external validation/benchmark dataset**, not as a replacement.
+
+And **I would not add RADAR's 48 features directly to our 33 just because they exist**. Most are Sysmon/process/network fields that our current runtime pipeline does not capture, so adding them would create a training/runtime mismatch. A better approach is to identify only a few **high-value, genuinely measurable features** from RADAR—such as richer process/network/file-event telemetry—and deliberately add them to our runtime monitor first, then retrain on an expanded schema.
+
+So the recommendation is:
+
+```text
+NOW:
+33 features → train Layer 3 ✅
+
+LATER:
+RADAR compatibility study
+      ↓
+choose 2–5 valuable features
+      ↓
+implement those features in our runtime
+      ↓
+new schema (e.g. 35–38 features)
+      ↓
+retrain + compare against the original 33-feature model
+```
+
+**Do not change the 33 features yet.** Finish Layer 3 first; otherwise we risk expanding the feature space before knowing whether the current architecture already performs well.
+
+
+ADDITIONAL FEATURES:
+
+Yes — **that can be done**, and for your project it can actually be a very useful feature, but it needs to be framed correctly.
+
+Your current main model is **behavior-based**, so a completely inactive pre-existing folder does not naturally produce the same signals as live ransomware activity. A static folder sitting on disk cannot give meaningful values for things like `files_modified`, `renames_per_second`, `events_per_second`, or process activity unless something is actually happening to those files.
+
+What you *can* do appropriately is add a **Folder Inspection / Baseline Scan** mode that checks pre-existing contents for static ransomware-like indicators such as unusual file extensions, high entropy files, large numbers of recently modified files, suspicious filename patterns, many similarly renamed files, extension changes, presence of ransom-note-like filenames, and other metadata-based signals. That would be separate from your live 33-feature RandomForest behavioral model.
+
+So your project could cleanly support three modes:
+
+```text
+CONTINUOUS MONITORING
+Folder is watched live
+→ Watchdog
+→ 33 behavioral features
+→ RandomForest
+→ Risk + Alert
+
+
+ON-DEMAND BEHAVIOR CHECK
+User chooses folder
+→ Watch folder for 30 seconds
+→ real activity during window
+→ 33 features
+→ RandomForest
+
+
+PRE-EXISTING FOLDER INSPECTION
+User chooses existing folder
+→ scan current files/metadata
+→ entropy / extensions / timestamps / rename patterns /
+   suspicious notes / unusual distribution
+→ static folder assessment
+```
+
+That third one is absolutely appropriate for a final-year project because it shows you understand the difference between **static evidence** and **behavioral detection**, instead of pretending one model can do everything.
+
+I would label the result something like:
+
+```text
+FOLDER FORENSIC INSPECTION
+
+Files scanned             1,284
+High-entropy files         37
+Suspicious extensions      14
+Recent mass modifications  62
+Possible ransom notes      1
+Extension anomalies        HIGH
+
+Assessment:
+REVIEW RECOMMENDED
+```
+
+But I would **not** show:
+
+`RandomForest ransomware probability: 94%`
+
+unless the behavioral model actually observed live activity.
+
+This can also help your final demo: you could first scan a pre-existing folder and show static warning signs, then separately run the live behavioral simulation and show Watchdog → 33 features → RandomForest → alert. That makes the project feel much more complete.
+
+So yes — **good addition**, but build it as a separate static/pre-existing folder inspection feature, not as a replacement for the current behavioral pipeline.
+
+
+DO THIS ALSO ADD REAL TIME NOTIFICATIONS TO THE USER (ALERTS, POP-UPS)
+THE AIM IS TO MAKE IT A PRODUCT AND SELL IT AS SUBSCRITION BASED AND ALSO THE EXTRA FEATURES LIKE HONEYPOT AND VSSADMIN INCLUDE THEM IN PRO SUBSCRITION LIKE THAT
+
+For YOUR future RansomGuard product
+
+This is where I'd make substantial changes. Keep this list somewhere as your RansomGuard V2 roadmap:
+
+Build a much larger and more diverse dataset. Your biggest limitation right now is dataset diversity. Train across multiple machines/VMs, RAM sizes, CPU loads, background process counts and Windows configurations instead of one narrow environment.
+Use multiple independent ransomware-behavior sources. Keep CashCat/Ransomsim-inspired data, but add many different safe behavioral simulations and, eventually, properly sandboxed/authorized ransomware behavioral traces. Don't let one simulator define what “ransomware” looks like.
+Remove host-environment bias. This is probably the highest-priority ML improvement. The audit found RAM/process telemetry can dominate the prediction: replacing only those values with ransomware-training medians changed the test from 52.6% → 96%. Normalize these relative to each machine's baseline rather than relying heavily on absolute values.
+Add per-host behavioral baselining. Learn what normal CPU, RAM, processes, filesystem rates, etc. look like on that specific computer. Detect deviations from baseline rather than treating every machine identically.
+Improve entropy features. Add entropy_before, entropy_after, entropy_delta, percentage of files experiencing large entropy increases, header changes, and entropy change rate. Right now entropy contributes relatively little despite being an important encryption signal.
+Redesign extension features. Instead of only most_common_extension, consider extension_change_count, unknown_extension_ratio, original→new extension pairs, number of newly introduced extensions, and suspicious extension bursts. Your current OHE vocabulary is too restrictive.
+Fix zero-denominator ratio semantics. modified/created, renamed/created, etc. collapsing to 0 when no files are created can incorrectly make extreme activity look less suspicious. The audit specifically identified this.
+Improve file-size features. Don't allow simulator-specific uniform sizes such as 4096 bytes to become an unintended classifier signal. Add distributions, deltas and relative size changes instead of relying heavily on absolute maximum size.
+Revisit unique_files_affected. Currently a rename can count the source and destination paths separately, so 100 physical files can become 200 unique paths. For V2, consider tracking file identity separately from pathname identity.
+Use multiple behavioral windows. Don't rely only on 30 seconds. Consider simultaneous 5s/15s/30s/60s windows. Fast ransomware should trigger quickly while slower ransomware can accumulate evidence.
+Add temporal/sequential features. Instead of only aggregate counts, model patterns such as OPEN → READ → WRITE → RENAME, burst acceleration, extension propagation and repeated operations across directories.
+Improve process attribution. Determine which process caused filesystem modifications. Combine PID, executable path, parent PID, process tree, command line, signer information and file activity. This could make the product substantially stronger.
+Add process-to-file correlation. Instead of merely saying “100 files changed,” say “process X modified 100 files across 12 directories in 8 seconds.”
+Strengthen honeypots/canary files. Modifying protected decoy documents can provide a high-confidence signal that complements ML.
+Add shadow-copy/recovery tampering detection. VSS deletion, backup disabling and recovery-command activity can be powerful ransomware indicators.
+Consider an ensemble architecture. Instead of making Random Forest the sole ML authority, eventually compare RF with XGBoost/LightGBM and possibly sequence/anomaly models, then combine evidence.
+Probability calibration. Your current 52.6% is essentially the ensemble tree-vote probability, not a calibrated real-world ransomware probability. Test Platt scaling/isotonic calibration on an independent calibration set.
+Explainability. For every alert, show why: “97 files rewritten,” “median entropy increased 3.1→7.8,” “new extension appeared,” “single process touched 146 files,” etc. That's much more product-worthy than just Ransomware probability: 82%.
+Response/containment engine. Eventually support configurable actions such as alert-only, suspend offending process, isolate process/network, protect selected directories, preserve evidence, and administrator approval. This needs careful safety engineering before production use.
+Model/version lifecycle. Keep immutable versions such as RansomGuard RF 1.0.0, 1.1.0, 2.0.0, each with dataset version, feature schema, preprocessing version, threshold, evaluation results and SHA-256 hashes.
+Concept-drift monitoring. Detect when live telemetry starts moving outside the training distribution and flag OOD / LOW MODEL CONFIDENCE rather than blindly trusting the classifier.
+False-positive testing. Test workloads like compiling software, extracting archives, npm installs, Windows updates, copying thousands of files, video editing, backups, IDE builds, database operations and bulk renames. A security product that catches ransomware but constantly alerts on normal work won't be usable.
+Cross-machine evaluation. Train on machine A and test on B/C/D. This would directly attack the host-dependency problem discovered today.
+Proper security-product architecture. Eventually separate the privileged monitoring agent from the dashboard/backend, authenticate communications, sign updates/models, secure logs, add tamper resistance and use least privilege.
+Much larger independent final test set. Never tune V2 against its final benchmark. Development → validation → calibration → completely untouched external test data.
+
+The audit itself already captured the beginning of this roadmap—host-independent normalization, better entropy signals, dynamic extension handling, probability calibration and ratio redesign.
+

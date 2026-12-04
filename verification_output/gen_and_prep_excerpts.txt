@@ -1,0 +1,297 @@
+=== generate_layer2_dataset.py top ===
+"""
+Layer 2 Source-Aware Behavioral Dataset Generator
+===================================================
+
+Generates a labeled 33-feature behavioral dataset using the real
+Layer 2 runtime pipeline:
+
+    Controlled Workload
+            |
+            v
+       Watchdog Observer
+            |
+            v
+      BehavioralWindow
+            |
+            v
+       FeatureExtractor
+            |
+            v
+        33 Features
+            |
+            v
+       Dataset CSV
+
+RAW CSV STRUCTURE
+-----------------
+
+    sample_id
+    label
+    scenario_name
+    source
+    + 33 Layer-2 runtime features
+
+Total columns:
+
+    4 metadata/target columns
+    +
+    33 runtime features
+    =
+    37 columns
+
+
+IMPORTANT
+---------
+
+This script DOES NOT execute real ransomware.
+
+Positive-class workloads are controlled simulations operating only
+inside disposable temporary directories.
+
+CashCat-inspired workloads reproduce only the documented rename-style
+filesystem behavior.
+
+Ransomsim3-inspired workloads reproduce only selected safe observable
+filesystem behaviors such as:
+
+    - file transformation
+    - file replacement/deletion patterns
+    - ransom-note-like file creation
+
+This script DOES NOT execute:
+
+    - CashCat executables
+    - Ransomsim3 executables
+    - shadow-copy deletion
+    - process killing
+    - real-user-file encryption
+    - malware
+
+
+DATASET TARGET
+--------------
+
+Internal controlled:
+    13 scenarios × 15 samples = 195
+
+CashCat-inspired:
+    2 scenarios × 40 samples = 80
+
+Ransomsim3-inspired:
+    3 scenarios × 28 samples = 84
+
+Total:
+    359 samples
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import os
+import random
+import shutil
+import tempfile
+import time
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from watchdog.events import FileSystemEventHandler
+from watchdog.observers import Observer
+
+from ml_model.feature_extraction.feature_schema import (
+    FEATURE_COUNT,
+    FEATURE_NAMES,
+    validate_feature_vector,
+)
+
+from ml_model.monitoring.behavioral_window import (
+    BehavioralWindow,
+)
+
+
+# =================================================================
+# CONFIGURATION
+# =================================================================
+
+DEFAULT_OUTPUT = (
+    Path(__file__).resolve().parent
+    / "processed"
+    / "X_train_33.csv"
+)
+
+DEFAULT_WINDOW_SECONDS = 30.0
+
+DEFAULT_SEED = 20260815
+
+
+# ================================================================
+# SOURCE-SPECIFIC SAMPLE COUNTS
+# ================================================================
+
+DEFAULT_SOURCE_SAMPLE_COUNTS: Dict[str, int] = {
+    "internal_controlled": 15,
+    "cashcat_inspired": 40,
+    "ransomsim3_inspired": 28,
+}
+
+
+# =================================================================
+# TYPES
+# =================================================================
+
+WorkloadFunction = Callable[
+    [Path, random.Random],
+    None,
+]
+
+ScenarioDefinition = Tuple[
+    WorkloadFunction,
+    str,
+]
+
+
+# =====
+
+=== prepare_layer2_dataset.py top ===
+"""
+Layer 2 -> Layer 3 Dataset Preparation
+=======================================
+
+Prepares the 359-row source-aware Layer 2 dataset.
+
+RAW DATASET
+-----------
+
+    sample_id
+    label
+    scenario_name
+    source
+    + 33 Layer-2 runtime features
+
+Total raw columns = 37
+
+
+IMPORTANT
+---------
+
+This split is scenario-aware.
+
+The same scenario MUST NOT appear in train,
+validation and test simultaneously.
+
+The purpose of this particular split is to ensure
+that ransomware-relevant rename behavior is present
+during training.
+
+CashCat-inspired:
+    cashcat_rename_light  -> TRAIN
+    cashcat_rename_heavy  -> VALIDATION
+
+Ransomsim3-inspired:
+    all Ransomsim3 scenarios -> TEST
+
+This is still a development/generalization benchmark,
+not a real-world final benchmark.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from ml_model.feature_extraction.feature_schema import (
+    FEATURE_NAMES,
+)
+
+
+# ================================================================
+# PATHS
+# ================================================================
+
+PROJECT_ROOT = (
+    Path(__file__).resolve().parent.parent
+)
+
+INPUT_PATH = (
+    PROJECT_ROOT
+    / "ml_model"
+    / "processed"
+    / "X_train_33.csv"
+)
+
+OUTPUT_DIR = (
+    PROJECT_ROOT
+    / "ml_model"
+    / "processed"
+    / "layer2_prepared"
+)
+
+
+# ================================================================
+# SCHEMA
+# ================================================================
+
+METADATA_COLUMNS = [
+    "sample_id",
+    "label",
+    "scenario_name",
+    "source",
+]
+
+EXPECTED_COLUMNS = (
+    METADATA_COLUMNS
+    + list(FEATURE_NAMES)
+)
+
+
+# ================================================================
+# CORRECTED SCENARIO SPLIT
+# ================================================================
+
+TRAIN_SCENARIOS = {
+
+    # ------------------------------------------------------------
+    # Benign internal-controlled
+    # ------------------------------------------------------------
+
+    "normal_document_editing",
+    "software_development",
+    "file_extraction",
+    "routine_cleanup",
+    "archive_creation",
+
+    # ------------------------------------------------------------
+    # Internal ransomware-like
+    # ------------------------------------------------------------
+
+    "mass_entropy_transformation",
+    "destructive_wipe",
+    "burst_creation",
+
+    # ------------------------------------------------------------
+    # CashCat-inspired
+    #
+    # The light rename scenario is deliberately included
+    # in training so rename behavior is learnable.
+    # ------------------------------------------------------------
+
+    "cashcat_rename_light",
+}
+
+
+VALIDATION_SCENARIOS = {
+
+    # ------------------------------------------------------------
+    # Internal unseen scenarios
+    # ------------------------------------------------------------
+
+    "bulk_file_copy",
+    "mixed_modification_burst",
+
+    # ------------------------------------------------------------
+    #
+

@@ -1,0 +1,377 @@
+{
+  "total_method_endpoints": 41,
+  "total_non_demo_method_endpoints": 36,
+  "total_demo_method_endpoints": 5,
+  "total_route_decorators": 38,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "raw_path": "/api/health",
+      "blueprint": "app",
+      "file": "backend/app.py",
+      "line": 29,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/predict",
+      "raw_path": "/api/predict",
+      "blueprint": "app",
+      "file": "backend/app.py",
+      "line": 34,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "raw_path": "/api/settings",
+      "blueprint": "app",
+      "file": "backend/app.py",
+      "line": 45,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings",
+      "raw_path": "/api/settings",
+      "blueprint": "app",
+      "file": "backend/app.py",
+      "line": 45,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/directory",
+      "raw_path": "/api/directory",
+      "blueprint": "app",
+      "file": "backend/app.py",
+      "line": 58,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/browse-directory",
+      "raw_path": "/api/browse-directory",
+      "blueprint": "app",
+      "file": "backend/app.py",
+      "line": 79,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/browse-directory",
+      "raw_path": "/api/browse-directory",
+      "blueprint": "app",
+      "file": "backend/app.py",
+      "line": 79,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/notifications/test",
+      "raw_path": "/api/notifications/test",
+      "blueprint": "app",
+      "file": "backend/app.py",
+      "line": 99,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/test",
+      "raw_path": "/api/notifications/test",
+      "blueprint": "app",
+      "file": "backend/app.py",
+      "line": 99,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "raw_path": "/register",
+      "blueprint": "auth_bp",
+      "file": "backend/routes/auth_routes.py",
+      "line": 52,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "raw_path": "/login",
+      "blueprint": "auth_bp",
+      "file": "backend/routes/auth_routes.py",
+      "line": 126,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "raw_path": "/me",
+      "blueprint": "auth_bp",
+      "file": "backend/routes/auth_routes.py",
+      "line": 184,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "raw_path": "/logout",
+      "blueprint": "auth_bp",
+      "file": "backend/routes/auth_routes.py",
+      "line": 234,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/run",
+      "raw_path": "/run",
+      "blueprint": "demo_bp",
+      "file": "backend/routes/demo_routes.py",
+      "line": 190,
+      "is_demo": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/start",
+      "raw_path": "/start",
+      "blueprint": "demo_bp",
+      "file": "backend/routes/demo_routes.py",
+      "line": 191,
+      "is_demo": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/stop",
+      "raw_path": "/stop",
+      "blueprint": "demo_bp",
+      "file": "backend/routes/demo_routes.py",
+      "line": 215,
+      "is_demo": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/reset",
+      "raw_path": "/reset",
+      "blueprint": "demo_bp",
+      "file": "backend/routes/demo_routes.py",
+      "line": 216,
+      "is_demo": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/status",
+      "raw_path": "/status",
+      "blueprint": "demo_bp",
+      "file": "backend/routes/demo_routes.py",
+      "line": 232,
+      "is_demo": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/detection/folder/start",
+      "raw_path": "/folder/start",
+      "blueprint": "detection_bp",
+      "file": "backend/routes/detection_routes.py",
+      "line": 24,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/detection/folder/<session_id>",
+      "raw_path": "/folder/<session_id>",
+      "blueprint": "detection_bp",
+      "file": "backend/routes/detection_routes.py",
+      "line": 54,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/detection/file",
+      "raw_path": "/file",
+      "blueprint": "detection_bp",
+      "file": "backend/routes/detection_routes.py",
+      "line": 69,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitoring/state",
+      "raw_path": "/state",
+      "blueprint": "monitor_bp",
+      "file": "backend/routes/monitor_routes.py",
+      "line": 11,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitoring/status",
+      "raw_path": "/status",
+      "blueprint": "monitor_bp",
+      "file": "backend/routes/monitor_routes.py",
+      "line": 12,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitoring/events",
+      "raw_path": "/events",
+      "blueprint": "monitor_bp",
+      "file": "backend/routes/monitor_routes.py",
+      "line": 17,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitoring/metrics",
+      "raw_path": "/metrics",
+      "blueprint": "monitor_bp",
+      "file": "backend/routes/monitor_routes.py",
+      "line": 27,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitoring/locations",
+      "raw_path": "/locations",
+      "blueprint": "monitor_bp",
+      "file": "backend/routes/monitor_routes.py",
+      "line": 32,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/monitoring/start",
+      "raw_path": "/start",
+      "blueprint": "monitor_bp",
+      "file": "backend/routes/monitor_routes.py",
+      "line": 37,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/monitoring/stop",
+      "raw_path": "/stop",
+      "blueprint": "monitor_bp",
+      "file": "backend/routes/monitor_routes.py",
+      "line": 49,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitoring/settings",
+      "raw_path": "/settings",
+      "blueprint": "monitor_bp",
+      "file": "backend/routes/monitor_routes.py",
+      "line": 59,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/monitoring/settings",
+      "raw_path": "/settings",
+      "blueprint": "monitor_bp",
+      "file": "backend/routes/monitor_routes.py",
+      "line": 64,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/monitoring/directory",
+      "raw_path": "/directory",
+      "blueprint": "monitor_bp",
+      "file": "backend/routes/monitor_routes.py",
+      "line": 70,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/predictions/latest",
+      "raw_path": "/latest",
+      "blueprint": "prediction_bp",
+      "file": "backend/routes/prediction_routes.py",
+      "line": 34,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/predictions/model",
+      "raw_path": "/model",
+      "blueprint": "prediction_bp",
+      "file": "backend/routes/prediction_routes.py",
+      "line": 39,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/predictions/model/metadata",
+      "raw_path": "/model/metadata",
+      "blueprint": "prediction_bp",
+      "file": "backend/routes/prediction_routes.py",
+      "line": 44,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/predictions/metadata",
+      "raw_path": "/metadata",
+      "blueprint": "prediction_bp",
+      "file": "backend/routes/prediction_routes.py",
+      "line": 45,
+      "is_demo": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/predictions/predict",
+      "raw_path": "/predict",
+      "blueprint": "prediction_bp",
+      "file": "backend/routes/prediction_routes.py",
+      "line": 54,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/predictions/history",
+      "raw_path": "/history",
+      "blueprint": "prediction_bp",
+      "file": "backend/routes/prediction_routes.py",
+      "line": 60,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/predictions/<pred_id>",
+      "raw_path": "/<pred_id>",
+      "blueprint": "prediction_bp",
+      "file": "backend/routes/prediction_routes.py",
+      "line": 123,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/<report_id>",
+      "raw_path": "/<report_id>",
+      "blueprint": "report_bp",
+      "file": "backend/routes/report_routes.py",
+      "line": 75,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/<report_id>/pdf",
+      "raw_path": "/<report_id>/pdf",
+      "blueprint": "report_bp",
+      "file": "backend/routes/report_routes.py",
+      "line": 157,
+      "is_demo": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/export/<report_id>",
+      "raw_path": "/export/<report_id>",
+      "blueprint": "report_bp",
+      "file": "backend/routes/report_routes.py",
+      "line": 158,
+      "is_demo": false
+    }
+  ]
+}

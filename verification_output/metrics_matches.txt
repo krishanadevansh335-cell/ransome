@@ -1,0 +1,618 @@
+[0.69] setup_report.txt:13  Threshold: 0.69
+[0.69] backend\demo_data.py:15  "threshold": 0.69
+[98.45] backend\monitor.py:614  "model_accuracy": 98.45,
+[0.69] backend\report_generator.py:249  "threshold": pred_section.get("threshold", 0.69),
+[0.69] backend\report_generator.py:388  Paragraph(f"{norm.get('model_version')} (Threshold: {norm.get('threshold', 0.69)})", table_val_style),
+[0.69] backend\socket_events.py:85  "threshold": prediction_data.get("threshold", 0.69),
+[98.45] backend\socket_events.py:86  "model_accuracy": prediction_data.get("model_accuracy", 98.45),
+[97.14] docs\GITHUB_UPLOAD_AUDIT.md:29  - `MLEngine`: Detailed Layer 3 Random Forest metrics (Accuracy: 97.14%, Recall: 96.97%, Specificity: 97.30%, Precision: 96.97%, F1: 96.97%), confusion
+[96.97] docs\GITHUB_UPLOAD_AUDIT.md:29  - `MLEngine`: Detailed Layer 3 Random Forest metrics (Accuracy: 97.14%, Recall: 96.97%, Specificity: 97.30%, Precision: 96.97%, F1: 96.97%), confusion
+[97.30] docs\GITHUB_UPLOAD_AUDIT.md:29  - `MLEngine`: Detailed Layer 3 Random Forest metrics (Accuracy: 97.14%, Recall: 96.97%, Specificity: 97.30%, Precision: 96.97%, F1: 96.97%), confusion
+[0.69] docs\GITHUB_UPLOAD_AUDIT.md:60  - **Decision Threshold:** Locked at `0.69` for optimal balance between high recall and minimal false positives.
+[0.69] docs\GITHUB_UPLOAD_AUDIT.md:69  | **ML Inference** | Locked 33-feature Layer 3 Random Forest inference engine | Implemented and Verified | Verified via `test_prediction.py` and `test
+[0.69] ml_model\evaluate_layer3_final.py:14  0.69
+[0.69] ml_model\evaluate_layer3_final.py:55  LOCKED_THRESHOLD = 0.69
+[0.69] ml_model\lock_layer3_model.py:8  Threshold   : 0.69
+[0.69] ml_model\lock_layer3_model.py:71  LOCKED_THRESHOLD = 0.69
+[0.69] ml_model\predict.py:21  0.69
+[0.69] ml_model\predict.py:92  DEFAULT_THRESHOLD = 0.69
+[0.69] ml_model\risk_engine.py:725  if ml["probability"] >= 0.69:
+[0.69] ml_model\risk_engine.py:767  # final decision even if ML probability is slightly below 0.69.
+[0.69] ml_model\risk_engine.py:797  if ml["probability"] >= 0.69:
+[98.45] project_report_screenshots\SCREENSHOT_MANIFEST.txt:4  Required information visible: System status (PROTECTED), risk level (LOW 10/100), ML performance metrics (98.45% accuracy, 12.4% probability), behavio
+[0.69] project_report_screenshots\SCREENSHOT_MANIFEST.txt:22  Required information visible: Incident RG-135, ML Classification (SAFE), ML probability (28.2%), confidence (71.8%), Risk (LOW 16.4/100), Decision (NO
+[98.45] project_report_screenshots\SCREENSHOT_MANIFEST.txt:28  Required information visible: Primary classifier (RandomForestClassifier v1.0.0 LOCKED), 33 runtime features, locked operational threshold (0.69), liv
+[97.98] project_report_screenshots\SCREENSHOT_MANIFEST.txt:28  Required information visible: Primary classifier (RandomForestClassifier v1.0.0 LOCKED), 33 runtime features, locked operational threshold (0.69), liv
+[0.69] project_report_screenshots\SCREENSHOT_MANIFEST.txt:28  Required information visible: Primary classifier (RandomForestClassifier v1.0.0 LOCKED), 33 runtime features, locked operational threshold (0.69), liv
+[0.69] project_report_screenshots\SCREENSHOT_MANIFEST.txt:40  Required information visible: Target Directories section showing monitored directory path (RG_CASHCAT_TEST), Watchdog ACTIVE status, detection sensiti
+[0.69] project_report_screenshots\SCREENSHOT_MANIFEST.txt:59  Notes: Produced naturally by running the rapid rename sequence (test1.txt-test5.txt -> .locked) in RG_CASHCAT_TEST. The locked RandomForest model at t
+[1250] ransomware_notes\ransomware1 - Windows PowerShell.txt:171  sample_id,sample_type,family_label,type_label,5,8,18,32,33,34,35,37,41,43,46,47,49,50,59,60,63,64,65,66,69,71,75,87,90,92,94,98,108,109,111,113,114,11
+[1250] ransomware_notes\ransomware1 - Windows PowerShell.txt:588  "6412506": "SYSTEM:DLL_LOADED:c:\\windows\\system32\\xmllite.dll",
+[1250] ransomware_notes\ransomware1 - Windows PowerShell.txt:1221  6412506    0.011535
+[1250] ransomware_notes\ransomware1 - Windows PowerShell.txt:1413  18 6412506    0.011535
+[1250] ransomware_notes\ransomware1 - Windows PowerShell.txt:1576  18.    6412506 | 0.011535 | Other                     | SYSTEM:DLL_LOADED:c:\windows\system32\xmllite.dll
+[0.69] ransomware_notes\ransomware1 - Windows PowerShell.txt:1597  Other                                333          0.691619            0.002077            0.044886
+[1250] ransomware_notes\ransomware3 - Windows PowerShell.txt:366  mean       13.812500            0.460417                  0.250000
+[97.14] ransomware_notes\ransomware3 - Windows PowerShell.txt:615  0.44     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+[97.14] ransomware_notes\ransomware3 - Windows PowerShell.txt:616  0.45     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+[97.14] ransomware_notes\ransomware3 - Windows PowerShell.txt:617  0.46     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+[97.14] ransomware_notes\ransomware3 - Windows PowerShell.txt:618  0.47     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+[97.14] ransomware_notes\ransomware3 - Windows PowerShell.txt:619  0.48     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+[97.14] ransomware_notes\ransomware3 - Windows PowerShell.txt:620  0.49     97.14     96.49   100.00       86.67   13.33   98.21  13   2   0  55
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:640  0.69    100.00    100.00   100.00      100.00    0.00  100.00  15   0   0  55
+[97.14] ransomware_notes\ransomware3 - Windows PowerShell.txt:642  0.71     97.14    100.00    96.36      100.00    0.00   98.15  15   0   2  53
+[80.43] ransomware_notes\ransomware3 - Windows PowerShell.txt:665  0.94     74.29    100.00    67.27      100.00    0.00   80.43  15   0  18  37
+[80.43] ransomware_notes\ransomware3 - Windows PowerShell.txt:666  0.95     74.29    100.00    67.27      100.00    0.00   80.43  15   0  18  37
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:673  Selected threshold      : 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:732  Best threshold       : 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:767  RandomForestClassifier     0.6900    1.0000             1.0000     1.0000  1.0000 1.0000       1.0000               0.0000               0.0000       
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:777  Threshold : 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:800  LOCKED THRESHOLD : 0.69
+[98.45] ransomware_notes\ransomware3 - Windows PowerShell.txt:819  Accuracy            : 98.45%
+[97.98] ransomware_notes\ransomware3 - Windows PowerShell.txt:822  Recall              : 97.98%
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:844  Threshold : 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:858  ✓ Final threshold confirmed: 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:873  Threshold: 0.69
+[98.45] ransomware_notes\ransomware3 - Windows PowerShell.txt:876  Accuracy           : 98.45%
+[97.98] ransomware_notes\ransomware3 - Windows PowerShell.txt:878  Recall             : 97.98%
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:897  Threshold   : 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:917  "threshold": 0.69,
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:943  threshold                     : 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:959  "threshold": 0.69,
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:989  Threshold   : 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:1031  Threshold   : 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:1064  Threshold   : 0.69
+[98.45] ransomware_notes\ransomware3 - Windows PowerShell.txt:1087  Prediction agreement   : 98.45%
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:1173  ✓ Locked threshold: 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:1186  "threshold": 0.69,
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:1372  "threshold": 0.69,
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:1382  ✓ Locked threshold: 0.69
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:1752  "threshold": 0.69,
+[0.69] ransomware_notes\ransomware3 - Windows PowerShell.txt:1761  ✓ Threshold 0.69 confirmed.
+[0.69] scripts\run_all.ps1:199  Write-Host " ML Model:      RandomForestClassifier v1.0.0 (33 features, threshold 0.69)" -ForegroundColor White
+[0.69] scripts\setup_client.ps1:216  assert abs(threshold - 0.69) < 0.001, f'Unexpected threshold: {threshold}'
+[0.69] scripts\setup_client.ps1:464  Threshold: 0.69
+[0.69] scripts\verify_installation.ps1:86  assert abs(threshold - 0.69) < 0.001
+[0.69] scripts\verify_installation.ps1:92  Write-StatusPass "ML Model & Preprocessing Pipeline: RandomForestClassifier 1.0.0 (33 features, threshold 0.69)"
+[0.69] tests\test_reporting_and_pdf_consistency.py:26  "threshold": 0.69,
+[0.69] tests\test_reporting_and_pdf_consistency.py:35  "threshold": 0.69,
+[3.18] tests\test_reporting_and_pdf_consistency.py:70  "maximum_entropy": 3.18
+[0.69] tests\test_reporting_and_pdf_consistency.py:158  "prediction": {"ransomware_probability": 0.01, "threshold": 0.69},
+[0.69] tests\test_reporting_and_pdf_consistency.py:177  "prediction": {"ransomware_probability": 0.992, "threshold": 0.69},
+[0.69] backend\routes\prediction_routes.py:188  "threshold": pred_section.get("threshold", 0.69),
+[98.45] backend\routes\prediction_routes.py:190  "model_accuracy": 98.45,
+[98.45] frontend\dist\assets\index-BsS_99fP.js:292  `+f):r.stack=f}catch{}}throw r}}_request(n,s){typeof n=="string"?(s=s||{},s.url=n):s=n||{},s=Cs(this.defaults,s);const{transitional:r,paramsSerializer
+[97.98] frontend\dist\assets\index-BsS_99fP.js:292  `+f):r.stack=f}catch{}}throw r}}_request(n,s){typeof n=="string"?(s=s||{},s.url=n):s=n||{},s=Cs(this.defaults,s);const{transitional:r,paramsSerializer
+[0.69] frontend\dist\assets\index-BsS_99fP.js:292  `+f):r.stack=f}catch{}}throw r}}_request(n,s){typeof n=="string"?(s=s||{},s.url=n):s=n||{},s=Cs(this.defaults,s);const{transitional:r,paramsSerializer
+[98.45] frontend\src\pages\Dashboard.tsx:225  : "98.45%"}
+[0.69] frontend\src\pages\Dashboard.tsx:252  const thresholdPct = (modelMetadata?.deployed_model?.threshold ?? 0.69) * 100;
+[0.69] frontend\src\pages\Detection.tsx:162  <strong>{d?.threshold != null ? Number(d.threshold).toFixed(2) : "0.69"}</strong>
+[0.69] frontend\src\pages\Detection.tsx:280  <strong>{d?.threshold ?? 0.69}</strong>
+[0.69] frontend\src\pages\MLEngine.tsx:36  const modelThreshold = deployedMeta?.threshold ?? info.threshold ?? 0.69;
+[98.45] frontend\src\pages\MLEngine.tsx:138  : `${Number(info.model_accuracy ?? 98.45).toFixed(2)}%`}
+[97.98] frontend\src\pages\MLEngine.tsx:154  : `${Number(info.model_recall ?? 97.98).toFixed(2)}%`}
+[98.45] frontend\src\pages\MLEngine.tsx:314  <strong>Superior Generalization (98.45% Final Accuracy):</strong> Achieved 97.98% recall and 98.98% F1 score on untouched test samples, significantly 
+[97.98] frontend\src\pages\MLEngine.tsx:314  <strong>Superior Generalization (98.45% Final Accuracy):</strong> Achieved 97.98% recall and 98.98% F1 score on untouched test samples, significantly 
+[0.69] frontend\src\pages\MLEngine.tsx:320  <strong>Stable Probability Calibration:</strong> Produces well-distributed decision probabilities allowing robust operation at the locked 0.69 confide
+[98.45] frontend\src\pages\MLEngine.tsx:347  <span>{info.accuracy ?? 98.45}%</span>
+[0.69] frontend\src\pages\MLEngine.tsx:351  <span>{info.threshold ?? 0.69}</span>
+[97.98] frontend\src\pages\MLEngine.tsx:355  <span>{info.recall ?? 97.98}%</span>
+[0.69] frontend\src\pages\Settings.tsx:187  <option value="BALANCED">BALANCED — Standard locked operational threshold (0.69)</option>
+[0.69] frontend\src\services\predictionApi.ts:390  threshold: 0.69,
+[98.45] frontend\src\services\predictionApi.ts:392  model_accuracy: 98.45,
+[0.69] frontend\src\services\predictionApi.ts:434  data.evidence.prediction?.threshold ?? 0.69;
+[0.69] frontend\src\services\predictionApi.ts:518  data.evidence.prediction?.threshold ?? 0.69;
+[0.69] frontend\src\services\predictionApi.ts:569  Number(data.threshold ?? 0.69),
+[98.45] frontend\src\services\predictionApi.ts:575  Number(data.model_accuracy ?? 98.45),
+[0.69] ml_model\analysis\feature_behavior_summary.txt:18  Other                                333          0.691619            0.002077            0.044886
+[1250] ml_model\analysis\feature_behavior_summary.txt:52  18. 6412506 | Importance: 0.011535 | Category: Other | Meaning: SYSTEM:DLL_LOADED:c:\windows\system32\xmllite.dll
+[1250] ml_model\analysis\feature_mapping.csv:19  18,6412506,0.011534934901672,SYSTEM:DLL_LOADED:c:\windows\system32\xmllite.dll,,Other
+[1250] ml_model\analysis\top_features_analysis.csv:19  18,6412506,0.011534934901672,SYSTEM:DLL_LOADED:c:\windows\system32\xmllite.dll,,Other
+[1250] ml_model\evaluation\feature_importance.csv:19  18,6412506,0.011534934901672098
+[0.69] ml_model\evaluation\precision_recall_curve.csv:161  0.9969230769230769,0.6967741935483871
+[0.69] ml_model\evaluation\precision_recall_curve.csv:162  0.9968944099378882,0.6903225806451613
+[0.69] ml_model\evaluation\roc_curve.csv:21  0.00196078431372549,0.6903225806451613,0.96
+[0.69] ml_model\evaluation\roc_curve.csv:22  0.00196078431372549,0.6967741935483871,0.958
+[1250] ml_model\models\feature_importance.csv:19  6412506,0.011534934901672098
+[0.69] ml_model\models\layer3_metadata.json:12  "threshold": 0.69,
+[1250] ml_model\processed\feature_names.txt:411  6412506
+[1250] ml_model\processed\X_test.csv:1  5,8,18,32,33,34,35,37,41,43,46,47,49,50,59,60,63,64,65,66,69,71,75,87,90,92,94,98,108,109,111,113,114,116,118,119,120,122,124,130,131,133,134,135,136,
+[1250] ml_model\processed\X_train.csv:1  5,8,18,32,33,34,35,37,41,43,46,47,49,50,59,60,63,64,65,66,69,71,75,87,90,92,94,98,108,109,111,113,114,116,118,119,120,122,124,130,131,133,134,135,136,
+[1250] ml_model\processed\X_train_33.csv:40  B00039,0,software_development,internal_controlled,65,65,0,0,4.333333333333333,2.1666666666666665,2.1666666666666665,0.0,0.0,65,2,1.0,0.0,0.0,0.0,38689
+[1250] ml_model\processed\X_train_33.csv:185  R00064,1,mixed_modification_burst,internal_controlled,92,158,39,23,10.4,3.066666666666667,5.266666666666667,1.3,0.7666666666666667,115,2,1.71739130434
+[1250] ml_model\processed\X_train_33.csv:353  R00232,1,ransomsim_ransom_note_burst,ransomsim3_inspired,79,235,0,0,10.466666666666667,2.6333333333333333,7.833333333333333,0.0,0.0,79,1,2.97468354430
+[0.69] ml_model\tests\test_6c_live.py:753  == 0.69,
+[0.69] ml_model\tests\test_6c_live.py:754  "Threshold is not locked at 0.69.",
+[0.69] ml_model\tests\test_6c_live.py:758  "✓ Threshold 0.69 confirmed."
+[0.69] ml_model\__pycache__\predict.cpython-312.pyc:28  0.69
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:372  370,41ed7ffa025789b98946e6329561c6530bc4395ae2a049fe56b1e72a47912274,3cec05bca1d413812504bb41cbbdf673,stihat
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:567  565,51c5121923f5ccd9de05852d4f27aba1324993194e7d101a25b64f4984bd2cfc,33ba99ef125014e85b7091b103fdf7eb,vobfus
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:687  685,50c0170db1580c71250fd11062c16f28eb7ac38fec2b128ce404cabc76ccd5ec,880989b3457af9e9252be688833477e7,berbew
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:1252  1250,336ce195bf4b919e421538b1caef1182108221369e4ea418e001c296cba52232,147d0990103c7189c379c0c4a8724a2a,berbew
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:2733  2731,e5c358919639b246ae5a6b65cfe14a57ca6bf89833ce12505aaa9058d30887a9,1fb6a664b2775fc6f4c02696164f43e8,pajetbin
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:2846  2844,0a0b6c1073ab6b8759d40a364b8552dd565c20a74f1250005edc6a91e476bc4f,1a68c94f6b2d747e70c9a8624a5cb482,berbew
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:3131  3129,4938fe7057a534e3e7d8b052bd4b47b0326a77bc12505440106491d5b2e65069,ce70909d20413ebb4a648a42622fe380,SINGLETON:ce70909d20413ebb4a648a42622fe380
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:3228  3226,e71ae2ced6699341aea6cb310dc7f07060e5253a7cdc53b261499a6c80adeedc,98820c23449388d2cb257978125068c0,virlock
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:3670  3668,73b4607dc5b8f0afd3a3aeecdc94862345398e791655980f276484d51250f95d,c47c26fc2c4e12a66782539d6d83e2ba,berbew
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:4086  4084,5486713ed1da1cde8b42023cf8761250d095050a69c17a1651e2562008fecca5,089ab68c91a074ea8a1e90eca710996e,lmir
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:4099  4097,76ca55a12509c01820bac3e854ad0af8c6d89408bb54c46dffd3fac59e287f7a,acbd0eaf2be36be6e62e932fa9d49185,dinwod
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:5689  5687,7fca95666f0215e04c55fbd8215596eefa01f66faf6a52af4961fa479c61ab9e,9d95d60f12505cb966f0b37e24004b4d,virlock
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:5744  5742,ca1171361667ebd68c0cffe12502060d91f16412eff5dec958ef867bc671c9f7,9b1d9f7e922e0165e599a0313eb1ef6d,berbew
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:5965  5963,629f2125007d17b84ec9024f06f9cdb31579e96296442a475f96c8c341fe7a31,036ce1e7508ecd71058ddc50875fc3c1,berbew
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_marauder.csv:7117  7115,72eee76cd5958c07d2646298fc5acd94cea3125090cdd265c7dd856f2d033a80,c402c6760d959624dba754d2f943b744,berbew
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:767  "Converted 50c0170db1580c71250fd11062c16f28eb7ac38fec2b128ce404cabc76ccd5ec.json\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:2813  "Converted e5c358919639b246ae5a6b65cfe14a57ca6bf89833ce12505aaa9058d30887a9.json\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:2926  "Converted 0a0b6c1073ab6b8759d40a364b8552dd565c20a74f1250005edc6a91e476bc4f.json\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:3211  "Converted 4938fe7057a534e3e7d8b052bd4b47b0326a77bc12505440106491d5b2e65069.json\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:3750  "Converted 73b4607dc5b8f0afd3a3aeecdc94862345398e791655980f276484d51250f95d.json\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:4166  "Converted 5486713ed1da1cde8b42023cf8761250d095050a69c17a1651e2562008fecca5.json\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:4179  "Converted 76ca55a12509c01820bac3e854ad0af8c6d89408bb54c46dffd3fac59e287f7a.json\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:5824  "Converted ca1171361667ebd68c0cffe12502060d91f16412eff5dec958ef867bc671c9f7.json\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:6045  "Converted 629f2125007d17b84ec9024f06f9cdb31579e96296442a475f96c8c341fe7a31.json\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:7197  "Converted 72eee76cd5958c07d2646298fc5acd94cea3125090cdd265c7dd856f2d033a80.json\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:7945  "      <td>0a0b6c1073ab6b8759d40a364b8552dd565c20a74f1250...</td>\n",
+[1250] ml_model\dataset\MLRan\1_sample_collection_scripts\avclass_ransomware_family_labelling.ipynb:7976  "3  0a0b6c1073ab6b8759d40a364b8552dd565c20a74f1250...   \n",
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\goodware_samples_description.csv:522  13544,id1cam03ww5.exe,b33715a4f501f401c2bcea829385a5d2,Lenovo USB2.0 UVC Camera,,most_popular,https://lenovo-usb2-0-uvc-camera.software.informer.com/,
+[3.18] ml_model\dataset\MLRan\2_collected_samples_metadata\goodware_samples_description.csv:576  13601,seamonkey-2.53.18.2.en-us.win32.installer.exe,58348ed8e7eed39083d3d39471851a1e,SeaMonkey,The SeaMonkey project is a community effort to develop 
+[28.6] ml_model\dataset\MLRan\2_collected_samples_metadata\goodware_samples_description.csv:808  13853,dock_setup.exe,8cfb4b74d2e997032c1e4c45bb576283,Bamboo Dock,Software for the free use of owners of Wacom products.free,most_popular,https://bamb
+[28.6] ml_model\dataset\MLRan\2_collected_samples_metadata\goodware_samples_description.csv:1079  14130,adobeextendscripttoolkit2.0.2all.zip,94b1f418d939458faf7df86a39f71022,Adobe ExtendScript Toolkit,The ExtendScript Toolkit (ESTK) 3.5 is a develo
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:18  10017,06f8f1d16b3374d7839eb84b9e6dce80493899d9df6b37476c1ae30c6c22c789,1,matsnu,11,locker,1,b1250ff98d5623790a3ea80878d038ddb75940ee,9de699ef09f54e3fd
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:123  10124,38dd960336435ae9d70cf965fcef6b776d9f27adf1ffce612503c594156f5b8c,1,reveton,5,locker,1,c39babb05db105066c1fadb63348fa1077f72b02,f95eb0adbf1b5ff68
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:1163  11207,e07359871f81accbc4aeafc08b3cbea0f47a6d8cfbebade270b32b22adda51f6,1,gandcrab,7,raas,3,2790f5f29352e1f1250b2baa2505c1f8aab3b9d6,055e4890c02c18716e
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:1206  11250,06b323e0b626dc4f051596a39f52c46b35f88ea6f85a56de0fd76ec73c7f3851,1,revil,38,modern,4,f35f0cd23692e5f5d0a3be7aefc8b01dfdd4e614,1ce1ca85bff4517a1e
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2252  12450,3ec359f6ab125099db4a4f7b6ad6b17ab1411a338be932ea45aea13aad7788c8,1,8base,58,modern,4,e7a679c504b8f00c995da10f1fa66fb6458832a2,65ba8303fabfb26521
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2289  12488,c9de2c3c7f3b14de2877154ad63fb2a10fdad23ed1e56b02d1960dda0f8d9ac3,1,shade,31,crypto,2,d09f07212a2a799ae69407e63cc23852f37de4ad,d08983cdbf8d1250bb
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2301  12500,0ecf3617c1d3313fdb41729c95215c4d2575b4b11666c1e9341f149d02405c05,1,sage,29,crypto,2,615a2a4ce3a19e87fd0e23ff254bf71955aaa158,3b76846bb664fb7466d
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2302  12502,ccd6a495dfb2c5e26cd65e34c9569615428801e01fd89ead8d5ce1e70c680850,1,sage,29,crypto,2,67db1f553f43c9b4fcb6eea707604968cc1c5a7b,6d4622879d1bd9bc1cd
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2303  12503,514e6f0d3504b099fd92547852eca34774aac787186224c0c3a5a6207be3175b,1,teslacrypt,28,crypto,2,14648e8e9be91151f77f9d832a0715aec9df8422,6750d218fa494
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2304  12504,6b5da1fabaf06b38cbd9d2d2fe6ab878c35d1102f9201f81366bc2df3d6a6603,1,teslacrypt,28,crypto,2,79cf913612cc35cb16588ef18fd84e5777550116,6314f6648df27
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2305  12505,f8e9e1ee90963ca1f8edba227ba7b80b3d3db581c9145c0c7152a97a35dcd695,1,teslacrypt,28,crypto,2,8755c82e9c4dbdae0ce8b8e6d6d6f3e3575d5268,17a8119f8a6c1
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2306  12506,87feca94fc02b098be787060da09fc6f6473221ddf4aaa2f19321db3de256c0d,1,teslacrypt,28,crypto,2,70e0bc5fce5534e6dbe5200d9c965c925b596ee3,cb28c211ca829
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2307  12507,78d4fce0c253356bf72cf72f260f27a3f0f3cf0a904a3618f3011cbe0b4e882e,1,teslacrypt,28,crypto,2,ba5c0be3c0742a8119f701490f3f01b3b6abf49b,310b02e1da663
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2308  12508,7004af389d633b82c3ee67055ecb0f9accae5dc0a53721da66c76825ece528f8,1,teslacrypt,28,crypto,2,78a6e76ab32039576b52153b56f2e8bd035222c3,4a1d88603b100
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2309  12509,3372c1edab46837f1e973164fa2d726c5c5e17bcb888828ccd7c4dfcc234a370,1,teslacrypt,28,crypto,2,e654d39cd13414b5151e8cf0d8f5b166dddd45cb,209a288c68207
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2515  13196,7c44993d2e95575fb90a0ea39b10cae785095b9cb0bca35cc5af9a9f8bf730fb,0,goodware,0,goodware,0,a5ee27a5b046fba4e2c5b294580c9648a9b4c19d,99cb89824a8b4e
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2521  13202,b5d93603112441ca10b96b6b2f79fc1250c0cb9f9d9608472e8425703ae894b7,0,goodware,0,goodware,0,41b47efa1e05dc9f5bed35d82caa4e12223b3ac3,4aab222bcf584e
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2568  13252,fdda76d17e7f645b3f62a55a33a689ea389531bb5f70874ec70f516bea78299f,0,goodware,0,goodware,0,8de7108191c17124585361769e8697f353e11856,0e54dfb5600da6
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2942  13639,8a72db3b2becf80cfe1568ed67332e5c5ab01f556afb35b255870cbbb5621c8b,0,goodware,0,goodware,0,3bf091ce8334285a072ab861814ad25b683e7162,12bd9579fee8cd
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:2965  13666,4b73922d38c05486bf716bca591a12da8dbca0217b7d9a484c293be79320c0a8,0,goodware,0,goodware,0,e6dabef9bd637d2b3ccc479093e699d4f06ec01b,d85f424c0a257d
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:3315  14031,366a377c67850dea3e24cc2e9dff46bb7807a5f5042b01ef6fb5dfcee4755c79,0,goodware,0,goodware,0,c73a9cabfc4c7e705f30a395429d946bb73bb740,48f7ae2502e877
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:3509  14237,a063ea53dba4c9357495bc8977844d5d86029fc0da3080c8dc5bc3a0f0545ff2,0,goodware,0,goodware,0,28736a5b602d1b5be8644f66b53aae6eb9ea2e33,682a09bf2eb294
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:3746  14494,3be4ba27bad4dcb22ffb96df4d09eaf97408c4bd69cca62732b1dbaa19e25784,0,goodware,0,goodware,0,76139fc7cee7f343315720d8c6d29965cd5dfee2,575b5b3a8feb5b
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:4049  14830,de350ebe3033ab859068851c9fdf4ff43142085e79473515cf55544f9b412eb2,0,goodware,0,goodware,0,705f4f8fee51c72fb5fe11c9ad03a1feffc73d6d,5e26fe6a0f12d3
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:4127  14912,ec922f769b5524b1f50d284d0b91271f642d9e1b58bdd902bc43f268447608a4,0,goodware,0,goodware,0,256c0b9e6c9de254e25db7ea4fadb61e444b49d9,616e97c8c998f3
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:4511  15308,cf128da80dd5073b94c66214de83cc062db5ab8500913e758fc66827fd0d56b5,0,goodware,0,goodware,0,47631bea03c1ea3b953543b8c3f6a97125072015,c34900edc13caa
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:4565  15366,ff5dee0c38e14703465be4d906f8bfb902cf89a0ff896125012f6f534dd10181,0,goodware,0,goodware,0,fd83d6e6bf5b598040f5aa042d14e3c98c60f834,7a54c73589edc6
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:4712  15519,bc2ab1fdbf18f210dbe3b82691706706eb9f431c99c815e7854a27dfa084b10c,0,goodware,0,goodware,0,89e07150e3b533e44b215b5296c71ecd62068206,4c889ae5935642
+[1250] ml_model\dataset\MLRan\2_collected_samples_metadata\mlran_dataset_metadata.csv:4716  15523,9e7d6dc4aabf13ced5a3e0c748c7ca0a978f9b649294a78e229d6955e7dae914,0,goodware,0,goodware,0,61210640bd6bf9de1abaf0cb1aed794426674c56,ce9c4b176f2c78
+[0.69] ml_model\dataset\MLRan\6_experiments\0_1_EDA.ipynb:1167  "      <td>0.69</td>\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\0_1_EDA.ipynb:1291  "mira                  16        0.69\n",
+[1250] ml_model\dataset\MLRan\6_experiments\0_2_Train_Test_Split_by_Type.ipynb:6130  "      <td>12504</td>\n",
+[1250] ml_model\dataset\MLRan\6_experiments\0_2_Train_Test_Split_by_Type.ipynb:6152  "      <td>12503</td>\n",
+[1250] ml_model\dataset\MLRan\6_experiments\0_2_Train_Test_Split_by_Type.ipynb:6251  "1136      12504  6b5da1fabaf06b38cbd9d2d2fe6ab878c35d1102f9201f...   \n",
+[1250] ml_model\dataset\MLRan\6_experiments\0_2_Train_Test_Split_by_Type.ipynb:6252  "1137      12503  514e6f0d3504b099fd92547852eca34774aac787186224...   \n",
+[1250] ml_model\dataset\MLRan\6_experiments\0_2_Train_Test_Split_by_Type.ipynb:6601  "      <td>12504</td>\n",
+[1250] ml_model\dataset\MLRan\6_experiments\0_2_Train_Test_Split_by_Type.ipynb:6623  "      <td>12503</td>\n",
+[1250] ml_model\dataset\MLRan\6_experiments\0_2_Train_Test_Split_by_Type.ipynb:6715  "1136      12504  6b5da1fabaf06b38cbd9d2d2fe6ab878c35d1102f9201f...   \n",
+[1250] ml_model\dataset\MLRan\6_experiments\0_2_Train_Test_Split_by_Type.ipynb:6716  "1137      12503  514e6f0d3504b099fd92547852eca34774aac787186224...   \n",
+[0.69] ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb:3773  "           2       0.70      0.68      0.69       228\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb:3879  "           3       0.60      0.83      0.69        92\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb:5541  "weighted avg       0.69      0.74      0.68       975\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb:5545  "precision: 0.6906004009707712\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb:5632  "      <td>0.6906</td>\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb:5645  "0  LightGBM    0.7415             0.3042     0.6906  0.7415    0.6807    None   \n",
+[0.69] ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb:5700  "      <td>0.6906</td>\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb:5714  "0  LightGBM    0.7415             0.3042     0.6906  0.7415    0.6807    None   \n",
+[0.69] ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb:5782  "      <td>0.6906</td>\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\2_Impact_FS.ipynb:5796  "0  LightGBM    0.7415             0.3042     0.6906  0.7415    0.6807    None   \n",
+[0.69] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:17351  "      <td>0.693972</td>\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:17430  "478      13046             0                1                 0.693972\n",
+[1250] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:19195  " '6412506',\n",
+[1250] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:19715  " '6412506': 'SYSTEM:DLL_LOADED:c:\\\\windows\\\\system32\\\\xmllite.dll',\n",
+[1250] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:20260  " '6412506': 'SYSTEM:DLL_LOADED:c:\\\\windows\\\\system32\\\\xmllite.dll',\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:22342  "      <td>0.693972</td>\n",
+[0.69] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:22478  "478      13046                 0.693972       0.076825  \n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:52918  "\t// 21.1.3.18 String.prototype.startsWith(searchString [, position ])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:53689  "\t  // 22.1.3.18 / 15.4.4.21 Array.prototype.reduce(callbackfn [, initialValue])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:90073  "\t// 21.1.3.18 String.prototype.startsWith(searchString [, position ])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:90844  "\t  // 22.1.3.18 / 15.4.4.21 Array.prototype.reduce(callbackfn [, initialValue])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:127228  "\t// 21.1.3.18 String.prototype.startsWith(searchString [, position ])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:127999  "\t  // 22.1.3.18 / 15.4.4.21 Array.prototype.reduce(callbackfn [, initialValue])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:164383  "\t// 21.1.3.18 String.prototype.startsWith(searchString [, position ])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:165154  "\t  // 22.1.3.18 / 15.4.4.21 Array.prototype.reduce(callbackfn [, initialValue])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:201546  "\t// 21.1.3.18 String.prototype.startsWith(searchString [, position ])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:202317  "\t  // 22.1.3.18 / 15.4.4.21 Array.prototype.reduce(callbackfn [, initialValue])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:238701  "\t// 21.1.3.18 String.prototype.startsWith(searchString [, position ])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:239472  "\t  // 22.1.3.18 / 15.4.4.21 Array.prototype.reduce(callbackfn [, initialValue])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:275856  "\t// 21.1.3.18 String.prototype.startsWith(searchString [, position ])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:276627  "\t  // 22.1.3.18 / 15.4.4.21 Array.prototype.reduce(callbackfn [, initialValue])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:313011  "\t// 21.1.3.18 String.prototype.startsWith(searchString [, position ])\n",
+[3.18] ml_model\dataset\MLRan\6_experiments\3_Features_XAI.ipynb:313782  "\t  // 22.1.3.18 / 15.4.4.21 Array.prototype.reduce(callbackfn [, initialValue])\n",
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10003.json:1997  "entropy": 3.187893740748392,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10007.json:360  "time": 3.1817939281463623,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10008.json:158731  "time": 1717620493.187875,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10008.json:158744  "time": 1717620493.187875,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10008.json:158757  "time": 1717620493.187875,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10008.json:158770  "time": 1717620493.187875,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:85  "time": 1717621183.18775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13075  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13092  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13109  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13126  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13143  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13160  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13177  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13194  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13211  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13228  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13245  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13262  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13277  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13294  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13311  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13328  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13345  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13362  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13379  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13396  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13413  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13430  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13447  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13464  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13481  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13498  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13515  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13532  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13549  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13566  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13583  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13600  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13617  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13634  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13651  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13668  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13685  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13700  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13715  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13732  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13749  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13766  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13783  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13800  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13817  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13834  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13851  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13868  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13885  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13902  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13919  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13936  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13953  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13970  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:13987  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:14004  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:14021  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:14038  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:14055  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:14072  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:14089  "time": 1717621180.43775,
+[80.43] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:14106  "time": 1717621180.43775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:25986  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26003  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26020  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26037  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26054  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26071  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26088  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26105  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26122  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26139  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26156  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26173  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26190  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26207  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26224  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26241  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26258  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26275  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26292  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26309  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26326  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26343  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26359  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26374  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26387  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26403  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26418  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26431  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26452  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26478  "time": 1717621183.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10012.json:26502  "time": 1717621183.18775,
+[0.69] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10013.json:4  "started": 1717624920.698111,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:22940  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:22956  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:22972  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:22988  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:23004  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:23020  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:23036  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:23052  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:23070  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:23083  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:23096  "time": 1717621323.187125,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10014.json:23117  "time": 1717621323.187125,
+[1250] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10017.json:292  "sha1": "b1250ff98d5623790a3ea80878d038ddb75940ee",
+[0.69] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10021.json:180566  "time": 1717674870.691271,
+[96.97] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10021.json:196749  "time": 1717674896.972271,
+[96.97] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10021.json:196763  "time": 1717674896.972271,
+[97.98] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10021.json:197110  "time": 1717674897.988271,
+[0.69] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10021.json:197785  "time": 1717674900.691271,
+[28.6] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10021.json:206887  "time": 1717674928.613271,
+[1250] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10026.json:2426  "address": "0x401250"
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10027.json:2139  "time": 1717681563.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10027.json:10784  "time": 1717681563.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10027.json:10803  "time": 1717681563.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10027.json:10820  "time": 1717681563.18775,
+[3.18] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10027.json:10841  "time": 1717681563.18775,
+[97.98] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10028.json:37373  "time": 1717681597.9845,
+[44.96] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10028.json:51610  "time": 1717681644.9695,
+[1250] ml_model\dataset\MLRan\4_cuckoo_parser_scripts\json_reports\10028.json:67987  "value": 133621515605781250,
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:18  10017,06f8f1d16b3374d7839eb84b9e6dce80493899d9df6b37476c1ae30c6c22c789,1,matsnu,11,locker,1,b1250ff98d5623790a3ea80878d038ddb75940ee,9de699ef09f54e3fd
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:123  10124,38dd960336435ae9d70cf965fcef6b776d9f27adf1ffce612503c594156f5b8c,1,reveton,5,locker,1,c39babb05db105066c1fadb63348fa1077f72b02,f95eb0adbf1b5ff68
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:1163  11207,e07359871f81accbc4aeafc08b3cbea0f47a6d8cfbebade270b32b22adda51f6,1,gandcrab,7,raas,3,2790f5f29352e1f1250b2baa2505c1f8aab3b9d6,055e4890c02c18716e
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:1206  11250,06b323e0b626dc4f051596a39f52c46b35f88ea6f85a56de0fd76ec73c7f3851,1,revil,38,modern,4,f35f0cd23692e5f5d0a3be7aefc8b01dfdd4e614,1ce1ca85bff4517a1e
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2252  12450,3ec359f6ab125099db4a4f7b6ad6b17ab1411a338be932ea45aea13aad7788c8,1,8base,58,modern,4,e7a679c504b8f00c995da10f1fa66fb6458832a2,65ba8303fabfb26521
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2289  12488,c9de2c3c7f3b14de2877154ad63fb2a10fdad23ed1e56b02d1960dda0f8d9ac3,1,shade,31,crypto,2,d09f07212a2a799ae69407e63cc23852f37de4ad,d08983cdbf8d1250bb
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2301  12500,0ecf3617c1d3313fdb41729c95215c4d2575b4b11666c1e9341f149d02405c05,1,sage,29,crypto,2,615a2a4ce3a19e87fd0e23ff254bf71955aaa158,3b76846bb664fb7466d
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2302  12502,ccd6a495dfb2c5e26cd65e34c9569615428801e01fd89ead8d5ce1e70c680850,1,sage,29,crypto,2,67db1f553f43c9b4fcb6eea707604968cc1c5a7b,6d4622879d1bd9bc1cd
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2303  12503,514e6f0d3504b099fd92547852eca34774aac787186224c0c3a5a6207be3175b,1,teslacrypt,28,crypto,2,14648e8e9be91151f77f9d832a0715aec9df8422,6750d218fa494
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2304  12504,6b5da1fabaf06b38cbd9d2d2fe6ab878c35d1102f9201f81366bc2df3d6a6603,1,teslacrypt,28,crypto,2,79cf913612cc35cb16588ef18fd84e5777550116,6314f6648df27
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2305  12505,f8e9e1ee90963ca1f8edba227ba7b80b3d3db581c9145c0c7152a97a35dcd695,1,teslacrypt,28,crypto,2,8755c82e9c4dbdae0ce8b8e6d6d6f3e3575d5268,17a8119f8a6c1
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2306  12506,87feca94fc02b098be787060da09fc6f6473221ddf4aaa2f19321db3de256c0d,1,teslacrypt,28,crypto,2,70e0bc5fce5534e6dbe5200d9c965c925b596ee3,cb28c211ca829
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2307  12507,78d4fce0c253356bf72cf72f260f27a3f0f3cf0a904a3618f3011cbe0b4e882e,1,teslacrypt,28,crypto,2,ba5c0be3c0742a8119f701490f3f01b3b6abf49b,310b02e1da663
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2308  12508,7004af389d633b82c3ee67055ecb0f9accae5dc0a53721da66c76825ece528f8,1,teslacrypt,28,crypto,2,78a6e76ab32039576b52153b56f2e8bd035222c3,4a1d88603b100
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2309  12509,3372c1edab46837f1e973164fa2d726c5c5e17bcb888828ccd7c4dfcc234a370,1,teslacrypt,28,crypto,2,e654d39cd13414b5151e8cf0d8f5b166dddd45cb,209a288c68207
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2515  13196,7c44993d2e95575fb90a0ea39b10cae785095b9cb0bca35cc5af9a9f8bf730fb,0,goodware,0,goodware,0,a5ee27a5b046fba4e2c5b294580c9648a9b4c19d,99cb89824a8b4e
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2521  13202,b5d93603112441ca10b96b6b2f79fc1250c0cb9f9d9608472e8425703ae894b7,0,goodware,0,goodware,0,41b47efa1e05dc9f5bed35d82caa4e12223b3ac3,4aab222bcf584e
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2568  13252,fdda76d17e7f645b3f62a55a33a689ea389531bb5f70874ec70f516bea78299f,0,goodware,0,goodware,0,8de7108191c17124585361769e8697f353e11856,0e54dfb5600da6
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2942  13639,8a72db3b2becf80cfe1568ed67332e5c5ab01f556afb35b255870cbbb5621c8b,0,goodware,0,goodware,0,3bf091ce8334285a072ab861814ad25b683e7162,12bd9579fee8cd
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:2965  13666,4b73922d38c05486bf716bca591a12da8dbca0217b7d9a484c293be79320c0a8,0,goodware,0,goodware,0,e6dabef9bd637d2b3ccc479093e699d4f06ec01b,d85f424c0a257d
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:3315  14031,366a377c67850dea3e24cc2e9dff46bb7807a5f5042b01ef6fb5dfcee4755c79,0,goodware,0,goodware,0,c73a9cabfc4c7e705f30a395429d946bb73bb740,48f7ae2502e877
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:3509  14237,a063ea53dba4c9357495bc8977844d5d86029fc0da3080c8dc5bc3a0f0545ff2,0,goodware,0,goodware,0,28736a5b602d1b5be8644f66b53aae6eb9ea2e33,682a09bf2eb294
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:3746  14494,3be4ba27bad4dcb22ffb96df4d09eaf97408c4bd69cca62732b1dbaa19e25784,0,goodware,0,goodware,0,76139fc7cee7f343315720d8c6d29965cd5dfee2,575b5b3a8feb5b
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:4049  14830,de350ebe3033ab859068851c9fdf4ff43142085e79473515cf55544f9b412eb2,0,goodware,0,goodware,0,705f4f8fee51c72fb5fe11c9ad03a1feffc73d6d,5e26fe6a0f12d3
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:4127  14912,ec922f769b5524b1f50d284d0b91271f642d9e1b58bdd902bc43f268447608a4,0,goodware,0,goodware,0,256c0b9e6c9de254e25db7ea4fadb61e444b49d9,616e97c8c998f3
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:4511  15308,cf128da80dd5073b94c66214de83cc062db5ab8500913e758fc66827fd0d56b5,0,goodware,0,goodware,0,47631bea03c1ea3b953543b8c3f6a97125072015,c34900edc13caa
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:4565  15366,ff5dee0c38e14703465be4d906f8bfb902cf89a0ff896125012f6f534dd10181,0,goodware,0,goodware,0,fd83d6e6bf5b598040f5aa042d14e3c98c60f834,7a54c73589edc6
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:4712  15519,bc2ab1fdbf18f210dbe3b82691706706eb9f431c99c815e7854a27dfa084b10c,0,goodware,0,goodware,0,89e07150e3b533e44b215b5296c71ecd62068206,4c889ae5935642
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\mlran_dataset_metadata.csv:4716  15523,9e7d6dc4aabf13ced5a3e0c748c7ca0a978f9b649294a78e229d6955e7dae914,0,goodware,0,goodware,0,61210640bd6bf9de1abaf0cb1aed794426674c56,ce9c4b176f2c78
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv:1202  11250,1,38,4
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv:2301  12500,1,29,2
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv:2302  12502,1,29,2
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv:2303  12503,1,28,2
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv:2304  12504,1,28,2
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv:2305  12505,1,28,2
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv:2306  12506,1,28,2
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv:2307  12507,1,28,2
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv:2308  12508,1,28,2
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_labels.csv:2309  12509,1,28,2
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_test_RFE.csv:1  sample_id,sample_type,family_label,type_label,5,8,18,32,33,34,35,37,41,43,46,47,49,50,59,60,63,64,65,66,69,71,75,87,90,92,94,98,108,109,111,113,114,11
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_test_RFE.csv:453  12503,1,28,2,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_test_RFE.csv:454  12504,1,28,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_test_RFE.csv:455  12506,1,28,2,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,1,1,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_test_RFE.csv:456  12507,1,28,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv:1  sample_id,sample_type,family_label,type_label,5,8,18,32,33,34,35,37,41,43,46,47,49,50,59,60,63,64,65,66,69,71,75,87,90,92,94,98,108,109,111,113,114,11
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv:1123  11250,1,38,4,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv:1850  12500,1,29,2,1,1,1,0,0,1,0,1,0,0,0,0,1,0,0,1,0,1,1,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv:1851  12502,1,29,2,1,1,1,1,1,1,1,1,1,0,0,1,1,0,1,1,0,1,1,0,1,1,1,1,1,0,0,0,1,1,1,0,0,1,0,0,1,0,1,1,1,0,0,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv:1852  12505,1,28,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv:1853  12508,1,28,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\MLRan_X_train_RFE.csv:1854  12509,1,28,2,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\RFE_selected_feature_names_dic.json:412  "6412506": "SYSTEM:DLL_LOADED:c:\\windows\\system32\\xmllite.dll",
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_test_sampleids.csv:787  12506
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_test_sampleids.csv:789  12507
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_test_sampleids.csv:790  12504
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_test_sampleids.csv:791  12503
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_train_sampleids.csv:2503  12509
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_train_sampleids.csv:2528  12505
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_train_sampleids.csv:2656  12508
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_train_sampleids.csv:2718  12502
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_train_sampleids.csv:2719  12500
+[1250] ml_model\dataset\MLRan\6_experiments\FS_MLRan_Datasets\type_train_sampleids.csv:3554  11250
+[0.69] ml_model\dataset\MLRan\6_experiments\outputs\2_Impact_FS\family_rfe_results2.csv:2  LightGBM,0.7415,0.3042,0.6906,0.7415,0.6807,,7132.7586,"{'learning_rate': 0.01, 'n_estimators': 50, 'num_leaves': 15}","{0: np.int64(0), 1: np.int64(1
+[0.69] ml_model\monitoring\test_6c_live\unified_telemetry.jsonl:1  {"timestamp": "2026-08-16T23:19:43.653564+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[28.6] ml_model\monitoring\logs\alerts\alerts.jsonl:20  {"performed": true, "alert_id": "ALERT-887CD514771BAC04", "timestamp": "2026-08-20T03:02:28.689626+00:00", "severity": "INFO", "risk_level": "LOW", "r
+[28.6] ml_model\monitoring\logs\feature_vectors\layer2_features.csv:10  2026-08-13T04:50:42.853,10.0,8,33,2,6,0,0,0.8,0.2,0.6,0.0,0.0,2,1,3.0,0.0,0.0,0.0,108,54.0,64,4.070446352279711,4.186889062229567,0,8,2,350,350,0,0,34
+[28.6] ml_model\monitoring\logs\feature_vectors\layer2_features.jsonl:9  {"timestamp": "2026-08-13T04:50:42.853", "window_duration": 10.0, "events_observed": 8, "feature_count": 33, "features": {"files_created": 2, "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\quick_checks.jsonl:1  {"timestamp": "2026-08-20T03:31:42.698023+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\quick_checks.jsonl:2  {"timestamp": "2026-08-20T06:36:50.115159+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\quick_checks.jsonl:3  {"timestamp": "2026-08-25T09:45:08.113072+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[28.6] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:6  {"timestamp": "2026-08-13T04:50:42.853", "window": {"duration_seconds": 10.0, "created_at": 1786576842.8539605}, "layer2": {"feature_count": 33, "vect
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:14  {"timestamp": "2026-08-18T20:21:49.133849+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:15  {"timestamp": "2026-08-18T20:24:04.535777+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:16  {"timestamp": "2026-08-18T20:24:41.857197+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:17  {"timestamp": "2026-08-18T22:50:03.774485+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:18  {"timestamp": "2026-08-18T22:52:39.041652+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[3.18] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:18  {"timestamp": "2026-08-18T22:52:39.041652+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:19  {"timestamp": "2026-08-18T23:43:33.552544+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[3.18] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:19  {"timestamp": "2026-08-18T23:43:33.552544+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:20  {"timestamp": "2026-08-19T18:57:12.905624+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:21  {"timestamp": "2026-08-19T23:00:52.914089+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:22  {"timestamp": "2026-08-19T23:11:38.618175+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:23  {"timestamp": "2026-08-19T23:11:47.172339+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:24  {"timestamp": "2026-08-19T23:15:33.678997+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[1250] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:24  {"timestamp": "2026-08-19T23:15:33.678997+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:25  {"timestamp": "2026-08-20T02:33:55.927238+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:26  {"timestamp": "2026-08-20T02:41:52.313071+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:27  {"timestamp": "2026-08-20T02:51:43.615112+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:28  {"timestamp": "2026-08-20T02:59:05.048681+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:29  {"timestamp": "2026-08-20T02:59:38.009918+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:30  {"timestamp": "2026-08-20T03:01:12.809516+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:31  {"timestamp": "2026-08-20T03:01:21.066504+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:32  {"timestamp": "2026-08-20T03:01:48.746062+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:33  {"timestamp": "2026-08-20T03:02:28.689626+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[28.6] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:33  {"timestamp": "2026-08-20T03:02:28.689626+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:34  {"timestamp": "2026-08-20T03:11:18.750076+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:35  {"timestamp": "2026-08-20T03:21:03.772659+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:36  {"timestamp": "2026-08-20T03:23:24.686093+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:37  {"timestamp": "2026-08-20T03:26:16.918177+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:38  {"timestamp": "2026-08-20T03:29:20.611348+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:39  {"timestamp": "2026-08-20T04:43:28.577167+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:40  {"timestamp": "2026-08-20T05:43:56.544852+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:41  {"timestamp": "2026-08-20T06:35:00.791220+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:42  {"timestamp": "2026-08-20T06:37:00.865163+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:43  {"timestamp": "2026-08-20T21:49:56.596016+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:44  {"timestamp": "2026-08-20T23:17:17.414535+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:45  {"timestamp": "2026-08-21T02:17:36.335687+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:46  {"timestamp": "2026-08-21T05:28:10.168078+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:47  {"timestamp": "2026-08-21T05:28:25.077472+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:48  {"timestamp": "2026-08-21T05:32:38.439768+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:49  {"timestamp": "2026-08-21T05:33:19.281629+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:50  {"timestamp": "2026-08-21T05:58:58.308751+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:51  {"timestamp": "2026-08-22T05:08:00.709465+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:52  {"timestamp": "2026-08-22T05:08:56.244807+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:53  {"timestamp": "2026-08-22T05:30:52.697901+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:54  {"timestamp": "2026-08-22T05:31:46.180432+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:55  {"timestamp": "2026-08-22T05:33:52.016558+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:56  {"timestamp": "2026-08-22T05:37:20.539895+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:57  {"timestamp": "2026-08-22T05:41:53.828349+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:58  {"timestamp": "2026-08-22T05:43:06.091839+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:59  {"timestamp": "2026-08-22T05:49:12.990795+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:60  {"timestamp": "2026-08-23T10:33:06.143724+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:61  {"timestamp": "2026-08-23T10:42:10.047150+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:62  {"timestamp": "2026-08-24T04:19:16.850629+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[3.18] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:62  {"timestamp": "2026-08-24T04:19:16.850629+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:63  {"timestamp": "2026-08-24T04:39:23.129737+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:64  {"timestamp": "2026-08-24T11:05:44.007272+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[12.45] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:64  {"timestamp": "2026-08-24T11:05:44.007272+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[3.18] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:64  {"timestamp": "2026-08-24T11:05:44.007272+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:65  {"timestamp": "2026-08-24T12:50:12.537482+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[3.18] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:65  {"timestamp": "2026-08-24T12:50:12.537482+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:66  {"timestamp": "2026-08-24T12:50:55.025942+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:67  {"timestamp": "2026-08-24T13:29:58.517901+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:68  {"timestamp": "2026-08-24T13:51:15.593510+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[3.18] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:68  {"timestamp": "2026-08-24T13:51:15.593510+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:69  {"timestamp": "2026-08-24T13:53:57.420956+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:70  {"timestamp": "2026-08-24T14:24:41.001220+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:71  {"timestamp": "2026-08-24T14:27:33.763480+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:72  {"timestamp": "2026-08-24T14:28:05.488451+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:73  {"timestamp": "2026-08-24T14:29:45.365235+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:74  {"timestamp": "2026-08-24T14:30:17.823203+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:75  {"timestamp": "2026-08-24T14:30:19.277951+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:76  {"timestamp": "2026-08-24T14:30:50.660385+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:77  {"timestamp": "2026-08-24T14:30:59.525059+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:78  {"timestamp": "2026-08-24T14:31:00.060238+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:79  {"timestamp": "2026-08-24T14:31:27.694136+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:80  {"timestamp": "2026-08-24T14:31:37.816017+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:81  {"timestamp": "2026-08-24T14:31:42.981017+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:82  {"timestamp": "2026-08-24T14:31:47.509915+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:83  {"timestamp": "2026-08-24T14:36:32.956113+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:84  {"timestamp": "2026-08-24T14:37:22.301780+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:85  {"timestamp": "2026-08-24T14:37:31.381982+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:86  {"timestamp": "2026-08-24T14:38:30.087426+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:87  {"timestamp": "2026-08-24T14:39:00.029698+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:88  {"timestamp": "2026-08-25T01:21:39.129299+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[3.18] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:88  {"timestamp": "2026-08-25T01:21:39.129299+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[1250] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:88  {"timestamp": "2026-08-25T01:21:39.129299+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:89  {"timestamp": "2026-08-25T01:47:54.995460+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:90  {"timestamp": "2026-08-25T01:48:20.735721+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:91  {"timestamp": "2026-08-25T01:48:28.363136+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:92  {"timestamp": "2026-08-25T01:49:33.960442+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:93  {"timestamp": "2026-08-25T01:49:42.559073+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[28.6] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:93  {"timestamp": "2026-08-25T01:49:42.559073+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:94  {"timestamp": "2026-08-25T01:49:53.500863+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:95  {"timestamp": "2026-08-25T01:50:03.421282+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:96  {"timestamp": "2026-08-25T01:50:25.935352+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:97  {"timestamp": "2026-08-25T01:55:53.103808+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[3.18] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:97  {"timestamp": "2026-08-25T01:55:53.103808+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:98  {"timestamp": "2026-08-25T03:46:29.723933+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[3.18] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:98  {"timestamp": "2026-08-25T03:46:29.723933+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:99  {"timestamp": "2026-08-25T03:49:29.608654+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:100  {"timestamp": "2026-08-25T03:51:47.913751+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:101  {"timestamp": "2026-08-25T03:53:44.294964+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:102  {"timestamp": "2026-08-25T08:42:52.518570+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:103  {"timestamp": "2026-08-25T08:43:00.014740+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:104  {"timestamp": "2026-08-25T09:29:31.801390+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:105  {"timestamp": "2026-08-25T09:37:56.560623+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:106  {"timestamp": "2026-08-25T09:38:36.562344+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:107  {"timestamp": "2026-08-25T09:53:48.224721+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:108  {"timestamp": "2026-08-25T09:54:28.810985+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:109  {"timestamp": "2026-08-25T11:45:27.179827+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:110  {"timestamp": "2026-08-26T09:46:28.867325+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:111  {"timestamp": "2026-08-26T10:38:06.995300+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:112  {"timestamp": "2026-08-26T19:51:11.315180+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:113  {"timestamp": "2026-08-26T19:53:43.659189+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:114  {"timestamp": "2026-08-26T19:53:56.799795+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:115  {"timestamp": "2026-08-26T19:54:24.223950+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:116  {"timestamp": "2026-08-26T20:01:11.796152+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:117  {"timestamp": "2026-08-26T20:02:54.994397+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:118  {"timestamp": "2026-08-26T20:03:34.954953+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:119  {"timestamp": "2026-08-26T20:04:15.556011+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:120  {"timestamp": "2026-08-26T20:21:14.089784+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:121  {"timestamp": "2026-08-26T20:22:32.484708+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:122  {"timestamp": "2026-08-26T20:23:11.990402+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:123  {"timestamp": "2026-08-26T20:30:11.220256+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:124  {"timestamp": "2026-08-26T20:49:33.268011+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:125  {"timestamp": "2026-08-26T20:50:13.581369+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:126  {"timestamp": "2026-08-26T20:52:51.064011+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:127  {"timestamp": "2026-09-02T05:08:12.104966+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:128  {"timestamp": "2026-09-02T09:43:50.282123+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:129  {"timestamp": "2026-09-02T10:07:17.417876+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:130  {"timestamp": "2026-09-07T08:37:12.139801+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:131  {"timestamp": "2026-11-11T20:30:58.344721+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:132  {"timestamp": "2026-11-11T20:33:19.111841+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:133  {"timestamp": "2026-11-11T20:33:25.975935+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[0.69] ml_model\monitoring\logs\unified_telemetry\unified_telemetry.jsonl:134  {"timestamp": "2026-11-11T20:33:33.400322+00:00", "telemetry_layer": "6C", "layer2": {"feature_count": 33, "feature_names": ["files_created", "files_m
+[1250] ml_model\processed\layer2_prepared\test_metadata.csv:123  R00232,1,ransomsim_ransom_note_burst,ransomsim3_inspired,79,235,0,0,10.466666666666669,2.6333333333333333,7.833333333333333,0.0,0.0,79,1,2.97468354430
+[1250] ml_model\processed\layer2_prepared\train_metadata.csv:25  B00039,0,software_development,internal_controlled,65,65,0,0,4.333333333333333,2.1666666666666665,2.1666666666666665,0.0,0.0,65,2,1.0,0.0,0.0,0.0,38689
+[1250] ml_model\processed\layer2_prepared\validation_metadata.csv:20  R00064,1,mixed_modification_burst,internal_controlled,92,158,39,23,10.4,3.066666666666667,5.266666666666667,1.3,0.7666666666666667,115,2,1.71739130434
+[1250] ml_model\processed\layer2_prepared\X_test_33.csv:123  79,235,0,0,10.466666666666669,2.6333333333333333,7.833333333333333,0.0,0.0,79,1,2.9746835443037973,0.0,0.0,0.0,175444,2220.8101265822784,3930,7.845731
+[1250] ml_model\processed\layer2_prepared\X_train_33.csv:25  65,65,0,0,4.333333333333333,2.1666666666666665,2.1666666666666665,0.0,0.0,65,2,1.0,0.0,0.0,0.0,38689,595.2153846153847,1888,5.823836674862853,7.904379
+[1250] ml_model\processed\layer2_prepared\X_validation_33.csv:20  92,158,39,23,10.4,3.066666666666667,5.266666666666667,1.3,0.7666666666666667,115,2,1.7173913043478262,0.4239130434782608,0.25,0.1987179487179487,12505
+[0.69] ml_model\processed\layer3_prepared\X_test_processed.csv:28  -0.21293755842161136,-0.7328751292373415,0.3830342877636879,-0.5480288552480606,-0.5113188177539632,-0.2129375584216114,-0.7328751292373417,0.38303428
+[0.69] ml_model\processed\layer3_prepared\X_test_processed.csv:38  0.6446190481216372,0.26074450234668484,-0.3976725407992428,3.5783060548549837,0.9827765101551271,0.6446190481216372,0.260744502346685,-0.3976725407992
+[1250] ml_model\processed\layer3_prepared\X_test_processed.csv:48  0.2873037953952836,2.157654708098008,-0.3976725407992428,-0.5480288552480606,1.1537426422044257,0.28730379539528345,2.1576547080980086,-0.397672540799
+[1250] ml_model\processed\layer3_prepared\X_test_processed.csv:88  3.503141069932466,2.3125045208124018,3.282802508140288,-0.5480288552480606,3.56213511107281,3.5031410699324663,2.3125045208124027,3.282802508140288,-0
+[0.69] ml_model\processed\layer3_prepared\X_test_processed.csv:91  2.1810746348449572,1.3575973424069736,2.2511541989678436,-0.5480288552480606,2.186972744589319,2.181074634844957,1.357597342406974,2.251154198967843,-
+[1250] ml_model\processed\layer3_prepared\X_test_processed.csv:93  3.5746041204777366,2.364121125050533,3.3385672816090683,-0.5480288552480606,3.6364682119638085,3.5746041204777366,2.3641211250505334,3.338567281609068
+[1250] ml_model\processed\layer3_prepared\X_test_processed.csv:95  0.9304712503027199,0.454306768239677,1.2752706632641801,-0.5480288552480606,0.8861434789968277,0.9304712503027199,0.4543067682396772,1.275270663264180
+[0.69] ml_model\processed\layer3_prepared\X_test_processed.csv:100  1.2520549777564383,0.6865814873112676,1.5262121438736935,-0.5480288552480606,1.2206424330063255,1.252054977756438,0.6865814873112677,1.526212143873693
+[0.69] ml_model\processed\layer3_prepared\X_test_processed.csv:104  1.1091288766658967,3.9126192521944705,-0.3976725407992428,-0.5480288552480606,2.5066050784206166,1.1091288766658967,3.912619252194471,-0.3976725407992
+[0.69] ml_model\processed\layer3_prepared\X_test_processed.csv:108  0.9662027755753553,3.602919626765683,-0.3976725407992428,-0.5480288552480606,2.2687391555694183,0.9662027755753552,3.6029196267656833,-0.3976725407992
+[0.69] ml_model\processed\layer3_prepared\X_test_processed.csv:113  -0.37372942214847044,0.6994856383708004,-0.3976725407992428,-0.5480288552480606,0.03874612883943331,-0.3737294221484704,0.6994856383708008,-0.39767254
+[1250] ml_model\processed\layer3_prepared\X_test_processed.csv:129  0.39449837121318965,2.364121125050533,-0.3976725407992428,-0.5480288552480606,1.317275464164625,0.39449837121318965,2.3641211250505334,-0.397672540799
+[1250] ml_model\processed\layer3_prepared\X_train_processed.csv:3  -1.1062256902374952,-0.9264373951303337,-0.3976725407992428,-0.5480288552480606,-1.2026166560402587,-1.1062256902374952,-0.9264373951303339,-0.3976725
+[0.69] ml_model\processed\layer3_prepared\X_train_processed.csv:10  -1.0168968770559068,-0.6941626760587432,-0.3976725407992428,-0.5480288552480606,-1.0316505239909595,-1.0168968770559068,-0.694162676058743,-0.39767254
+[1250] ml_model\processed\layer3_prepared\X_train_processed.csv:16  -1.1062256902374952,-0.836108337713604,-0.3976725407992428,-0.5480288552480606,-1.1505834854165589,-1.1062256902374952,-0.8361083377136042,-0.39767254
+[0.69] ml_model\processed\layer3_prepared\X_train_processed.csv:26  -0.6953131496021886,-0.7199709781778088,-0.3976725407992428,-0.5480288552480606,-0.9127175625653606,-0.6953131496021887,-0.7199709781778088,-0.3976725
+[0.69] ml_model\processed\layer3_prepared\X_train_processed.csv:33  0.9304712503027199,0.454306768239677,-0.3976725407992428,-0.5480288552480606,0.4401448736508306,0.9304712503027199,0.4543067682396772,-0.3976725407992
+[1250] ml_model\processed\layer3_prepared\X_train_processed.csv:33  0.9304712503027199,0.454306768239677,-0.3976725407992428,-0.5480288552480606,0.4401448736508306,0.9304712503027199,0.4543067682396772,-0.3976725407992
+[1250] ml_model\processed\layer3_prepared\X_train_processed.csv:36  0.9304712503027199,0.454306768239677,-0.3976725407992428,-0.5480288552480606,0.4401448736508306,0.9304712503027199,0.4543067682396772,-0.3976725407992
+[0.69] ml_model\processed\layer3_prepared\X_train_processed.csv:85  0.7160820986669079,3.0867535843843705,-0.3976725407992428,-0.5480288552480606,1.8673404107580212,0.7160820986669079,3.0867535843843714,-0.397672540799
+[1250] ml_model\processed\layer3_prepared\X_train_processed.csv:94  0.9304712503027199,0.454306768239677,2.920331480593213,-0.5480288552480606,1.3247087742537251,0.9304712503027199,0.4543067682396772,2.920331480593213,
+[0.69] ml_model\processed\layer3_prepared\X_train_processed.csv:99  0.7875451492121786,0.3510735597634145,2.6972723867180894,-0.5480288552480606,1.1463093321153257,0.7875451492121783,0.35107355976341453,2.6972723867180
+[0.69] ml_model\processed\layer3_prepared\X_train_processed.csv:139  -0.7310446748748239,-0.7457792802968743,-0.3976725407992428,0.5232311694902297,-0.7417514305160615,-0.7310446748748242,-0.7457792802968745,-0.39767254
+[0.69] ml_model\processed\layer3_prepared\X_train_processed.csv:143  -0.6595816243295533,-0.6941626760587432,-0.3976725407992428,0.6819363583403468,-0.6525517094468621,-0.6595816243295533,-0.694162676058743,-0.397672540
+[0.69] ml_model\processed\layer3_prepared\X_train_processed.csv:149  -0.6953131496021886,-0.7199709781778088,-0.3976725407992428,0.6025837639152882,-0.6971515699814619,-0.6953131496021887,-0.7199709781778088,-0.39767254
+[0.69] ml_model\processed\layer3_prepared\X_validation_processed.csv:5  0.5731559975763664,0.19622374704902076,-0.3976725407992428,-0.5480288552480606,0.14281247008683265,0.5731559975763663,0.19622374704902082,-0.397672540
+[0.69] ml_model\processed\layer3_prepared\X_validation_processed.csv:29  0.14437769430474218,0.9188562063828581,-0.06308389998655822,0.6025837639152882,0.6854441065911289,0.14437769430474207,0.9188562063828585,-0.0630838999
+[1250] ml_model\processed\layer3_prepared\X_validation_processed.csv:58  3.5746041204777366,2.364121125050533,-0.3976725407992428,10.085218797709784,4.632531763903203,3.5746041204777366,2.3641211250505334,-0.397672540799242
+[1250] ml_model\processed\layer3_prepared\X_validation_processed.csv:64  3.5746041204777366,2.364121125050533,-0.3976725407992428,10.085218797709784,4.632531763903203,3.5746041204777366,2.3641211250505334,-0.397672540799242
+[0.69] ml_model\processed\layer3_training\final_test_results.json:7  "locked_threshold": 0.69,
+[0.69] ml_model\processed\layer3_training\optimized_model_comparison.csv:2  RandomForestClassifier,0.69,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,15,0,0,55
+[0.69] ml_model\processed\layer3_training\optimized_model_comparison.json:7  "threshold": 0.69,
+[0.69] ml_model\processed\layer3_training\optimized_model_comparison.json:39  "threshold": 0.69,
+[28.6] ml_model\processed\layer3_training\real_vector_prediction_test.csv:120  118,1,1,RANSOMWARE,0.894,89.4,89,128.6141
+[0.69] ml_model\processed\layer3_training\threshold_optimization_summary.json:10  "selected_threshold": 0.69,
+[0.69] ml_model\processed\layer3_training\threshold_optimization_summary.json:12  "threshold": 0.69,
+[0.69] ml_model\processed\layer3_training\threshold_results_logisticregression.csv:66  0.69,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,15,0,0,55
+[0.69] ml_model\processed\layer3_training\threshold_results_randomforestclassifier.csv:66  0.69,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,15,0,0,55
+[0.69] ml_model\processed\layer3_training\threshold_results_randomforestclassifier.csv:88  0.91,0.7571428571428571,0.8454545454545455,1.0,0.6909090909090909,0.8172043010752689,1.0,0.0,0.3090909090909091,15,0,17,38
+[0.69] ml_model\processed\layer3_training\threshold_results_randomforestclassifier.csv:89  0.92,0.7571428571428571,0.8454545454545455,1.0,0.6909090909090909,0.8172043010752689,1.0,0.0,0.3090909090909091,15,0,17,38
+[0.69] ml_model\processed\layer3_training\threshold_results_randomforestclassifier.csv:90  0.93,0.7571428571428571,0.8454545454545455,1.0,0.6909090909090909,0.8172043010752689,1.0,0.0,0.3090909090909091,15,0,17,38
+[3.18] monitoring\logs\feature_vectors\layer2_features.csv:4  2026-08-25T15:00:13.183,30.0,0,33,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,0,0.0,0,0.0,0.0,,0,0,354,354,0,1,350,0,15.6,89.1,14951100416,1832390
+[28.6] monitoring\logs\feature_vectors\layer2_features.csv:14  2026-08-25T15:24:28.660,30.0,2,33,0,0,1,1,0.06666666666666667,0.0,0.0,0.03333333333333333,0.03333333333333333,1,1,0.0,0.0,0.0,1.0,3499540,3499540.0,34
+[28.6] monitoring\logs\feature_vectors\layer2_features.csv:19  2026-08-26T15:16:28.649,30.0,2,33,1,1,0,0,0.06666666666666667,0.03333333333333333,0.03333333333333333,0.0,0.0,1,1,1.0,0.0,0.0,0.0,44,44.0,44,4.3625074
+[3.18] monitoring\logs\feature_vectors\layer2_features.jsonl:4  {"timestamp": "2026-08-25T15:00:13.183", "window_duration": 30.0, "events_observed": 0, "feature_count": 33, "features": {"files_created": 0, "files_m
+[28.6] monitoring\logs\feature_vectors\layer2_features.jsonl:14  {"timestamp": "2026-08-25T15:24:28.658", "window_duration": 30.0, "events_observed": 2, "feature_count": 33, "features": {"files_created": 0, "files_m
+[28.6] monitoring\logs\feature_vectors\layer2_features.jsonl:19  {"timestamp": "2026-08-26T15:16:28.648", "window_duration": 30.0, "events_observed": 2, "feature_count": 33, "features": {"files_created": 1, "files_m

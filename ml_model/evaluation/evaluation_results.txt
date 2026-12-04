@@ -1,0 +1,51 @@
+MLRan RANDOM FOREST EVALUATION REPORT
+======================================
+
+Dataset
+-------
+Test samples              : 975
+Behavioral features       : 483
+
+Target
+------
+0 = Goodware
+1 = Ransomware
+
+Model
+-----
+Algorithm                 : Random Forest
+Number of trees           : 500
+
+Classification Metrics
+----------------------
+Accuracy                  : 0.968205
+Precision                 : 0.957806
+Recall                    : 0.976344
+F1 Score                  : 0.966986
+ROC-AUC                   : 0.995368
+Average Precision         : 0.994699
+
+Security Metrics
+----------------
+Specificity               : 0.960784
+False Positive Rate       : 0.039216
+False Negative Rate       : 0.023656
+Miss Rate                 : 0.023656
+
+Confusion Matrix
+----------------
+True Negatives            : 490
+False Positives           : 20
+False Negatives           : 11
+True Positives             : 454
+
+Classification Report
+---------------------
+              precision    recall  f1-score   support
+
+    Goodware     0.9780    0.9608    0.9693       510
+  Ransomware     0.9578    0.9763    0.9670       465
+
+    accuracy                         0.9682       975
+   macro avg     0.9679    0.9686    0.9682       975
+weighted avg     0.9684    0.9682    0.9682       975

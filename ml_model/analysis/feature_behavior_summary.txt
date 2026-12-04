@@ -1,0 +1,104 @@
+======================================================================
+MLRan FEATURE BEHAVIOR ANALYSIS
+======================================================================
+
+Dataset
+----------------------------------------------------------------------
+Dataset: MLRan
+Selected behavioral features: 483
+Features analyzed: 483
+Mapped features: 483
+Unknown features: 0
+Mapping coverage: 100.00%
+
+Behavioral Category Summary
+----------------------------------------------------------------------
+                           feature_count  total_importance  average_importance  maximum_importance
+behavior_category                                                                                 
+Other                                333          0.691619            0.002077            0.044886
+File / Directory Behavior             63          0.159681            0.002535            0.029346
+Other API                             17          0.043756            0.002574            0.013930
+Module / Resource API                  4          0.019788            0.004947            0.014403
+Process / Thread API                   8          0.017108            0.002139            0.003178
+Process / Thread Behavior             16          0.017049            0.001066            0.002430
+File / Directory API                  14          0.015749            0.001125            0.002185
+Memory API                             3          0.012433            0.004144            0.007063
+Registry API                           9          0.008529            0.000948            0.003576
+Network Behavior                       6          0.007103            0.001184            0.006102
+System Information API                 4          0.003601            0.000900            0.001593
+Network API                            2          0.001750            0.000875            0.001456
+Memory Behavior                        2          0.001185            0.000592            0.001007
+Service API                            2          0.000649            0.000324            0.000407
+
+Top 30 Behavioral Features
+----------------------------------------------------------------------
+ 1. 6412331 | Importance: 0.044886 | Category: Other | Meaning: SYSTEM:DLL_LOADED:c:\windows\system32\ole32.dll
+ 2. 6413348 | Importance: 0.039275 | Category: Other | Meaning: SYSTEM:DLL_LOADED:uxtheme.dll
+ 3. 2944930 | Importance: 0.036675 | Category: Other | Meaning: STRING:!this program cannot be run in dos mode.
+ 4. 119780 | Importance: 0.029346 | Category: File / Directory Behavior | Meaning: REG:OPENED:HKEY_LOCAL_MACHINE\Software\Microsoft\CTF\TIP\{0000897b-83df-4b96-be07-0fb58b01c4a4}\LanguageProfile\0x00000000\{0001bea3-ed56-483d-a2e2-aeae25577436}
+ 5. 214391 | Importance: 0.026473 | Category: File / Directory Behavior | Meaning: REG:READ:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\CTF\TIP\{0000897b-83df-4b96-be07-0fb58b01c4a4}\LanguageProfile\0x00000000\{0001bea3-ed56-483d-a2e2-aeae25577436}\Enable
+ 6. 6412800 | Importance: 0.023142 | Category: Other | Meaning: SYSTEM:DLL_LOADED:dwmapi.dll
+ 7. 35566 | Importance: 0.022902 | Category: Other | Meaning: REG:OPENED:HKEY_CURRENT_USER\Software\Microsoft\CTF\LayoutIcon\0409\00020409
+ 8. 100647 | Importance: 0.021026 | Category: Other | Meaning: REG:OPENED:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\CTF\KnownClasses
+ 9. 140099 | Importance: 0.019469 | Category: Other | Meaning: REG:READ:HKEY_CURRENT_USER\Keyboard Layout\Toggle\Hotkey
+10. 140100 | Importance: 0.017907 | Category: Other | Meaning: REG:READ:HKEY_CURRENT_USER\Keyboard Layout\Toggle\Language Hotkey
+11. 6412719 | Importance: 0.015848 | Category: Other | Meaning: SYSTEM:DLL_LOADED:comctl32.dll
+12. 120875 | Importance: 0.014841 | Category: File / Directory Behavior | Meaning: REG:OPENED:HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-4114181432-2397392814-2180606575-500
+13. 2117027 | Importance: 0.014483 | Category: File / Directory Behavior | Meaning: FILE:OPENED:c:\windows\globalization\sorting\sortdefault.nls
+14. 18 | Importance: 0.014403 | Category: Module / Resource API | Meaning: API:LdrGetProcedureAddress
+15. 113 | Importance: 0.013930 | Category: Other API | Meaning: API:DrawTextExW
+16. 140101 | Importance: 0.013702 | Category: Other | Meaning: REG:READ:HKEY_CURRENT_USER\Keyboard Layout\Toggle\Layout Hotkey
+17. 237274 | Importance: 0.012988 | Category: File / Directory Behavior | Meaning: REG:READ:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-4114181432-2397392814-2180606575-500\ProfileImagePath
+18. 6412506 | Importance: 0.011535 | Category: Other | Meaning: SYSTEM:DLL_LOADED:c:\windows\system32\xmllite.dll
+19. 6413830 | Importance: 0.010592 | Category: Other | Meaning: SYSTEM:GUID:{56fdf344-fd6d-11d0-958a-006097c9a090}
+20. 6412541 | Importance: 0.010412 | Category: Other | Meaning: SYSTEM:DLL_LOADED:c:\windows\syswow64\msctf.dll
+21. 5143602 | Importance: 0.010246 | Category: Other | Meaning: STRING:kernel32.dll
+22. 6412960 | Importance: 0.010049 | Category: Other | Meaning: SYSTEM:DLL_LOADED:imm32.dll
+23. 153296 | Importance: 0.009946 | Category: Other | Meaning: REG:READ:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\CPC\Volume\{748d58ed-7f9a-11ef-945b-806e6f6e6963}\Data
+24. 6423452 | Importance: 0.009469 | Category: Other | Meaning: DROP:EXTENSION:dat
+25. 6428606 | Importance: 0.009201 | Category: Other | Meaning: DROP:EXTENSION:ini
+26. 133 | Importance: 0.009054 | Category: Other API | Meaning: API:GetDiskFreeSpaceExW
+27. 153299 | Importance: 0.009014 | Category: Other | Meaning: REG:READ:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\CPC\Volume\{748d58ee-7f9a-11ef-945b-806e6f6e6963}\Generation
+28. 40475 | Importance: 0.008340 | Category: Other | Meaning: REG:OPENED:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\CPC\Volume\{748d58f1-7f9a-11ef-945b-806e6f6e6963}\
+29. 40471 | Importance: 0.008025 | Category: Other | Meaning: REG:OPENED:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\CPC\Volume\{748d58ed-7f9a-11ef-945b-806e6f6e6963}\
+30. 153300 | Importance: 0.007913 | Category: Other | Meaning: REG:READ:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\CPC\Volume\{748d58f1-7f9a-11ef-945b-806e6f6e6963}\Data
+
+Top API Behaviors
+----------------------------------------------------------------------
+14. LdrGetProcedureAddress | Importance: 0.014403 | Category: Module / Resource API
+15. DrawTextExW | Importance: 0.013930 | Category: Other API
+26. GetDiskFreeSpaceExW | Importance: 0.009054 | Category: Other API
+34. NtAllocateVirtualMemory | Importance: 0.007063 | Category: Memory API
+53. NtProtectVirtualMemory | Importance: 0.004428 | Category: Memory API
+56. CoUninitialize | Importance: 0.004169 | Category: Other API
+61. FindWindowW | Importance: 0.003721 | Category: Other API
+63. RegEnumKeyExW | Importance: 0.003576 | Category: Registry API
+67. NtSetContextThread | Importance: 0.003178 | Category: Process / Thread API
+71. FindResourceExW | Importance: 0.003069 | Category: Module / Resource API
+73. CreateToolhelp32Snapshot | Importance: 0.003021 | Category: Process / Thread API
+82. GetTempPathW | Importance: 0.002303 | Category: Other API
+87. Process32FirstW | Importance: 0.002225 | Category: Process / Thread API
+88. CoCreateInstance | Importance: 0.002187 | Category: Other API
+89. CreateDirectoryW | Importance: 0.002185 | Category: File / Directory API
+90. NtWriteFile | Importance: 0.002168 | Category: File / Directory API
+94. GetSystemDirectoryW | Importance: 0.002084 | Category: File / Directory API
+98. Process32NextW | Importance: 0.001965 | Category: Process / Thread API
+100. LoadResource | Importance: 0.001934 | Category: Module / Resource API
+101. NtOpenProcess | Importance: 0.001917 | Category: Process / Thread API
+106. CreateProcessInternalW | Importance: 0.001817 | Category: Process / Thread API
+113. NtGetContextThread | Importance: 0.001741 | Category: Process / Thread API
+118. GetSystemWindowsDirectoryW | Importance: 0.001604 | Category: File / Directory API
+119. GetNativeSystemInfo | Importance: 0.001593 | Category: System Information API
+127. SendNotifyMessageW | Importance: 0.001456 | Category: Network API
+133. NtQueryDirectoryFile | Importance: 0.001375 | Category: File / Directory API
+134. NtQueryKey | Importance: 0.001371 | Category: Registry API
+144. NtQueryInformationFile | Importance: 0.001296 | Category: File / Directory API
+145. GetCursorPos | Importance: 0.001282 | Category: Other API
+146. WriteConsoleW | Importance: 0.001271 | Category: Other API
+
+Important Interpretation Note
+----------------------------------------------------------------------
+The behavioral meaning values are taken directly from the MLRan feature mapping JSON.
+Behavior categories are heuristic classifications added for analysis and visualization.
+Feature importance values come from the trained MLRan Random Forest model.
+Feature importance does not by itself prove that a behavior is uniquely caused by ransomware.

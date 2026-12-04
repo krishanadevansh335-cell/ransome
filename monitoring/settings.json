@@ -1,0 +1,7 @@
+{
+  "detection_sensitivity": "BALANCED",
+  "notification_preference": "ALL",
+  "monitored_directories": [],
+  "recent_monitored_directories": [],
+  "response_mode": "DETECT_ALERT_LOG_REPORT"
+}
