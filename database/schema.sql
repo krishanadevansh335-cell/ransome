@@ -182,3 +182,19 @@ CREATE TABLE IF NOT EXISTS soar_audit_events (
     created_at VARCHAR(64) NOT NULL,
     INDEX idx_soar_audit_entity (entity_type, entity_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 11. SOAR Outbox Table (Phase B / T1.3)
+CREATE TABLE IF NOT EXISTS soar_outbox (
+    job_id VARCHAR(64) PRIMARY KEY,
+    fingerprint VARCHAR(128) NOT NULL,
+    incident_id VARCHAR(64) NULL,
+    payload_json JSON NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'PENDING',
+    attempts INT NOT NULL DEFAULT 0,
+    next_retry_at VARCHAR(64) NULL,
+    last_error TEXT NULL,
+    created_at VARCHAR(64) NOT NULL,
+    updated_at VARCHAR(64) NOT NULL,
+    INDEX idx_outbox_fingerprint (fingerprint),
+    INDEX idx_outbox_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

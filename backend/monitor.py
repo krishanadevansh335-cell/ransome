@@ -534,6 +534,20 @@ class SystemMonitorService:
                     "sha256_integrity_hash": bundle.get("sha256_integrity_hash"),
                     "collected_at": bundle.get("collected_at"),
                 })
+                try:
+                    from backend.services.soar_outbox import soar_outbox
+                except ImportError:
+                    from services.soar_outbox import soar_outbox
+                soar_outbox.enqueue_alert(
+                    {
+                        "directory": self.monitored_directory,
+                        "classification": classification,
+                        "severity": severity,
+                        "filesystem_events": list(self.events_buffer)[-50:],
+                        "trigger_event": {"classification": classification, "severity": severity},
+                    },
+                    process_async=True,
+                )
             except Exception as err:
                 logger.warning("Async Stage 2 evidence collection failed: %s", err)
 

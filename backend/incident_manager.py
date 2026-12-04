@@ -28,6 +28,7 @@ class PersistenceError(ConnectionError):
 
 VALID_LIFECYCLE_STATES = {
     "OPEN",
+    "PARTIAL",
     "INVESTIGATING",
     "AWAITING_APPROVAL",
     "CONTAINED",
