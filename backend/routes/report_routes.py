@@ -172,3 +172,80 @@ def export_report_pdf(report_id):
     except Exception as err:
         logger.exception("PDF generation failed: %s", err)
         return jsonify({"error": "PDF generation failed", "message": str(err)}), 500
+
+
+@report_bp.route("/ticket/pdf/export", methods=["POST"])
+def generate_ticket_pdf():
+    """Generate and stream a downloadable PDF incident report for a Supabase ticket."""
+    import hashlib
+    import io
+    import json
+    from flask import Response, request
+    from reportlab.lib.pagesizes import letter
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+
+    data = request.get_json(silent=True) or {}
+    ticket_id = str(data.get("ticket_id") or f"TKT-{data.get('id', '0')}")
+    title = str(data.get("title") or "RansomGuard AI / ARGUS Incident Report")
+    severity = str(data.get("severity") or "HIGH")
+    status = str(data.get("status") or "OPEN")
+    host = str(data.get("host") or "unknown")
+    path = str(data.get("monitored_path") or "N/A")
+    classification = str(data.get("classification") or "RANSOMWARE")
+    risk_score = data.get("risk_score", "N/A")
+    ml_prob = data.get("ml_probability")
+    ml_str = f"{float(ml_prob) * 100:.2f}%" if ml_prob is not None else "N/A"
+    description = str(data.get("description") or "No description provided.")
+    evidence = _parse_json(data.get("evidence_json") or data.get("evidence"))
+    actions = _parse_json(data.get("recommended_actions_json") or data.get("recommended_actions")) or []
+    rulebook_res = data.get("rulebook_result") or {}
+
+    integrity_hash = hashlib.sha256(
+        json.dumps(data, sort_keys=True, default=str).encode("utf-8")
+    ).hexdigest()
+
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=letter)
+    styles = getSampleStyleSheet()
+    story = [
+        Paragraph(f"ARGUS / RansomGuard AI — Incident Report ({ticket_id})", styles["Title"]),
+        Spacer(1, 10),
+        Paragraph(f"<b>Title:</b> {title}", styles["Normal"]),
+        Paragraph(f"<b>Severity:</b> {severity} &nbsp;|&nbsp; <b>Status:</b> {status} &nbsp;|&nbsp; <b>Classification:</b> {classification}", styles["Normal"]),
+        Paragraph(f"<b>Host:</b> {host} &nbsp;|&nbsp; <b>Monitored Path:</b> {path}", styles["Normal"]),
+        Paragraph(f"<b>Risk Score:</b> {risk_score}/100 &nbsp;|&nbsp; <b>ML Probability:</b> {ml_str}", styles["Normal"]),
+        Paragraph(f"<b>SHA-256 Integrity Hash:</b> {integrity_hash}", styles["Normal"]),
+        Spacer(1, 12),
+        Paragraph("<b>Activity Summary</b>", styles["Heading3"]),
+        Paragraph(description.replace("\n", "<br/>"), styles["Normal"]),
+        Spacer(1, 10),
+    ]
+
+    if rulebook_res:
+        story.append(Paragraph("<b>Rulebook Investigation &amp; Analysis (rulebook_v1)</b>", styles["Heading3"]))
+        story.append(Paragraph(f"<b>Verdict:</b> {rulebook_res.get('verdict', 'N/A')} | <b>Confidence:</b> {rulebook_res.get('confidence_score', 'N/A')}", styles["Normal"]))
+        if rulebook_res.get("root_cause_summary"):
+            story.append(Paragraph(str(rulebook_res["root_cause_summary"]), styles["Normal"]))
+        story.append(Spacer(1, 10))
+
+    if evidence:
+        story.append(Paragraph("<b>Synthetic Investigation Evidence</b>", styles["Heading3"]))
+        story.append(Paragraph(json.dumps(evidence, indent=2), styles["Normal"]))
+        story.append(Spacer(1, 10))
+
+    if isinstance(actions, list) and actions:
+        story.append(Paragraph("<b>Recommended Response Actions</b>", styles["Heading3"]))
+        for idx, act in enumerate(actions, 1):
+            story.append(Paragraph(f"{idx}. {act}", styles["Normal"]))
+
+    doc.build(story)
+    pdf_bytes = buf.getvalue()
+    return Response(
+        pdf_bytes,
+        mimetype="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="ARGUS-{ticket_id}.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )

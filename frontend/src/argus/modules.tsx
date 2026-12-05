@@ -1,4 +1,10 @@
 import { useState } from "react";
+import { RulebookInvestigatorPanel } from "./RulebookInvestigatorPanel";
+import { SupabaseIncidentsPanel } from "./SupabaseIncidentsPanel";
+import { ResponseRunbooksPanel } from "./ResponseRunbooksPanel";
+import { InvestigationTimelinePanel } from "./InvestigationTimelinePanel";
+import { ReportsAnalyticsPanel } from "./ReportsAnalyticsPanel";
+import { SystemHealthPanel } from "./SystemHealthPanel";
 import {
   Activity,
   ListFilter,
@@ -103,7 +109,7 @@ export function EventList({
             aria-expanded={e.id === open}
             onClick={() => O(open === e.id ? "" : e.id)}
           >
-            <time>{e.timestamp.slice(11, 19)}</time>
+            <time>{(e.timestamp || "").slice(11, 19)}</time>
             <span>
               {e.description}
               <small>{e.source}</small>
@@ -130,33 +136,47 @@ export function EventList({
 export function AICore({
   go,
   data,
+  liveFinding,
 }: {
   go?: (s: string) => void;
   data?: Snapshot;
+  liveFinding?: { state: string; finding: string; points?: Array<{ label: string; value: string }> } | null;
 }) {
+  const stateLabel = liveFinding?.state ?? data?.investigation?.state ?? "Offline";
+  const findingText =
+    liveFinding?.finding ??
+    data?.investigation?.finding ??
+    (data?.investigation
+      ? data.investigation.state
+      : "Awaiting investigator connection");
   return (
     <Panel
       title="AI Core"
       icon={Sparkles}
       className="ai"
-      action={<Badge>{data?.investigation?.state ?? "Offline"}</Badge>}
+      action={<Badge>{stateLabel}</Badge>}
     >
       <div className="orbscene">
         <div className="orbit" />
         <div
           className={
-            "orb " + (data?.investigation?.state.toLowerCase() ?? "offline")
+            "orb " + stateLabel.toLowerCase()
           }
         />
       </div>
-      <div className="aifoot">
+      <div className="aifoot" style={{ animation: "argusFadeIn 0.45s ease-out" }}>
         <b>{go ? "AI Investigator" : "Investigation subsystem"}</b>
-        <small>
-          {data?.investigation?.finding ??
-            (data?.investigation
-              ? data.investigation.state
-              : "Awaiting investigator connection")}
-        </small>
+        {Array.isArray(liveFinding?.points) && liveFinding.points.length > 0 ? (
+          <ul style={{ margin: "8px 0 0", paddingLeft: 16, fontSize: 12, lineHeight: 1.5 }}>
+            {liveFinding.points.map((pt, idx) => (
+              <li key={idx}>
+                <strong>{pt.label}:</strong> {pt.value}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <small>{findingText}</small>
+        )}
         {go && (
           <button
             aria-label="Open AI Investigator"
@@ -326,116 +346,59 @@ export function Modules({
   ];
   switch (name) {
     case "Incident Management":
-      return (
-        <>
-          <Incidents data={data} />
-          <Rows
-            title="Incident lifecycle"
-            rows={stages.map((s) => [
-              s,
-              data?.incidents
-                ? String(data.incidents.filter((x) => x.stage === s).length)
-                : "—",
-            ])}
-          />
-        </>
-      );
+      return <SupabaseIncidentsPanel />;
     case "Response Runbooks":
-      return (
-        <Panel
-          title="Runbook library"
-          icon={Workflow}
-          action={<Badge>Recommendation only</Badge>}
-        >
-          <div className="filters">
-            <select
-              aria-label="Select runbook"
-              value={run}
-              onChange={(e) => R(+e.target.value)}
-            >
-              {routines.map((x, i) => (
-                <option key={x} value={i}>
-                  {x}
-                </option>
-              ))}
-            </select>
-          </div>
-          <ol className="steps">
-            {[
-              [
-                "Review the file event sequence",
-                "Inspect related endpoint evidence",
-                "Request analyst review",
-              ],
-              [
-                "Identify affected endpoint",
-                "Review system and honeypot evidence",
-                "Record findings",
-              ],
-              [
-                "Select the incident",
-                "Reference observed evidence",
-                "Review the incident summary",
-              ],
-            ][run].map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ol>
-          <footer>
-            <CheckCircle2 size={14} />
-            Approval and execution services unavailable
-          </footer>
-        </Panel>
-      );
+      return <ResponseRunbooksPanel />;
     case "AI Investigator": {
       const incident = data?.incidents?.find((item) => item.id === incidentId);
       const observations = data?.events?.filter(
         (event) => event.incident === incidentId,
       );
       return (
-        <>
-          <AICore data={data} />
-          <Panel
-            title="Investigation workspace"
-            icon={ScanFace}
-            className="investigation-workspace"
-          >
-            <div className="filters">
-              <label>
-                Incident
-                <select
-                  aria-label="Incident selection"
-                  value={incident?.id ?? ""}
-                  onChange={(event) => setIncidentId(event.target.value)}
-                >
-                  <option value="">Select an incident</option>
-                  {data?.incidents?.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.id} · {item.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            {incident ? (
-              <div className="case-summary">
-                <Badge tone={incident.severity.toLowerCase()}>
-                  {incident.severity}
-                </Badge>
-                <h3>{incident.name}</h3>
-                <p>
-                  {incident.endpoint} · {incident.stage}
-                </p>
-                {incident.note && <p>{incident.note}</p>}
-              </div>
-            ) : (
-              <p className="empty">
-                {data?.incidents?.length
-                  ? "Choose a case to inspect its endpoint and linked observations."
-                  : "No incidents available for review."}
-              </p>
-            )}
-          </Panel>
+        <RulebookInvestigatorPanel
+          renderFindings={(liveRes, loading) => (
+            <Panel title="AI findings" icon={Sparkles}>
+              {loading ? (
+                <div className="empty">Analyzing telemetry against rulebook_v1...</div>
+              ) : liveRes ? (
+                <div className="case-summary" style={{ animation: "argusFadeIn 0.45s ease-out" }}>
+                  <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                    <Badge tone={(liveRes.severity || "medium").toLowerCase()}>
+                      {liveRes.severity}
+                    </Badge>
+                    <strong>
+                      {liveRes.canonical_verdict
+                        ? liveRes.canonical_verdict.toUpperCase()
+                        : liveRes.verdict}
+                    </strong>
+                    <span style={{ opacity: 0.75, fontSize: 12 }}>
+                      Confidence {(liveRes.confidence_score * 100).toFixed(0)}%
+                    </span>
+                  </div>
+                  {liveRes.root_cause_summary && (
+                    <p style={{ marginTop: 8 }}>{liveRes.root_cause_summary}</p>
+                  )}
+                  {Array.isArray(liveRes.recommended_containment) &&
+                    liveRes.recommended_containment.length > 0 && (
+                      <div style={{ marginTop: 8 }}>
+                        <b>Next steps</b>
+                        <ul>
+                          {liveRes.recommended_containment.map((step, idx) => (
+                            <li key={idx}>{step}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                </div>
+              ) : (
+                <div className="empty">
+                  {data?.investigation?.finding ??
+                    "Select a Supabase ticket above to view AI & rulebook findings."}
+                </div>
+              )}
+            </Panel>
+          )}
+        >
           {incident && (
             <EventList
               full
@@ -447,69 +410,13 @@ export function Modules({
               }
             />
           )}
-          <Panel title="AI findings" icon={Sparkles}>
-            <div className="empty">
-              {data?.investigation?.finding ??
-                "No AI findings recorded for this workspace."}
-            </div>
-          </Panel>
-        </>
+        </RulebookInvestigatorPanel>
       );
     }
-    case "System Health": {
-      const health = data?.health;
-      return (
-        <>
-          <Rows
-            title="Sensor health"
-            rows={[
-              ["Database", health?.database ?? absent],
-              ["Socket.IO", health?.socket ?? absent],
-              ["Watchdog", health?.watchdog ?? absent],
-              ["ML model", health?.model ?? absent],
-              ["Network collector", health?.collector ?? absent],
-              ["AI subsystem", health?.ai ?? absent],
-            ]}
-          />
-          <Rows
-            title="Console connection"
-            rows={[
-              ["Uptime", health?.uptime ?? absent],
-              ["Backend", health?.backend ?? absent],
-              [
-                "Snapshot adapter",
-                health?.adapter ?? (adapter ? "Configured" : "Not configured"),
-              ],
-              ["Sensor freshness", health?.freshness ?? absent],
-              ["Last snapshot", data?.asOf ?? absent],
-            ]}
-          />
-        </>
-      );
-    }
+    case "System Health":
+      return <SystemHealthPanel />;
     case "Reports & Analytics":
-      return (
-        <>
-          <Panel title="Security activity report" icon={FileText}>
-            <div className="empty">
-              {data
-                ? "Export the selected security snapshot and its referenced evidence."
-                : "Reporting service unavailable"}
-            </div>
-            <div className="filters">
-              <PdfExport adapter={adapter} />
-              <button disabled={!data} onClick={() => data && download(data)}>
-                <Download size={14} /> Export snapshot JSON
-              </button>
-            </div>
-          </Panel>
-          {unavailable("Report services", [
-            ...(adapter?.exportDetectionPdf ? [] : ["Detection PDF"]),
-            "Investigation reports",
-            "Response history",
-          ])}
-        </>
-      );
+      return <ReportsAnalyticsPanel />;
     case "Live Monitoring":
       return (
         <>
@@ -530,7 +437,7 @@ export function Modules({
         </>
       );
     case "Investigation Timeline":
-      return <EventList full data={data} title="Chronological evidence" />;
+      return <InvestigationTimelinePanel />;
   }
 }
 

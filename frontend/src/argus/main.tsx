@@ -242,7 +242,89 @@ function App() {
       opener.current?.focus();
     };
   }, [popup]);
-  const live = demoMode ? demo : snap,
+  const [sbSnap, setSbSnap] = useState<Snapshot | null>(null);
+  useEffect(() => {
+    if (demoMode) return;
+    const sbUrl = (import.meta.env.VITE_SUPABASE_URL || "").replace(/\/$/, "");
+    const sbKey = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
+    if (!sbUrl || !sbKey) return;
+
+    let cancelled = false;
+    const poll = async () => {
+      try {
+        const hdrs = { apikey: sbKey };
+        const [devRes, tktRes, logRes, predRes] = await Promise.all([
+          fetch(`${sbUrl}/rest/v1/devices?select=*&order=last_seen.desc&limit=1`, { headers: hdrs }),
+          fetch(`${sbUrl}/rest/v1/tickets?select=*&order=id.desc&limit=50`, { headers: hdrs }),
+          fetch(`${sbUrl}/rest/v1/monitoring_logs?select=*&order=id.desc&limit=20`, { headers: hdrs }),
+          fetch(`${sbUrl}/rest/v1/predictions?select=*&order=id.desc&limit=1`, { headers: hdrs }),
+        ]);
+        if (cancelled) return;
+        const [devs, tkts, lgs, preds] = await Promise.all([
+          devRes.ok ? devRes.json() : [],
+          tktRes.ok ? tktRes.json() : [],
+          logRes.ok ? logRes.json() : [],
+          predRes.ok ? predRes.json() : [],
+        ]);
+        const dev = Array.isArray(devs) && devs.length > 0 ? devs[0] : null;
+        const pred = Array.isArray(preds) && preds.length > 0 ? preds[0] : null;
+        const topTkt = Array.isArray(tkts) && tkts.length > 0 ? tkts[0] : null;
+        const riskVal = Number(topTkt?.risk_score ?? pred?.risk_score ?? 0);
+        const mlProb = Number(topTkt?.ml_probability ?? pred?.confidence ?? 0);
+
+        setSbSnap({
+          asOf: dev?.last_seen || new Date().toISOString(),
+          endpoint: dev ? String(dev.hostname || "Endpoint") : undefined,
+          risk: {
+            score: riskVal,
+            classification: (riskVal >= 80 ? "CRITICAL" : riskVal >= 60 ? "HIGH" : riskVal >= 30 ? "GUARDED" : "LOW") as any,
+            probability: mlProb,
+            filesystem: topTkt?.monitored_path || "Active",
+            system: dev?.os || "Windows",
+            honeypot: "Armed",
+          },
+          events: Array.isArray(lgs)
+            ? lgs.map((l: any) => ({
+                id: `LOG-${l.id}`,
+                timestamp: String(l.timestamp || l.created_at || new Date().toISOString()),
+                description: `${l.event_type || "EVENT"} · ${l.file_name || l.file_path || ""}`,
+                source: l.layer || "Watchdog",
+                severity: Number(l.risk_score || 0) >= 70 ? "HIGH" : "INFO",
+                detail: l.file_path || l.status || "",
+              }))
+            : [],
+          incidents: Array.isArray(tkts)
+            ? tkts.map((t: any) => ({
+                id: t.ticket_number || `TKT-${t.id}`,
+                name: t.title || "Incident",
+                endpoint: t.host || "Endpoint",
+                severity: t.severity || "HIGH",
+                stage: t.status || "Open",
+                note: t.resolution_notes || "",
+              }))
+            : [],
+          health: {
+            database: "Supabase Connected",
+            monitoring: dev?.monitoring_active ? "Active" : "Paused",
+            model: pred ? `${pred.model_name} v${pred.model_version}` : "RandomForest",
+            adapter: "Supabase Live",
+          },
+          pulse: snap?.pulse,
+        } as unknown as Snapshot);
+      } catch {
+        // ignore transient poll error
+      }
+    };
+
+    poll();
+    const timer = setInterval(poll, 4000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [demoMode]);
+
+  const live = demoMode ? demo : (sbSnap ? { ...snap, ...sbSnap } : snap),
     d = pending ? frozen : live;
   const go = (s: string) => {
     location.hash = slug(s);

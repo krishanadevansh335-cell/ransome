@@ -206,7 +206,20 @@ def create_app():
                     client = get_supabase_client()
                     resp = client.table("tickets").select("*").order("id", desc=True).limit(50).execute()
                     if isinstance(resp.data, list):
-                        return resp.data
+                        return [
+                            {
+                                "id": str(row.get("ticket_number") or f"TKT-{row.get('id')}"),
+                                "title": str(row.get("title") or "Untitled Ticket"),
+                                "source": str(row.get("source") or row.get("host") or "supabase"),
+                                "description": str(row.get("description") or ""),
+                                "received": str(row.get("created_at") or row.get("first_seen") or ""),
+                                "category": str(row.get("classification") or "RANSOMWARE"),
+                                "severity": str(row.get("severity") or "HIGH"),
+                                "status": str(row.get("status") or "OPEN"),
+                                "note": str(row.get("resolution_notes") or ""),
+                            }
+                            for row in resp.data
+                        ]
             except Exception:
                 pass
             try:
@@ -226,6 +239,74 @@ def create_app():
             mimetype='text/event-stream',
             headers={'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no'},
         )
+
+    @app.route('/api/tickets/<int:ticket_id>/transition', methods=['POST', 'OPTIONS'])
+    def transition_ticket(ticket_id: int):
+        from datetime import datetime, timezone
+        from flask import request
+        if request.method == 'OPTIONS':
+            return ('', 204)
+        from backend.supabase_client import is_supabase_configured, get_supabase_client
+
+        if not is_supabase_configured():
+            return jsonify({"error": "Supabase not configured"}), 503
+
+        data = request.get_json(silent=True) or {}
+        target_status = str(data.get("status") or "").strip().upper()
+        notes = str(data.get("resolution_notes") or "").strip()
+        actor = str(data.get("actor") or "it_desk").strip() or "it_desk"
+        expected_updated_at = data.get("expected_updated_at")
+
+        allowed_statuses = {
+            "NEW",
+            "SENT_TO_IT_DESK",
+            "IN_PROGRESS",
+            "ESCALATED",
+            "RESOLVED",
+            "CLOSED",
+            "FALSE_POSITIVE",
+        }
+        if target_status and target_status not in allowed_statuses:
+            return jsonify({"error": f"Invalid status '{target_status}'"}), 400
+
+        if target_status in ("RESOLVED", "FALSE_POSITIVE") and not notes:
+            return jsonify({"error": f"Mandatory notes required for {target_status}"}), 400
+
+        client = get_supabase_client()
+        existing = client.table("tickets").select("*").eq("id", ticket_id).limit(1).execute()
+        if not existing.data:
+            return jsonify({"error": f"Ticket {ticket_id} not found"}), 404
+
+        current = existing.data[0]
+        if expected_updated_at and current.get("updated_at") and str(current.get("updated_at")) != str(expected_updated_at):
+            return jsonify({"error": "Stale update detected; refresh ticket and retry"}), 409
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        patch: dict = {
+            "updated_at": now_iso,
+            "last_modified_at": now_iso,
+            "last_modified_by": actor,
+        }
+        if target_status:
+            patch["status"] = target_status
+            if target_status in ("RESOLVED", "CLOSED", "FALSE_POSITIVE"):
+                patch["resolved_at"] = now_iso
+        if notes:
+            patch["resolution_notes"] = notes
+
+        updated = client.table("tickets").update(patch).eq("id", ticket_id).execute()
+
+        # Record corresponding ticket_events row
+        event_type = f"status_{target_status.lower()}" if target_status else "analyst_note"
+        client.table("ticket_events").insert({
+            "ticket_id": ticket_id,
+            "timestamp": now_iso,
+            "event_type": event_type,
+            "actor": actor,
+            "detail_json": json.dumps({"status": target_status or current.get("status"), "notes": notes}),
+        }).execute()
+
+        return jsonify({"status": "ok", "ticket": (updated.data or [current])[0]}), 200
 
     return app
 

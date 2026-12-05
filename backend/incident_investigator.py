@@ -1283,6 +1283,21 @@ def _call_gemini(payload: Dict[str, Any]) -> Dict[str, Any]:
     return json.loads(text)
 
 
+def _call_llm_with_fallback(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Try OpenAI first (main); fall back to Gemini if OpenAI is unset or fails."""
+    if os.getenv("OPENAI_API_KEY"):
+        try:
+            return _default_openai_call(payload)
+        except Exception as err:
+            logger.warning("Primary OpenAI LLM failed (%s); trying Gemini fallback.", err)
+            if os.getenv("GEMINI_API_KEY"):
+                return _call_gemini(payload)
+            raise
+    if os.getenv("GEMINI_API_KEY"):
+        return _call_gemini(payload)
+    raise RuntimeError("No LLM provider configured")
+
+
 def _resolve_optional_llm_caller(
     llm_client: Optional[Callable[[Dict[str, Any]], Dict[str, Any]]] = None,
 ) -> Optional[Callable[[Dict[str, Any]], Dict[str, Any]]]:
@@ -1296,10 +1311,8 @@ def _resolve_optional_llm_caller(
         return None
     if os.getenv("OLLAMA_MODEL"):
         return _call_ollama
-    if os.getenv("OPENAI_API_KEY"):
-        return _default_openai_call
-    if os.getenv("GEMINI_API_KEY"):
-        return _call_gemini
+    if os.getenv("OPENAI_API_KEY") or os.getenv("GEMINI_API_KEY"):
+        return _call_llm_with_fallback
     return None
 
 

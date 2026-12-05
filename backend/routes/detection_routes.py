@@ -103,6 +103,28 @@ def inspect_file_endpoint():
         }), 500
 
 
+@detection_bp.route("/rulebook-trigger", methods=["POST"])
+def trigger_rulebook_execution():
+    """Trigger automated Response Rulebook execution for a classified threat or ticket."""
+    data = request.get_json(silent=True) or {}
+    r_type = data.get("ransomware_type")
+    if not r_type:
+        try:
+            from backend.rulebook_engine import triage_threat
+        except ImportError:
+            from rulebook_engine import triage_threat
+        triage = triage_threat(features=data.get("features"), evidence=data.get("evidence"))
+        r_type = triage["ransomware_type"]
+
+    record = rulebook_executor.trigger(
+        ransomware_type=str(r_type),
+        session_id=str(data.get("ticket_id") or data.get("session_id") or ""),
+        context={"source": "argus_response_page", "title": data.get("title", "")},
+        async_exec=True,
+    )
+    return jsonify(record), 202
+
+
 @detection_bp.route("/rulebook/<execution_or_session_id>", methods=["GET"])
 def get_rulebook_execution(execution_or_session_id: str):
     """Get live or completed automated Response Rulebook execution status."""

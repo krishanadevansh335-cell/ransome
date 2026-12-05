@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Ticket as Icon, X } from "lucide-react";
 import { Panel } from "./Glass";
+import { AutomatedResponsePanel } from "./AutomatedResponsePanel";
 export const ticketPages = ["Threat Ticket", "Response", "All Tickets"];
 type Ticket = {
+  rawId: number;
   id: string;
   title: string;
   source: string;
@@ -12,83 +14,23 @@ type Ticket = {
   severity: string;
   status: string;
   note: string;
+  host?: string;
+  monitoredPath?: string;
+  riskScore?: number | null;
+  mlProbability?: number | null;
+  evidence?: Record<string, any> | null;
+  recommendedActions?: string[];
 };
-const sample: Ticket = {
-  id: "DEMO-101",
-  title: "Unexpected sign-in on the finance shared account",
-  source: "Service desk · Sample queue",
-  description:
-    "At 14:24 UTC, Finance reported a sign-in notification for its shared mailbox during a period when the team was away. The service desk attached the notification timestamp and requested a review of account activity. The cause is still under investigation.",
-  received: "2026-12-04T14:32:00Z",
-  category: "Unclassified",
-  severity: "Unassessed",
-  status: "Awaiting review",
-  note: "Confirm the sign-in with the mailbox owner and compare it with the identity provider’s audit log.",
-};
-const scenarios: Ticket[] = [
-  sample,
-  ...[
-    [
-      "Engineering",
-      "Build runner stopped reporting",
-      "The nightly build completed, but its endpoint sensor missed two check-ins.",
-      "Endpoint",
-      "GUARDED",
-      "Investigating",
-      "Confirm sensor status with the runner owner.",
-    ],
-    [
-      "Facilities",
-      "Badge printer on the guest network",
-      "A replacement badge printer appeared on the visitor network after installation.",
-      "Network",
-      "LOW",
-      "Resolved",
-      "Facilities confirmed the printer was moved to its assigned network.",
-    ],
-    [
-      "People Operations",
-      "Unexpected access to onboarding folder",
-      "A quarterly access review found an expired contractor group on the onboarding folder.",
-      "Identity",
-      "HIGH",
-      "Contained",
-      "The group was removed pending review of the access history.",
-    ],
-    [
-      "Design Studio",
-      "Unrecognized extension on a shared workstation",
-      "A designer reported a browser extension that was absent from the studio software list.",
-      "Endpoint",
-      "GUARDED",
-      "Awaiting review",
-      "Check the managed extension inventory.",
-    ],
-    [
-      "Research Lab",
-      "Backup verification missed its scheduled window",
-      "The backup completed, but the verification job did not produce its expected receipt.",
-      "Other",
-      "LOW",
-      "Investigating",
-      "Compare the job log with the maintenance calendar.",
-    ],
-  ].map(
-    ([source, title, description, category, severity, status, note], i) => ({
-      id: "DEMO-" + (102 + i),
-      received: new Date(
-        Date.parse(sample.received) - (i + 1) * 3600000,
-      ).toISOString(),
-      source,
-      title,
-      description,
-      category,
-      severity,
-      status,
-      note,
-    }),
-  ),
-];
+
+function safeJsonParse<T>(raw: any, fallback: T): T {
+  if (!raw) return fallback;
+  if (typeof raw !== "string") return raw as T;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
 const columns: (keyof Ticket)[] = [
   "id",
   "title",
@@ -105,7 +47,7 @@ function exportRegister(tickets: Ticket[]) {
     const safe = /^\s*[=+@-]|^[\t\r\n]/.test(raw) ? "'" + raw : raw;
     return '"' + safe.replaceAll('"', '""') + '"';
   };
-  const csv = [columns, ...tickets.map((t) => columns.map((k) => t[k]))]
+  const csv = [columns, ...tickets.map((t) => columns.map((k) => String(t[k] ?? "")))]
     .map((row) => row.map(escape).join(","))
     .join("\r\n");
   const url = URL.createObjectURL(
@@ -136,74 +78,149 @@ export function Tickets({
   demo: boolean;
   go: (p: string) => void;
 }) {
-  const [items, set] = useState<Ticket[]>(() => {
-    if (!demo) return [];
-    const saved: Ticket[] = JSON.parse(
-      sessionStorage.getItem("argus.demoTickets") || JSON.stringify([sample]),
-    ).map((x: Ticket) =>
-      x.id === sample.id && x.title === "Review unusual endpoint activity"
-        ? {
-            ...x,
-            title: sample.title,
-            source: sample.source,
-            description: sample.description,
-            note: x.note || sample.note,
-          }
-        : x,
-    );
-    return [
-      ...saved,
-      ...scenarios.filter((seed) => !saved.some((t) => t.id === seed.id)),
-    ];
-  });
+  const [items, set] = useState<Ticket[]>([]);
   const [selected, select] = useState(""),
     [alerts, notify] = useState<string[]>([]),
     [connected, connect] = useState(false),
+    [ticketEvents, setTicketEvents] = useState<any[]>([]),
     [chat, open] = useState(false),
     [question, ask] = useState(""),
     [messages, log] = useState<string[]>([]),
     [feedback, status] = useState("");
   const seen = useRef<Set<string> | null>(null);
   useEffect(() => {
-    if (demo) {
-      sessionStorage.setItem("argus.demoTickets", JSON.stringify(items));
+    const sbUrl = (import.meta.env.VITE_SUPABASE_URL || "").replace(/\/$/, "");
+    const sbKey = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
+    if (!sbUrl || !sbKey) {
+      connect(false);
+      return;
     }
-  }, [items, demo]);
-  useEffect(() => {
-    if (demo) return;
-    const stream = new EventSource("/api/tickets/stream");
-    stream.onmessage = (e) => {
-      const rows: Ticket[] = JSON.parse(e.data);
-      const news = rows.filter((t) => !seen.current?.has(t.id));
-      if (news.length) notify((old) => [...old, ...news.map((t) => t.id)]);
-      seen.current = new Set(rows.map((t) => t.id));
-      set(rows);
-      connect(true);
+
+    let cancelled = false;
+    const poll = async () => {
+      try {
+        const res = await fetch(
+          `${sbUrl}/rest/v1/tickets?select=*&order=id.desc&limit=50`,
+          {
+            headers: {
+              apikey: sbKey,
+            },
+          }
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (cancelled || !Array.isArray(data)) return;
+        const rows: Ticket[] = data.map((row: any) => ({
+          rawId: Number(row.id),
+          id: String(row.ticket_number || `TKT-${row.id}`),
+          title: String(row.title || "Untitled Ticket"),
+          source: String(row.source || row.host || "supabase"),
+          description: String(row.description || ""),
+          received: String(row.created_at || row.first_seen || ""),
+          category: String(row.classification || "RANSOMWARE"),
+          severity: String(row.severity || "HIGH"),
+          status: String(row.status || "OPEN"),
+          note: String(row.resolution_notes || ""),
+          host: row.host ? String(row.host) : undefined,
+          monitoredPath: row.monitored_path ? String(row.monitored_path) : undefined,
+          riskScore: row.risk_score != null ? Number(row.risk_score) : null,
+          mlProbability: row.ml_probability != null ? Number(row.ml_probability) : null,
+          evidence: safeJsonParse<Record<string, any> | null>(row.evidence_json || row.evidence, null),
+          recommendedActions: safeJsonParse<string[]>(row.recommended_actions_json || row.recommended_actions, []),
+        }));
+        const news = rows.filter((t) => !seen.current?.has(t.id));
+        if (news.length) notify((old) => [...old, ...news.map((t) => t.id)]);
+        seen.current = new Set(rows.map((t) => t.id));
+        set(rows);
+        connect(true);
+      } catch {
+        if (!cancelled) connect(false);
+      }
     };
-    stream.onerror = () => connect(false);
-    return () => stream.close();
-  }, [demo]);
+
+    poll();
+    const timer = setInterval(poll, 3000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, []);
   const t = items.find((x) => x.id === selected) ?? items[0];
   function choose(id: string) {
     select(id);
     status("");
     log([]);
   }
+  useEffect(() => {
+    if (!t?.rawId) {
+      setTicketEvents([]);
+      return;
+    }
+    const sbUrl = (import.meta.env.VITE_SUPABASE_URL || "").replace(/\/$/, "");
+    const sbKey = import.meta.env.VITE_SUPABASE_ANON_KEY || "";
+    if (!sbUrl || !sbKey) return;
+    fetch(
+      `${sbUrl}/rest/v1/ticket_events?ticket_id=eq.${t.rawId}&select=*&order=id.desc&limit=50`,
+      { headers: { apikey: sbKey } }
+    )
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows) => {
+        if (Array.isArray(rows)) setTicketEvents(rows);
+      })
+      .catch(() => {});
+  }, [t?.rawId, t?.status]);
+
+  async function runTransition(nextStatus: string, noteOverride?: string) {
+    if (!t) return;
+    const noteVal = (noteOverride !== undefined ? noteOverride : t.note || "").trim();
+    if ((nextStatus === "RESOLVED" || nextStatus === "FALSE_POSITIVE") && !noteVal) {
+      status(`Mandatory ${nextStatus === "FALSE_POSITIVE" ? "justification" : "resolution notes"} required.`);
+      return;
+    }
+    try {
+      const apiBase = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:5000/api").replace(/\/$/, "");
+      const res = await fetch(`${apiBase}/tickets/${t.rawId}/transition`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          status: nextStatus,
+          resolution_notes: noteVal,
+          actor: "it_desk",
+        }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        status(err.error || "Transition failed.");
+        return;
+      }
+      set(items.map((x) => (x.id === t.id ? { ...x, status: nextStatus, note: noteVal || x.note } : x)));
+      status(`Updated to ${nextStatus}`);
+    } catch {
+      status("Could not save. Please retry.");
+    }
+  }
+
   async function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!t) return;
     const fields = Object.fromEntries(new FormData(e.currentTarget));
     try {
       if (!demo) {
-        const res = await fetch("/api/tickets/review", {
+        const apiBase = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:5000/api").replace(/\/$/, "");
+        const res = await fetch(`${apiBase}/tickets/${t.rawId}/transition`, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Argus-Review": "1",
-          },
-          body: JSON.stringify({ id: t.id, ...fields }),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: fields.status ? String(fields.status) : undefined,
+            resolution_notes: fields.note !== undefined ? String(fields.note) : "",
+            actor: "it_desk",
+          }),
         });
-        if (!res.ok) throw Error();
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          status(err.error || "Could not save. Please retry.");
+          return;
+        }
       }
       set((old) => old.map((x) => (x.id === t.id ? { ...x, ...fields } : x)));
       status("Saved");
@@ -354,29 +371,7 @@ export function Tickets({
             </span>
           }
         >
-          <div className="ticket-form">
-            {demo && (
-              <button
-                onClick={() => {
-                  const id = "DEMO-" + crypto.randomUUID().slice(0, 8);
-                  set([
-                    {
-                      ...scenarios[1 + (items.length % (scenarios.length - 1))],
-                      id,
-                      received: new Date().toISOString(),
-                      status: "Awaiting review",
-                      category: "Unclassified",
-                      severity: "Unassessed",
-                      note: "",
-                    },
-                    ...items,
-                  ]);
-                  notify([...alerts, id]);
-                }}
-              >
-                Simulate incoming ticket
-              </button>
-            )}
+            <div className="ticket-form">
             {t ? (
               <>
                 <label>
@@ -415,6 +410,31 @@ export function Tickets({
                   </div>
                 )}
                 <p>{t.description || "No description supplied."}</p>
+                {page === "Threat Ticket" && (t.evidence || (t.recommendedActions && t.recommendedActions.length > 0)) && (
+                  <div className="ticket-note">
+                    <b>Synthetic Investigation Evidence</b>
+                    {t.host && <p>Host: {t.host} · Path: {t.monitoredPath || "N/A"}</p>}
+                    {t.riskScore != null && (
+                      <p>
+                        Risk Score: {t.riskScore}/100 · ML Probability:{" "}
+                        {t.mlProbability != null ? `${(t.mlProbability * 100).toFixed(1)}%` : "N/A"}
+                      </p>
+                    )}
+                    {t.evidence && (
+                      <p>
+                        Scenario: {String(t.evidence.scenario || "N/A")} · Files:{" "}
+                        {Array.isArray(t.evidence.file_paths) ? t.evidence.file_paths.join(", ") : "N/A"}
+                      </p>
+                    )}
+                    {t.recommendedActions && t.recommendedActions.length > 0 && (
+                      <ul>
+                        {t.recommendedActions.map((act, idx) => (
+                          <li key={idx}>{act}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
                 {page === "Threat Ticket" && t.note && (
                   <div className="ticket-note">
                     <b>Analyst note</b>
@@ -442,10 +462,13 @@ export function Tickets({
                   ) : (
                     <>
                       {field("status", "Response status", t.status, [
-                        "Awaiting review",
-                        "Investigating",
-                        "Contained",
-                        "Resolved",
+                        "NEW",
+                        "SENT_TO_IT_DESK",
+                        "IN_PROGRESS",
+                        "ESCALATED",
+                        "RESOLVED",
+                        "CLOSED",
+                        "FALSE_POSITIVE",
                       ])}
                       <label>
                         Analyst note
@@ -460,6 +483,23 @@ export function Tickets({
                   <button>
                     Save {page === "Response" ? "response" : "classification"}
                   </button>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+                    <button type="button" onClick={() => runTransition("IN_PROGRESS")}>
+                      Start Investigation
+                    </button>
+                    <button type="button" onClick={() => runTransition("ESCALATED")}>
+                      Escalate
+                    </button>
+                    <button type="button" onClick={() => runTransition("RESOLVED")}>
+                      Resolve
+                    </button>
+                    <button type="button" onClick={() => runTransition("CLOSED")}>
+                      Close
+                    </button>
+                    <button type="button" onClick={() => runTransition("FALSE_POSITIVE")}>
+                      Mark False Positive
+                    </button>
+                  </div>
                   <span role="status">{feedback}</span>
                 </form>
               </>
@@ -526,6 +566,43 @@ export function Tickets({
             <button>Send</button>
           </form>
         </section>
+      )}
+      {page === "Response" && t && (
+        <AutomatedResponsePanel
+          ticketId={t.id}
+          title={t.title}
+          category={t.category}
+          scenario={t.evidence?.scenario ? String(t.evidence.scenario) : undefined}
+        />
+      )}
+      {(page === "Threat Ticket" || page === "Response") && t && (
+        <Panel title="Incident activity timeline" icon={Icon}>
+          {ticketEvents.length === 0 ? (
+            <p className="empty">No activity events recorded for {t.id}.</p>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {ticketEvents.map((ev: any) => (
+                <div
+                  key={ev.id}
+                  style={{
+                    padding: "8px 10px",
+                    borderRadius: 6,
+                    border: "1px solid rgba(148, 163, 184, 0.18)",
+                    fontSize: 12,
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <strong>{ev.event_type}</strong>
+                    <span style={{ opacity: 0.7 }}>
+                      {ev.actor || "system"} · {ev.timestamp ? new Date(ev.timestamp).toLocaleString("en-GB", { timeZone: "UTC" }) + " UTC" : ""}
+                    </span>
+                  </div>
+                  {ev.detail_json && <div style={{ opacity: 0.85, marginTop: 2 }}>{ev.detail_json}</div>}
+                </div>
+              ))}
+            </div>
+          )}
+        </Panel>
       )}
     </>
   );
