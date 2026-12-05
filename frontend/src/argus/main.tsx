@@ -89,6 +89,14 @@ const groups: { name: string; items: [string, LucideIcon][] }[] = [
     ],
   },
   {
+    name: "Information",
+    items: [
+      ["Triage", ShieldAlert],
+      ["Incident Investigation", Radar],
+      ["AI Analysis", ScanFace],
+    ],
+  },
+  {
     name: "System",
     items: [
       ["System Health", HeartPulse],

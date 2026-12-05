@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { InformationPages } from "./InformationPages";
 import {
   Activity,
   ListFilter,
@@ -325,6 +326,10 @@ export function Modules({
     "Document incident findings",
   ];
   switch (name) {
+    case "Triage":
+    case "Incident Investigation":
+    case "AI Analysis":
+      return <InformationPages page={name} />;
     case "Incident Management":
       return (
         <>

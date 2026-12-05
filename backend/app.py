@@ -189,6 +189,11 @@ def create_app():
     except ImportError:
         from routes.lan_routes import lan_bp
     app.register_blueprint(lan_bp, url_prefix='/api')
+    try:
+        from backend.routes.info_routes import info_bp
+    except ImportError:
+        from routes.info_routes import info_bp
+    app.register_blueprint(info_bp, url_prefix='/api')
 
     # Initialize SocketIO with restricted CORS origins
     socketio.init_app(app, cors_allowed_origins=cors_origins)
