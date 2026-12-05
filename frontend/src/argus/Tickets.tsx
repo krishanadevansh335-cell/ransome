@@ -211,25 +211,27 @@ export function Tickets({
       status("Could not save. Please retry.");
     }
   }
-  function answer(q: string) {
+  async function answer(q: string) {
     if (!q.trim()) return;
-    const reply = !t
-      ? "No ticket is selected."
-      : /next|recommend/i.test(q)
-        ? t.category === "Unclassified"
-          ? "Review the description in Threat Ticket and record a category and severity."
-          : "Open Response to document your review, then export the case from All Tickets."
-        : /status|response/i.test(q)
-          ? t.status + " · " + (t.note || "No analyst note yet.")
-          : /source/i.test(q)
-            ? t.source
-            : /class|severity/i.test(q)
-              ? t.category + " · " + t.severity
-              : /summary|summarize|report|ticket/i.test(q)
-                ? report(t)
-                : "I can summarize the selected ticket, explain its status or classification, or suggest the next workflow step.";
-    log((old) => [...old, "You · " + q, "Assistant · " + reply]);
+    if (!t) {
+      log((old) => [...old, "You · " + q, "Assistant · No ticket is selected."]);
+      ask("");
+      return;
+    }
+    log((old) => [...old, "You · " + q]);
     ask("");
+    try {
+      const chatFn = (window as any).argusAdapter?.soar?.chatAboutIncident;
+      if (!chatFn) {
+        log((old) => [...old, "Assistant · Chat adapter unavailable."]);
+        return;
+      }
+      const res = await chatFn(t.id, q);
+      const tag = res?.assistant_available === false ? " [fallback]" : "";
+      log((old) => [...old, `Assistant${tag} · ${res?.answer || "No response"}`]);
+    } catch (err: any) {
+      log((old) => [...old, `Assistant · Backend chat unavailable (${err?.message || "error"}).`]);
+    }
   }
   const field = (
     name: string,
@@ -476,7 +478,15 @@ export function Tickets({
         onClick={() => open(!chat)}
         aria-expanded={chat}
       >
-        <MessageCircle size={16} /> Ticket assistant
+        <video
+          src="/bloub-default-cycle.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{ width: 22, height: 22, borderRadius: "50%", objectFit: "cover" }}
+        />{" "}
+        Ticket assistant
       </button>
       {chat && (
         <section
