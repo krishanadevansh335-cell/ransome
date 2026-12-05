@@ -75,14 +75,83 @@ class SupabaseStore:
         q = self.client.table("incidents").select("*").order("created_at", desc=True).limit(limit)
         if status:
             q = q.eq("status", status)
-        return q.execute().data or []
+        items = list(q.execute().data or [])
+        seen = {i.get("incident_id") for i in items}
+
+        # Also pull employee-side synced tickets from `tickets` table
+        try:
+            tq = self.client.table("tickets").select("*").order("created_at", desc=True).limit(limit)
+            if status:
+                tq = tq.eq("status", status)
+            for t in tq.execute().data or []:
+                inc_id = t.get("ticket_number") or f"TKT-{t.get('id')}"
+                if inc_id in seen:
+                    continue
+                seen.add(inc_id)
+                items.append({
+                    "incident_id": inc_id,
+                    "external_ticket_id": str(t.get("id")),
+                    "source": t.get("source") or "employee_endpoint",
+                    "host": t.get("host") or t.get("device_id") or "",
+                    "affected_endpoints": [t.get("host") or t.get("device_id") or "employee-endpoint"],
+                    "status": t.get("status") or "NEW",
+                    "severity": str(t.get("severity") or "medium").lower(),
+                    "confidence": float(t.get("risk_score") or 0.5),
+                    "ransomware_type": t.get("classification"),
+                    "evidence_ref": t.get("evidence_json") or t.get("evidence") or {},
+                    "investigation_summary": {
+                        "title": t.get("title"),
+                        "description": t.get("description"),
+                        "monitored_path": t.get("monitored_path"),
+                    },
+                    "response_actions": t.get("recommended_actions_json") or t.get("recommended_actions") or [],
+                    "created_at": t.get("created_at"),
+                    "updated_at": t.get("updated_at"),
+                    "persistence_backend": "supabase",
+                    "durable": True,
+                })
+        except Exception:
+            pass
+        return items
 
     def claim_next_incident(self, worker_id: str, lease_seconds: int = 120) -> Optional[Dict[str, Any]]:
         res = self.client.rpc(
             "claim_next_incident",
             {"p_worker_id": worker_id, "p_lease_seconds": lease_seconds},
         ).execute()
-        return res.data[0] if res.data else None
+        if res.data:
+            return res.data[0]
+
+        # Fallback: claim employee-side `tickets` with status = 'SENT_TO_IT_DESK'
+        try:
+            tq = (
+                self.client.table("tickets")
+                .select("*")
+                .eq("status", "SENT_TO_IT_DESK")
+                .order("created_at", desc=False)
+                .limit(1)
+                .execute()
+            )
+            if tq.data:
+                t = tq.data[0]
+                inc_id = t.get("ticket_number") or f"TKT-{t.get('id')}"
+                self.client.table("tickets").update(
+                    {"status": "IN_PROGRESS", "assigned_to": worker_id}
+                ).eq("id", t["id"]).eq("status", "SENT_TO_IT_DESK").execute()
+                return self.upsert_incident({
+                    "incident_id": inc_id,
+                    "external_ticket_id": str(t.get("id")),
+                    "source": t.get("source") or "employee_endpoint",
+                    "host": t.get("host") or t.get("device_id") or "",
+                    "status": "INVESTIGATING",
+                    "severity": str(t.get("severity") or "medium").lower(),
+                    "confidence": float(t.get("risk_score") or 0.5),
+                    "ransomware_type": t.get("classification"),
+                    "evidence_ref": t.get("evidence_json") or t.get("evidence") or {},
+                })
+        except Exception:
+            pass
+        return None
 
     def append_detection_event(self, incident_id: str, event: Dict[str, Any]) -> Dict[str, Any]:
         ev_id = event.get("event_id") or f"EVT-{uuid.uuid4().hex[:10].upper()}"
